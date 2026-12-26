@@ -3,5 +3,5 @@
 window.CONFIG = {
   url: 'https://jnytddzbajmilkmuxmik.supabase.co', // Project URL
   cle: 'sb_publishable_eWoXix_vVPVT338h3ExXNA_B9eUmqSy', // Publishable key
-  contact: '' // adresse de contact affichée sur la page de confidentialité
+  contact: 'cyril1999cornet@gmail.com' // adresse de contact affichée sur la page de confidentialité
 };
