@@ -1,0 +1,40 @@
+Quel est le plus grand pays du monde par sa superficie ?|La Russie|Le Canada|La Chine|Les États-Unis|Elle couvre environ 17 millions de km².
+Quel est le plus petit État du monde ?|Le Vatican|Monaco|Saint-Marin|Nauru|Il occupe moins d'un demi-kilomètre carré, au cœur de Rome.
+Quel est le plus vaste océan ?|Le Pacifique|L'Atlantique|L'Indien|L'Arctique|Il couvre à lui seul près d'un tiers de la Terre.
+Quel est le plus haut sommet du monde ?|L'Everest|Le K2|Le Kangchenjunga|Le Lhotse|Il culmine à 8 849 m, entre le Népal et la Chine.
+Quel est le plus haut sommet d'Afrique ?|Le Kilimandjaro|Le mont Kenya|Le Toubkal|Le mont Cameroun|Ce volcan de Tanzanie atteint 5 895 m.
+Quel est le plus haut sommet d'Amérique ?|L'Aconcagua|Le Denali|Le Chimborazo|Le Cotopaxi|Il s'élève à environ 6 960 m, en Argentine.
+Quel est le plus grand désert chaud du monde ?|Le Sahara|Le Gobi|Le Kalahari|Le désert d'Arabie|Il couvre environ 9 millions de km².
+Quel fleuve traverse Le Caire ?|Le Nil|Le Tigre|Le Niger|L'Euphrate|Il se jette ensuite dans la Méditerranée.
+Quel fleuve a le plus fort débit du monde ?|L'Amazone|Le Congo|Le Nil|Le Mississippi|Son débit moyen dépasse 200 000 m³ par seconde.
+Quel est le plus long fleuve de France ?|La Loire|La Seine|Le Rhône|La Garonne|Elle parcourt environ 1 000 km depuis le mont Gerbier-de-Jonc.
+Quel fleuve traverse Vienne, Budapest et Belgrade ?|Le Danube|Le Rhin|L'Elbe|La Vistule|Bratislava se trouve aussi sur ses rives.
+Quel détroit sépare l'Europe de l'Afrique ?|Gibraltar|Le Bosphore|Ormuz|Béring|Il fait environ 14 km à son point le plus étroit.
+Quel détroit sépare l'Asie de l'Amérique ?|Béring|Magellan|Malacca|Davis|Il sépare la Sibérie de l'Alaska.
+Quelle ville s'étend sur deux continents ?|Istanbul|Le Caire|Athènes|Moscou|Le Bosphore sépare ses rives européenne et asiatique.
+Quel canal relie la Méditerranée à la mer Rouge ?|Le canal de Suez|Le canal de Panama|Le canal de Corinthe|Le canal de Kiel|Il a été inauguré en 1869.
+Quel est le lac le plus profond du monde ?|Le lac Baïkal|Le lac Tanganyika|Le lac Supérieur|Le lac Victoria|Il dépasse 1 600 m de profondeur, en Sibérie.
+Quel État européen a la forme d'une botte ?|L'Italie|La Grèce|La Croatie|Le Portugal|La Sicile se trouve à la pointe de la botte.
+Quel pays possède le plus de fuseaux horaires, territoires d'outre-mer compris ?|La France|La Russie|Les États-Unis|Le Royaume-Uni|Elle en compte 12, contre 11 pour la Russie.
+Quelle est la plus grande île du monde ?|Le Groenland|Madagascar|Bornéo|La Nouvelle-Guinée|L'Australie est considérée comme un continent.
+Quelle île est partagée entre l'Indonésie, la Malaisie et Brunei ?|Bornéo|Sumatra|Java|Timor|La partie indonésienne s'appelle Kalimantan.
+Quel pays est entièrement enclavé dans l'Afrique du Sud ?|Le Lesotho|L'Eswatini|Le Botswana|La Namibie|L'Eswatini touche aussi le Mozambique.
+Quels sont les deux pays d'Amérique du Sud sans accès à la mer ?|La Bolivie et le Paraguay|Le Pérou et l'Équateur|L'Uruguay et le Paraguay|La Bolivie et l'Équateur|La Bolivie a perdu son littoral face au Chili au XIXe siècle.
+Quel pays a pour langue officielle le portugais en Afrique ?|Le Mozambique|Le Zimbabwe|La Namibie|La Zambie|C'est aussi le cas de l'Angola, entre autres.
+Quelle chaîne de montagnes sépare la France de l'Espagne ?|Les Pyrénées|Les Alpes|Le Jura|Les Carpates|L'Aneto, en Espagne, en est le plus haut sommet.
+Quelle chaîne sert de limite traditionnelle entre l'Europe et l'Asie ?|L'Oural|Les Carpates|L'Altaï|L'Himalaya|Elle s'étire sur plus de 2 000 km, du nord au sud.
+Quelle est la région la plus peuplée de France ?|L'Île-de-France|Auvergne-Rhône-Alpes|Les Hauts-de-France|Nouvelle-Aquitaine|Elle compte environ 12 millions d'habitants.
+Quel est le chef-lieu du département du Finistère ?|Quimper|Brest|Vannes|Rennes|Brest est pourtant la ville la plus peuplée du département.
+Quel département français porte le numéro 33 ?|La Gironde|L'Hérault|La Dordogne|Le Gard|Son chef-lieu est Bordeaux.
+Quelle ville française est traversée par la Garonne ?|Toulouse|Lyon|Nantes|Lille|Elle passe ensuite à Bordeaux.
+Dans quelle région française se trouve le Puy-de-Dôme ?|Auvergne-Rhône-Alpes|Occitanie|Nouvelle-Aquitaine|Bourgogne-Franche-Comté|Son chef-lieu est Clermont-Ferrand.
+Quel État américain est composé d'îles dans le Pacifique ?|Hawaï|L'Alaska|La Floride|Porto Rico|Il est devenu le 50e État en 1959.
+Quel est le plus grand État des États-Unis ?|L'Alaska|Le Texas|La Californie|Le Montana|Il fait plus de deux fois la taille du Texas.
+Dans quel pays se trouve Angkor Vat ?|Le Cambodge|La Thaïlande|Le Viêt Nam|La Birmanie|Le temple figure sur le drapeau du pays.
+Dans quel pays se trouve la cité de Pétra ?|La Jordanie|L'Égypte|La Syrie|Le Liban|Elle a été taillée dans la roche par les Nabatéens.
+Dans quel pays se trouvent les chutes d'Iguazú, avec le Brésil ?|L'Argentine|Le Chili|Le Pérou|La Colombie|Elles comptent environ 275 cascades.
+Entre quels pays se trouvent les chutes Victoria ?|La Zambie et le Zimbabwe|Le Kenya et l'Ouganda|Le Botswana et la Namibie|Le Malawi et la Tanzanie|Elles sont formées par le Zambèze.
+Quel pays possède la Patagonie avec l'Argentine ?|Le Chili|L'Uruguay|La Bolivie|Le Paraguay|À son extrémité sud se trouve la Terre de Feu.
+Quelle mer borde la Croatie ?|L'Adriatique|L'Égée|La mer Noire|La Baltique|Elle la sépare de l'Italie.
+Quelle est la monnaie du Japon ?|Le yen|Le yuan|Le won|Le baht|Le yuan est chinois, le won coréen et le baht thaïlandais.
+Quelle est la monnaie de la Suisse ?|Le franc suisse|L'euro|La couronne|Le mark|Le Liechtenstein l'utilise aussi.

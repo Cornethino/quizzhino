@@ -1,0 +1,6 @@
+{
+  // Hébergement Cloudflare : le dossier public/ est servi tel quel, sans étape de construction.
+  "name": "quizzhino",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" }
+}

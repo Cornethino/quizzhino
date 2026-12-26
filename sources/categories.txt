@@ -1,0 +1,25 @@
+# clé|nom|quiz OpenQuizzDB
+hist|Histoire|8 70 98 120 127 156 160 183 188
+geo|Géographie|61 82 105 115 135 174 199 251
+monde|Pays et grandes villes|30 66 91 104 109 121 130 133
+fr|Régions de France|14 112 203 221
+mon|Monuments et patrimoine|22 24 68 86 94 255
+sci|Sciences et inventions|71 97 119 123 151 195
+corps|Corps humain et santé|58 118 164
+ani|Animaux|10 48 49 50 116 145 173 175 184 237
+nat|Plantes et nature|12 65 67
+gas|Gastronomie|9 11 17 19 28 80 96 99 158 181 207 260
+art|Peinture, sculpture et architecture|69 128 202
+lit|Littérature|139 140 244
+lang|Langue française|219 233 234 457 550 555
+cin|Cinéma|13 15 16 34 57 63 89 90 92 163 214 241 250 256
+ser|Séries télévisées|5 18 31 36 41 147 267
+mus|Musique|38 39 56 62 85 95 103 136 159 182 194 197 236
+spo|Sport|23 26 60 72 138 144 150 153 176 185 191 212 262 268 272 383
+bd|BD, dessins animés et héros|2 4 52 88 93 114 124 177 201 3
+jeu|Jeux et jeux vidéo|35 40 102 204 261
+inf|Informatique et internet|20 32 37 45 196 223 365
+auto|Automobile et transports|44 132 157
+myt|Mythes, religions et traditions|33 122 142 180 246 277 294 405
+mode|Mode et marques|1 166 168 205
+cul|Culture générale|79 111 113 125 154 155 161 165 187 190 200 249 254 259 266 77 129

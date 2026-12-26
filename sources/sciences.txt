@@ -1,0 +1,40 @@
+Quel est le symbole chimique de l'or ?|Au|Or|Ag|Go|Il vient du latin aurum. Ag désigne l'argent.
+Quelle planète est la plus grande du système solaire ?|Jupiter|Saturne|Neptune|Uranus|Son diamètre fait environ onze fois celui de la Terre.
+Combien de temps la lumière du Soleil met-elle pour atteindre la Terre ?|Environ 8 minutes|Environ 8 secondes|Environ 1 heure|Environ 1 jour|Elle parcourt près de 150 millions de kilomètres.
+Combien d'os compte le squelette d'un adulte ?|206|186|226|306|Un nouveau-né en a davantage, car certains os se soudent ensuite.
+Quel est le plus grand organe du corps humain ?|La peau|Le foie|Le poumon|L'intestin|Elle couvre près de 2 m² chez l'adulte.
+Quel gaz est le plus abondant dans l'air ?|L'azote|L'oxygène|Le dioxyde de carbone|L'argon|L'air en contient environ 78 %, contre 21 % d'oxygène.
+Qui a proposé la théorie de l'évolution par sélection naturelle ?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl von Linné|« L'Origine des espèces » paraît en 1859.
+Qui a énoncé la loi de la gravitation universelle ?|Isaac Newton|Galilée|Johannes Kepler|Albert Einstein|Il la publie en 1687 dans les Principia.
+Qui a découvert la pénicilline en 1928 ?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner|Une moisissure avait contaminé l'une de ses boîtes de culture.
+Dans quelles deux disciplines Marie Curie a-t-elle reçu le prix Nobel ?|Physique et chimie|Physique et médecine|Chimie et médecine|Chimie et paix|En 1903 puis en 1911.
+Quel animal est le plus rapide en course ?|Le guépard|L'antilope|Le lion|Le lévrier|Il dépasse 90 km/h sur de courtes distances.
+Quel est le plus grand animal ayant jamais vécu, d'après sa masse estimée ?|La baleine bleue|Le mammouth|Le mégalodon|Le tyrannosaure|Elle peut dépasser 150 tonnes.
+Combien de cœurs possède une pieuvre ?|3|1|2|8|Deux alimentent les branchies, le troisième le reste du corps.
+Quelle est la formule chimique du sel de table ?|NaCl|KCl|NaOH|CaCO3|C'est le chlorure de sodium.
+Que mesure l'échelle de Mohs ?|La dureté des minéraux|La force du vent|L'intensité des séismes|L'acidité|Elle va du talc (1) au diamant (10).
+Quel organe produit l'insuline ?|Le pancréas|Le foie|La rate|Les reins|Elle fait baisser le taux de sucre dans le sang.
+Quel est le métal liquide à température ambiante ?|Le mercure|Le plomb|L'étain|Le zinc|Il ne devient solide qu'à −39 °C.
+Quelle planète a une journée plus longue que son année ?|Vénus|Mercure|Mars|Neptune|Elle tourne sur elle-même en 243 jours et autour du Soleil en 225.
+À quelle vitesse environ la lumière se déplace-t-elle dans le vide ?|300 000 km/s|30 000 km/s|3 000 km/s|3 millions de km/s|La valeur exacte est 299 792,458 km/s.
+Quelle partie de la cellule contient l'essentiel de l'ADN humain ?|Le noyau|La membrane|Le ribosome|Le cytoplasme|Les mitochondries en contiennent aussi une petite quantité.
+Combien de chromosomes possède habituellement une cellule humaine ?|46|23|48|44|Ils forment 23 paires.
+Quel scientifique a mis au point le vaccin contre la rage ?|Louis Pasteur|Edward Jenner|Alexandre Yersin|Albert Calmette|Joseph Meister est vacciné en 1885.
+Quelle vitamine la peau fabrique-t-elle grâce au soleil ?|La vitamine D|La vitamine C|La vitamine A|La vitamine B12|Elle aide à fixer le calcium sur les os.
+Quel phénomène explique les marées ?|L'attraction de la Lune et du Soleil|La rotation des vents|La chaleur des océans|Les séismes|Les plus fortes ont lieu près de la pleine et de la nouvelle lune.
+Quel processus permet aux plantes de produire leur matière grâce à la lumière ?|La photosynthèse|La respiration|La fermentation|La transpiration|Elles utilisent du CO2 et de l'eau, et libèrent de l'oxygène.
+Quel est l'élément le plus léger ?|L'hydrogène|L'hélium|Le lithium|Le carbone|C'est aussi l'élément le plus abondant de l'Univers.
+Quelle unité mesure la résistance électrique ?|L'ohm|Le volt|L'ampère|Le watt|Loi d'Ohm : U = R × I.
+Quel mammifère pond des œufs ?|L'ornithorynque|Le koala|Le tatou|Le lamantin|Les échidnés pondent aussi.
+Quand Neil Armstrong marche-t-il sur la Lune ?|En juillet 1969|En avril 1961|En juillet 1972|En décembre 1968|Michael Collins restait en orbite pendant la mission Apollo 11.
+Quelle théorie Einstein publie-t-il en 1915 ?|La relativité générale|La mécanique quantique|Le Big Bang|L'électromagnétisme|Elle décrit la gravitation comme une courbure de l'espace-temps.
+Quel savant affirme que la Terre tourne autour du Soleil dans un livre de 1543 ?|Copernic|Galilée|Kepler|Tycho Brahe|Galilée défendra cette idée et sera condamné en 1633.
+Quelle roche se forme par le refroidissement de la lave ?|Le basalte|Le calcaire|Le marbre|Le grès|Le marbre est une roche métamorphique, le calcaire une roche sédimentaire.
+Combien vaut le nombre pi, arrondi à deux décimales ?|3,14|3,41|2,72|1,62|2,72 est le nombre e et 1,62 le nombre d'or.
+Quel est l'os le plus long du corps humain ?|Le fémur|Le tibia|L'humérus|Le péroné|C'est l'os de la cuisse.
+Quel organe filtre le sang pour produire l'urine ?|Les reins|Le foie|La vessie|La rate|Ils filtrent environ 180 litres de plasma par jour.
+Quel est l'insecte dont la danse indique où trouver des fleurs ?|L'abeille|La fourmi|Le papillon|La guêpe|Karl von Frisch a reçu le Nobel en 1973 pour avoir décodé ce langage.
+Quel est le pH de l'eau pure à 25 °C ?|7|0|5|14|En dessous, une solution est acide. Au-dessus, elle est basique.
+Quelle ère géologique était celle des grands dinosaures ?|Le Mésozoïque|Le Paléozoïque|Le Cénozoïque|Le Précambrien|Il réunit le Trias, le Jurassique et le Crétacé.
+Quelle mathématicienne a écrit au XIXe siècle un programme pour la machine de Babbage ?|Ada Lovelace|Sophie Germain|Emmy Noether|Grace Hopper|Elle était la fille du poète Lord Byron.
+Quel est l'arbre qui porte des glands ?|Le chêne|Le hêtre|Le châtaignier|Le frêne|Les fruits du hêtre s'appellent des faînes.

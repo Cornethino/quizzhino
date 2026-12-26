@@ -1,0 +1,26 @@
+# Questions maison : niveau 2 (intermédiaire) puis niveau 3 (difficile), le reste est facile
+hist|2 3 5 6 11 12 13 15 16 19 21 23 26 28 30 31 32 36 37 38 39 40 41 42 43 45 48 49 50 52 53 55 57 58 62 63 66 79 83 84 86 87 89 91 97 100 102 104 107 110 113 119|9 29 47 51 59 76 112 115 120
+sci|4 9 10 13 16 21 26 27 30 31 32 37|15 18 38 39
+art|4 7 9 11 13 17 23 25 26 27 30 33 34 35|38
+geo|6 9 11 13 16 21 22 23 27 28 32 35 38|18 20 36
+loi|1 2 4 7 8 23 24 25 27 31 36|
+# Questions maison rangées dans une autre catégorie : numéros
+art>lit|15-38
+art>mus|39-40
+loi>cin|1-14
+loi>mus|15-25
+loi>spo|26-37
+loi>jeu|38
+loi>bd|39-40
+sci>corps|4 5 16 21 23 34 35
+sci>ani|7 11 12 13 28 36
+sci>nat|25 40
+# Ces niveaux sont décalés d'un cran à la construction : seules les questions de faciles-ids.txt et faciles.txt sont au niveau 1.
+# Pays : 0 = très connus (drapeau), capitales0 = capitales très connues, 1 = connus, 2 = moyens, le reste est pour les experts
+pays0|FR DE IT ES PT GB IE BE CH GR SE DK RU UA TR US CA MX BR AR JP CN KR IN AU MA DZ TN EG ZA JM IL SN PL VN
+capitales0|FR DE IT ES PT GB IE BE NL AT GR RU US JP CN EG DZ TN SE NO DK PL MX CU AR KR LU SN LB HU CZ UA TH IN FI PE
+moyens|CZ HU HR RO RS BG VE ML QA KE PK SG IR CY MG KP ID LK NP AE AL
+capitales1|SA CO CL IS VN CM KP IR IQ KE QA ML AE SY AF RO BG HR RS VE NP PH ID MY MG HT ET CD CY LT LV EE LY JM JO KW UY MN SK MC
+pays1|FR DE IT ES PT GB IE BE NL CH AT GR SE NO DK FI PL RU UA TR US CA MX BR AR CL CO PE CU JM JP CN KR IN VN TH AU NZ EG MA DZ TN ZA SN CM CI NG IL PS SA LB VA MC LU IS
+pays2|CZ HU RO BG HR RS SK SI AL EE LV LT CY MT BY AD VE UY BO EC PY PA CR GT HT DO HN ID MY PH SG PK BD NP LK KH LA MM MN KP KZ IR IQ SY JO AE QA KW AF GE AM AZ UZ ET KE ML GH MG MU MZ AO CD CG RW LY SD ZW TZ UG NA BW GN BF NE TD TG BJ GA SO FJ
+capitales2|AU TR BR CA CH NZ ZA MA NG CI

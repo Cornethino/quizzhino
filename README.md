@@ -1,0 +1,38 @@
+# Quiz du jour
+
+Jeu de quiz de culture générale en français : cinq quiz par jour, vingt-sept catégories, un tour du monde en montgolfière et une ligue entre amis. Le site s'installe sur téléphone et fonctionne hors connexion.
+
+## Organisation
+
+| Dossier | Contenu |
+|---|---|
+| `public/` | Le site, servi tel quel (aucune étape de construction) |
+| `public/config.js` | Adresse et clé publique Supabase, adresse de contact |
+| `public/moteur.js`, `ligue.js`, `voyage.js` | Règles du jeu, sans accès à la page |
+| `public/serveur.js` | Échanges avec Supabase |
+| `supabase/schema.sql` | Base de données, droits et calcul des scores |
+| `sources/` | Questions au format texte et script qui produit les fichiers `.json` |
+| `wrangler.jsonc` | Hébergement Cloudflare |
+
+## Mise en ligne
+
+1. **Supabase, base de données.** Dans SQL Editor, coller tout `supabase/schema.sql`, puis Run. Le script peut être relancé sans rien effacer.
+2. **Supabase, inscriptions.** Dans Authentication, Sign In / Providers, Email : désactiver « Confirm email ». Sans cela, il faut d'abord brancher un service d'envoi d'e-mails (SMTP), car celui fourni par défaut n'écrit qu'aux membres du projet.
+3. **Cloudflare.** Workers & Pages, Create application, GitHub, choisir ce dépôt. Nom : `quizzhino`. Commande de construction : vide. Commande de déploiement : `npx wrangler deploy`.
+
+## Scores de la ligue
+
+Le jeu envoie les réponses justes et fausses de chaque partie. La base recalcule elle-même les kilomètres, ignore les parties déjà reçues ou trop anciennes, et retient au plus 3 000 km par jour. Les questions et leurs réponses étant dans le site, une personne qui sait programmer peut encore déclarer de fausses parties, dans la limite de ce plafond.
+
+Les gains sont écrits à deux endroits : `GAINS` dans `public/moteur.js` et `km_partie` dans `supabase/schema.sql`. Il faut les modifier ensemble.
+
+## Modifier les questions
+
+Modifier les fichiers de `sources/` (toujours ajouter à la fin, car l'ordre donne l'identifiant de chaque question), puis lancer `python3 sources/build.py sources/countries.json`.
+
+## Licences
+
+- Questions : en grande partie d'[OpenQuizzDB](https://www.openquizzdb.org) (Philippe Bresoux et contributeurs), sélectionnées et modifiées, sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), comme l'ensemble des questions de ce dépôt.
+- Données des pays : [mledoze/countries](https://github.com/mledoze/countries), sous licence ODbL.
+- Polices Alfa Slab One et Figtree : licence OFL, textes dans `public/polices/`.
+- `public/supabase.js` : bibliothèque supabase-js 2.121.0, licence MIT.

@@ -1,0 +1,329 @@
+# Questions maison de niveau facile : catégorie|question|bonne|3 fausses|explication. Ajouter toujours à la fin.
+sci|Autour de quel astre la Terre tourne-t-elle ?|Le Soleil|La Lune|Mars|Jupiter|Elle en fait le tour en une année.
+sci|À quelle température l'eau gèle-t-elle ?|0 °C|10 °C|32 °C|100 °C|C'est par définition le zéro de l'échelle Celsius, à pression normale.
+sci|À quelle température l'eau bout-elle au niveau de la mer ?|100 °C|50 °C|80 °C|200 °C|En altitude, elle bout à une température un peu plus basse.
+sci|Quelle est la formule chimique de l'eau ?|H2O|CO2|O2|NaCl|Deux atomes d'hydrogène et un atome d'oxygène.
+sci|Quelle planète est surnommée la planète rouge ?|Mars|Vénus|Saturne|Neptune|Sa couleur vient de l'oxyde de fer, c'est-à-dire de la rouille.
+sci|Quelle planète est connue pour ses grands anneaux ?|Saturne|Mercure|Mars|Vénus|Ils sont surtout faits de glace et de roches.
+sci|Quel gaz respirons-nous pour vivre ?|L'oxygène|L'hélium|Le méthane|Le néon|Il représente environ un cinquième de l'air.
+sci|Quel appareil sert à observer les étoiles ?|Le télescope|Le microscope|Le stéthoscope|Le périscope|Le microscope, lui, sert à voir ce qui est tout petit.
+sci|Combien de minutes y a-t-il dans une heure ?|60|24|100|30|Une heure compte donc 3 600 secondes.
+sci|Quelle force nous ramène au sol quand nous sautons ?|La gravité|Le magnétisme|L'électricité|La friction|Toute masse en attire une autre.
+sci|Quel satellite naturel tourne autour de la Terre ?|La Lune|Mars|Le Soleil|Titan|Elle fait le tour de la Terre en 27 jours environ.
+sci|Quel savant a énoncé la formule E = mc² ?|Albert Einstein|Louis Pasteur|Isaac Newton|Charles Darwin|Elle relie la masse et l'énergie.
+sci|Combien y a-t-il de centimètres dans un mètre ?|100|10|1 000|60|Le préfixe « centi » veut dire centième.
+sci|Combien de côtés un triangle a-t-il ?|3|4|5|6|La somme de ses angles vaut 180 degrés.
+sci|Quel instrument indique le nord ?|La boussole|Le thermomètre|Le baromètre|La balance|Son aiguille aimantée s'aligne sur le champ magnétique terrestre.
+sci|Quel appareil sert à mesurer la température ?|Le thermomètre|Le chronomètre|Le compteur|L'altimètre|En France, on la lit en degrés Celsius.
+sci|Combien y a-t-il de planètes dans le système solaire ?|8|5|10|12|Pluton est classée planète naine depuis 2006.
+sci|Quelle énergie les panneaux solaires captent-ils ?|La lumière du Soleil|Le vent|La chaleur de la Terre|Les vagues|Ils la transforment en électricité.
+corps|Combien de doigts une main compte-t-elle ?|5|4|6|10|Le pouce peut toucher les quatre autres doigts.
+corps|Quel organe pompe le sang ?|Le cœur|Le foie|Le cerveau|L'estomac|Au repos, il bat environ 60 à 80 fois par minute chez l'adulte.
+corps|Avec quels organes respirons-nous ?|Les poumons|Les reins|Le foie|Les intestins|Le poumon gauche est un peu plus petit que le droit.
+corps|Quel organe sert à penser ?|Le cerveau|Le cœur|Le foie|La rate|Il pèse environ 1,4 kg.
+corps|Quel organe de la vue se trouve dans l'orbite ?|L'œil|L'oreille|Le nez|La langue|La partie colorée s'appelle l'iris.
+corps|Combien de sens cite-t-on traditionnellement chez l'être humain ?|5|3|7|10|La vue, l'ouïe, l'odorat, le goût et le toucher.
+corps|Quel sens utilise-t-on avec les oreilles ?|L'ouïe|La vue|L'odorat|Le goût|L'oreille interne sert aussi à garder l'équilibre.
+corps|Quelle articulation se trouve au milieu de la jambe ?|Le genou|Le coude|L'épaule|Le poignet|La rotule le protège à l'avant.
+corps|Quelle articulation relie le bras à l'avant-bras ?|Le coude|Le genou|La cheville|La hanche|Le biceps permet de le plier.
+corps|De quelle couleur est le sang humain ?|Rouge|Bleu|Vert|Jaune|Cette couleur vient de l'hémoglobine, qui contient du fer.
+corps|Quel spécialiste soigne les dents ?|Le dentiste|Le cardiologue|Le dermatologue|L'ophtalmologue|On conseille de se brosser les dents deux fois par jour.
+corps|Quel médecin soigne spécialement les enfants ?|Le pédiatre|Le cardiologue|Le vétérinaire|Le radiologue|Le mot vient du grec « pais », l'enfant.
+corps|Que mesure-t-on sur une balance dans une salle de bains ?|Le poids|La taille|La température|La tension|Elle s'affiche en kilogrammes.
+corps|Quel organe reçoit d'abord les aliments après la bouche et l'œsophage ?|L'estomac|Le foie|Le poumon|Le cœur|Il les mélange à des sucs très acides.
+corps|Comment s'appelle l'ensemble des os du corps ?|Le squelette|La musculature|La peau|La circulation|Un adulte a en général 206 os.
+corps|Quel doigt est le plus petit de la main ?|L'auriculaire|Le pouce|L'index|Le majeur|Son nom vient de l'oreille : il est assez fin pour y entrer.
+corps|Quelle maladie donne souvent des petits boutons qui grattent aux enfants ?|La varicelle|La grippe|L'asthme|Le diabète|En général, on ne l'attrape qu'une fois.
+corps|Quel os protège le cerveau ?|Le crâne|Le fémur|Le tibia|La clavicule|Il est fait de plusieurs os soudés entre eux.
+corps|Quelle partie du corps porte les cils ?|Les paupières|Les lèvres|Les oreilles|Les mains|Ils protègent les yeux de la poussière.
+nat|De quelle couleur sont la plupart des feuilles au printemps ?|Vertes|Bleues|Noires|Violettes|Cette couleur vient de la chlorophylle.
+nat|Quelle fleur jaune se tourne vers le Soleil et donne de l'huile ?|Le tournesol|La rose|Le lilas|Le muguet|Seules les jeunes plantes suivent vraiment le Soleil.
+nat|Quelle fleur offre-t-on le 1er mai en France ?|Le muguet|La tulipe|Le mimosa|L'orchidée|Ses clochettes blanches sont censées porter bonheur.
+nat|Quelle fleur a des épines et symbolise l'amour ?|La rose|La marguerite|Le tournesol|La jonquille|Les botanistes parlent d'aiguillons plutôt que d'épines.
+nat|Quel arbre donne des pommes ?|Le pommier|Le poirier|Le cerisier|Le chêne|Il fleurit en avril ou en mai.
+nat|Quel arbre donne des olives ?|L'olivier|Le pin|Le bouleau|Le figuier|Certains oliviers vivent plus de mille ans.
+nat|Quel arbre décore-t-on à Noël ?|Le sapin|Le chêne|Le palmier|Le saule|Le Nordmann est un vrai sapin, mais d'autres arbres de Noël sont des épicéas.
+nat|Quelle plante piquante pousse dans le désert et stocke l'eau ?|Le cactus|La fougère|Le nénuphar|Le lierre|Ses épines sont des feuilles transformées.
+nat|Quelle partie de la plante se trouve en général sous la terre ?|Les racines|Les pétales|Les feuilles|Les fruits|Elles puisent l'eau et les sels minéraux.
+nat|En quelle saison les feuilles des arbres tombent-elles ?|En automne|Au printemps|En été|À Pâques|L'arbre économise ainsi l'eau pendant l'hiver.
+nat|Quel fruit jaune et long pousse en régime ?|La banane|Le citron|L'ananas|La mangue|Le bananier est en fait une herbe géante.
+nat|Avec quel fruit fait-on le vin ?|Le raisin|La pomme|La poire|La cerise|Avec la pomme, on fait du cidre.
+nat|Quelle petite plante cherche-t-on avec quatre feuilles pour avoir de la chance ?|Le trèfle|Le houx|Le lierre|La menthe|Il en a normalement trois.
+nat|Quelle fleur est l'emblème des Pays-Bas ?|La tulipe|Le lotus|Le lys|L'iris|Elle est pourtant originaire d'Asie.
+nat|Quelle fleur effeuille-t-on en disant « un peu, beaucoup, passionnément » ?|La marguerite|La rose|La tulipe|La violette|Son cœur jaune est fait de dizaines de petites fleurs.
+nat|Quel gaz les arbres rejettent-ils à la lumière ?|L'oxygène|L'hélium|Le butane|Le méthane|Ils absorbent en même temps du dioxyde de carbone.
+nat|Quelle plante fait pleurer quand on touche ses feuilles urticantes ?|L'ortie|La laitue|Le basilic|La lavande|Ses poils libèrent un liquide irritant. On peut pourtant en faire de la soupe.
+nat|Quelle fleur violette parfume les champs de Provence ?|La lavande|Le coquelicot|Le muguet|Le tournesol|On en tire une huile essentielle.
+nat|Quel arbre pousse sur les plages tropicales et donne des noix de coco ?|Le cocotier|Le sapin|Le platane|Le peuplier|C'est une sorte de palmier.
+nat|Que compte-t-on dans un tronc coupé pour connaître l'âge d'un arbre ?|Les cernes|Les branches|Les feuilles|Les racines|L'arbre ajoute un cerne par an dans nos régions.
+nat|Quel légume orange pousse sous la terre ?|La carotte|La tomate|La courgette|L'épinard|C'est une racine.
+art|Quelle pyramide se trouve devant un célèbre musée parisien ?|La pyramide du Louvre|La pyramide de Khéops|La pyramide du Soleil|La pyramide de Djoser|Elle est en verre et date de 1989.
+art|De quel pays venait le peintre Vincent van Gogh ?|Des Pays-Bas|D'Espagne|D'Italie|De Russie|Il a peint une grande partie de ses toiles en France.
+art|De quel pays venait Pablo Picasso ?|D'Espagne|D'Italie|Du Mexique|Du Portugal|Il est né à Malaga en 1881.
+art|De quel pays venait Léonard de Vinci ?|D'Italie|De France|De Grèce|D'Allemagne|Il est né près de Vinci, en Toscane, et mort en France, à Amboise.
+art|Quel peintre a représenté les nymphéas de son jardin de Giverny ?|Claude Monet|Pablo Picasso|Salvador Dalí|Léonard de Vinci|Il a peint environ 250 toiles sur ce thème.
+art|Quelles fleurs Van Gogh a-t-il peintes dans un vase ?|Des tournesols|Des roses|Des tulipes|Des orchidées|Il voulait en décorer la chambre de son ami Gauguin.
+art|Quel peintre a peint des montres molles ?|Salvador Dalí|Claude Monet|Auguste Renoir|Paul Cézanne|Le tableau s'appelle « La Persistance de la mémoire ».
+art|Dans quel musée se trouve « La Joconde » ?|Au Louvre|Au musée d'Orsay|Au Prado|Au British Museum|Elle y est protégée par une vitre blindée.
+art|Dans quelle ville se trouve le musée du Louvre ?|Paris|Lyon|Londres|Rome|Une antenne a aussi ouvert à Lens en 2012.
+art|Comment appelle-t-on un portrait que l'artiste fait de lui-même ?|Un autoportrait|Une nature morte|Un paysage|Une caricature|Van Gogh en a peint plus de trente-cinq.
+art|Quelle couleur obtient-on en mélangeant du bleu et du jaune ?|Du vert|De l'orange|Du violet|Du marron|Le bleu et le rouge donnent du violet.
+art|Quelle couleur obtient-on en mélangeant du rouge et du jaune ?|De l'orange|Du vert|Du violet|Du gris|C'est une couleur dite secondaire.
+art|Quelle couleur obtient-on en mélangeant du blanc et du noir ?|Du gris|Du bleu|Du rose|Du vert|On parle de nuances de gris.
+art|Quel outil un peintre utilise-t-il pour étaler sa peinture ?|Un pinceau|Un marteau|Une scie|Une aiguille|On peut aussi peindre au couteau.
+art|Sur quoi un peintre pose-t-il sa toile pour travailler ?|Un chevalet|Une enclume|Un pupitre|Un établi|On peut le régler en hauteur.
+art|Sur quoi un peintre mélange-t-il ses couleurs ?|Une palette|Un tapis|Un miroir|Une ardoise|Elle a souvent un trou pour le pouce.
+art|Comment appelle-t-on l'artiste qui réalise des statues ?|Un sculpteur|Un graveur|Un architecte|Un photographe|Rodin et Michel-Ange en sont deux exemples célèbres.
+art|Quel monument parisien porte le nom de son constructeur, Gustave ?|La tour Eiffel|L'Arc de triomphe|Le Panthéon|Notre-Dame|Elle a été construite pour l'Exposition universelle de 1889.
+art|Quel artiste américain a peint des boîtes de soupe et Marilyn Monroe ?|Andy Warhol|Claude Monet|Auguste Rodin|Edgar Degas|C'est une figure du pop art.
+art|Comment appelle-t-on une peinture faite sur un mur ?|Une fresque|Une estampe|Une aquarelle|Une miniature|Le plafond de la chapelle Sixtine en est couvert.
+art|Avec quoi dilue-t-on la peinture à l'aquarelle ?|De l'eau|De l'huile|De la cire|Du vernis|Son nom vient d'ailleurs du latin « aqua ».
+art|Que représente une « nature morte » ?|Des objets ou des fruits|Une bataille|Une tempête|Un roi|Cézanne en a peint beaucoup avec des pommes.
+art|Quel artiste de rue a créé « La Petite Fille au ballon » ?|Banksy|Claude Monet|Pablo Picasso|Andy Warhol|Une version s'est autodétruite après sa vente en 2018.
+art|Quelles danseuses Edgar Degas a-t-il souvent peintes ?|Des ballerines|Des danseuses de flamenco|Des danseuses de samba|Des danseuses de tango|Il observait les élèves de l'Opéra de Paris.
+art|Quel art consiste à plier du papier ?|L'origami|L'ikebana|La mosaïque|La poterie|Le mot est japonais.
+lit|Quelle petite fille au chaperon rencontre le loup dans la forêt ?|Le Petit Chaperon rouge|Cendrillon|Blanche-Neige|Raiponce|Charles Perrault en a publié une version en 1697.
+lit|Qui a écrit « Le Petit Prince » ?|Antoine de Saint-Exupéry|Victor Hugo|Jules Verne|Molière|C'est l'un des livres les plus traduits au monde.
+lit|Quel animal le Petit Prince demande-t-il qu'on lui dessine ?|Un mouton|Un éléphant|Un chat|Un cheval|« S'il vous plaît, dessine-moi un mouton ! »
+lit|Qui a écrit des fables comme « Le Corbeau et le Renard » ?|Jean de La Fontaine|Émile Zola|Marcel Proust|Albert Camus|Il s'est beaucoup inspiré du Grec Ésope.
+lit|Que tient le corbeau dans son bec dans la fable de La Fontaine ?|Un fromage|Un poisson|Une noix|Un ver|Le renard le lui prend grâce à la flatterie.
+lit|Quel animal fait la course avec la tortue dans la fable de La Fontaine ?|Le lièvre|Le renard|Le loup|Le cheval|« Rien ne sert de courir ; il faut partir à point. »
+lit|Qui a écrit « Roméo et Juliette » ?|William Shakespeare|Molière|Victor Hugo|Jean Racine|La pièce date des années 1590.
+lit|Qui a écrit la saga « Harry Potter » ?|J. K. Rowling|Agatha Christie|J. R. R. Tolkien|Roald Dahl|Le premier tome est sorti en 1997.
+lit|Qui a écrit « Vingt Mille Lieues sous les mers » ?|Jules Verne|Alexandre Dumas|Émile Zola|Voltaire|Le capitaine Nemo y commande le Nautilus.
+lit|Combien sont en réalité les héros des « Trois Mousquetaires » avec d'Artagnan ?|Quatre|Deux|Cinq|Sept|Athos, Porthos, Aramis et d'Artagnan.
+lit|Qui a écrit « Les Trois Mousquetaires » ?|Alexandre Dumas|Jules Verne|Molière|Honoré de Balzac|Le roman est paru en 1844.
+lit|Quel personnage bossu Victor Hugo a-t-il imaginé à Notre-Dame de Paris ?|Quasimodo|Cosette|Gavroche|Javert|Il est amoureux d'Esmeralda.
+lit|Quel détective habite au 221B Baker Street ?|Sherlock Holmes|Hercule Poirot|Le commissaire Maigret|Arsène Lupin|Il a été créé par Arthur Conan Doyle.
+lit|Quel est le nom du fidèle ami de Sherlock Holmes ?|Watson|Hastings|Robin|Sancho|Il est médecin et raconte les enquêtes.
+lit|Quel gentleman cambrioleur Maurice Leblanc a-t-il créé ?|Arsène Lupin|Sherlock Holmes|Rouletabille|Fantômas|La série « Lupin » avec Omar Sy s'en inspire.
+lit|Quel pantin voit son nez s'allonger quand il ment ?|Pinocchio|Guignol|Polichinelle|Arlequin|Il a été imaginé par l'Italien Carlo Collodi.
+lit|Quelle petite fille suit un lapin blanc au pays des merveilles ?|Alice|Wendy|Boucle d'or|Dorothée|Le livre de Lewis Carroll date de 1865.
+lit|Quel garçon refuse de grandir et vit au Pays imaginaire ?|Peter Pan|Oliver Twist|Tom Sawyer|Mowgli|Son ennemi est le capitaine Crochet.
+lit|Quel conte a pour héros un chat rusé qui porte des bottes ?|Le Chat botté|Barbe bleue|Peau d'âne|Le Petit Poucet|Il fait passer son maître pour le marquis de Carabas.
+lit|Que sème le Petit Poucet pour retrouver son chemin ?|Des cailloux|Des fleurs|Des pièces d'or|Des plumes|La deuxième fois, il sème du pain, que les oiseaux mangent.
+lit|Dans quel conte une princesse dort-elle cent ans ?|La Belle au bois dormant|Cendrillon|Le Petit Chaperon rouge|Hansel et Gretel|Elle s'est piqué le doigt avec un fuseau.
+lit|Quelle chaussure Cendrillon perd-elle au bal ?|Une pantoufle de verre|Une botte de cuir|Une sandale d'or|Un sabot de bois|Perrault écrit bien « verre ».
+lit|Qui a écrit « Le Seigneur des anneaux » ?|J. R. R. Tolkien|J. K. Rowling|Stephen King|George Orwell|Il était professeur à Oxford.
+lit|Quel vampire Bram Stoker a-t-il rendu célèbre ?|Dracula|Frankenstein|Nosferatu|Mister Hyde|Le roman est paru en 1897.
+mus|Combien de cordes une guitare classique a-t-elle ?|6|4|8|12|La basse en a en général quatre.
+mus|Quel instrument a des touches noires et blanches ?|Le piano|La flûte|Le tambour|La harpe|Un piano moderne en compte 88.
+mus|Sur quoi frappe-t-on avec des baguettes ?|La batterie|Le violon|La trompette|L'accordéon|Elle réunit des tambours et des cymbales.
+mus|Combien y a-t-il de musiciens dans un duo ?|2|3|4|1|À trois, c'est un trio, et à quatre, un quatuor.
+mus|Quelle note vient juste après « do » dans la gamme ?|Ré|Mi|Sol|La|Do, ré, mi, fa, sol, la, si.
+mus|Quel compositeur autrichien a écrit « La Flûte enchantée » ?|Mozart|Vivaldi|Chopin|Bizet|Il a composé ses premières pièces vers cinq ans.
+mus|Quel hymne national a été écrit par Rouget de Lisle ?|La Marseillaise|God Save the King|La Brabançonne|L'Ode à la joie|Il l'a composé à Strasbourg en 1792.
+mus|Quel chanteur était surnommé le « roi de la pop » ?|Michael Jackson|Elvis Presley|David Bowie|Prince|Son album « Thriller » est le plus vendu de l'histoire.
+mus|Quel groupe comptait John, Paul, George et Ringo ?|Les Beatles|Les Rolling Stones|Queen|Pink Floyd|Ils se sont séparés en 1970.
+mus|Quel chanteur belge a interprété « Alors on danse » ?|Stromae|Jacques Brel|Johnny Hallyday|M. Pokora|Son nom est « maestro » en verlan.
+mus|Quel duo français portait des casques de robots ?|Daft Punk|Air|Justice|Les Rita Mitsouko|Ils se sont séparés en 2021.
+mus|Comment s'appelle la personne qui dirige un orchestre ?|Le chef d'orchestre|Le soliste|Le choriste|Le luthier|Il tient souvent une petite baguette.
+mus|Quelle chanteuse québécoise interprète « My Heart Will Go On » ?|Céline Dion|Isabelle Boulay|Lara Fabian|Natasha St-Pier|C'est la chanson du film « Titanic ».
+jeu|Dans quel jeu dit-on « échec et mat » ?|Les échecs|Les dames|Le Monopoly|La belote|L'expression viendrait du persan et parle du roi vaincu.
+jeu|De quelle couleur sont les cases d'un damier classique ?|Noires et blanches|Rouges et vertes|Bleues et jaunes|Roses et grises|On joue uniquement sur les cases foncées.
+jeu|Combien de faces un dé classique a-t-il ?|6|4|8|12|Les faces opposées font toujours un total de 7.
+jeu|Quel est le plus grand total possible avec deux dés classiques ?|12|10|6|18|La somme la plus fréquente est 7.
+jeu|Quelle carte a le plus de valeur entre le valet, la dame et le roi à la bataille ?|Le roi|La dame|Le valet|Elles sont égales|Seul l'as bat le roi.
+jeu|Dans quel jeu forme-t-on des mots avec des lettres sur une grille ?|Le Scrabble|Le Cluedo|Les dominos|Le Risk|Il a été inventé par l'Américain Alfred Butts.
+jeu|Dans quel jeu cherche-t-on un assassin, une arme et une pièce ?|Le Cluedo|Le Monopoly|Le Uno|Le Trivial Pursuit|Le colonel Moutarde fait partie des suspects.
+jeu|Dans quel jeu avance-t-on sur une spirale de cases ornées d'un oiseau ?|Le jeu de l'oie|Les dames|Les échecs|Le backgammon|Le plateau compte en général 63 cases.
+jeu|Quel jeu de cartes oblige à crier son nom quand il ne reste qu'une carte ?|Le Uno|La belote|Le poker|Le tarot|Uno veut dire « un » en italien et en espagnol.
+jeu|Quel petit personnage jaune mange des pastilles en fuyant des fantômes ?|Pac-Man|Sonic|Mario|Link|Le jeu est sorti au Japon en 1980.
+jeu|Quel hérisson bleu court très vite dans les jeux Sega ?|Sonic|Kirby|Yoshi|Crash|Il collectionne les anneaux d'or.
+jeu|Quel Pokémon jaune accompagne Sacha ?|Pikachu|Salamèche|Bulbizarre|Carapuce|C'est un Pokémon de type électrique.
+jeu|Dans quel jeu vidéo construit-on un monde avec des cubes ?|Minecraft|Fortnite|FIFA|Les Sims|C'est l'un des jeux les plus vendus de l'histoire.
+jeu|Dans quel jeu vidéo faut-il emboîter des pièces qui tombent ?|Tetris|Pac-Man|Pong|Space Invaders|Il a été créé en URSS par Alexeï Pajitnov.
+jeu|Comment s'appelle le frère de Mario ?|Luigi|Wario|Toad|Bowser|Il est habillé en vert.
+jeu|Quelle princesse Mario doit-il souvent sauver ?|Peach|Zelda|Daisy|Harmonie|Elle est enlevée par Bowser.
+jeu|Dans quel jeu de plein air lance-t-on des boules près d'un cochonnet ?|La pétanque|Le croquet|Le golf|Les quilles|Le nom vient du provençal « pieds ancrés ».
+jeu|Que doit-on faire tomber au bowling ?|Des quilles|Des boîtes|Des dominos|Des cubes|Il y en a dix sur chaque piste.
+jeu|Quel jeu consiste à retrouver des paires de cartes identiques ?|Le Memory|Le poker|Le tarot|La bataille|Il faut bien se souvenir de l'endroit des cartes.
+jeu|Quel casse-tête a des faces de six couleurs qu'il faut remettre en ordre ?|Le Rubik's Cube|Le puzzle|Le taquin|Le sudoku|Il a été inventé par un Hongrois, Ernő Rubik.
+jeu|Avec quels chiffres remplit-on une grille de sudoku classique ?|De 1 à 9|De 0 à 5|De 1 à 6|De 1 à 20|Chaque chiffre apparaît une fois par ligne, colonne et carré.
+jeu|De quel pays viennent les briques Lego ?|Du Danemark|Des États-Unis|De France|Du Japon|Le nom vient de « leg godt », « joue bien » en danois.
+monde|Quelle est la capitale de la France ?|Paris|Lyon|Marseille|Bordeaux|La ville compte environ deux millions d'habitants.
+monde|Quelle langue parle-t-on au Brésil ?|Le portugais|L'espagnol|Le français|L'italien|C'est un héritage de la colonisation portugaise.
+monde|Quelle langue parle-t-on au Mexique ?|L'espagnol|Le portugais|L'anglais|L'italien|C'est le pays qui compte le plus d'hispanophones.
+monde|Quelle est la monnaie des États-Unis ?|Le dollar|L'euro|La livre|Le yen|On le surnomme « billet vert ».
+monde|Quelle est la monnaie de l'Allemagne ?|L'euro|Le mark|Le franc|La couronne|Il a remplacé le mark en 2002.
+monde|Dans quel pays se trouve la ville de Barcelone ?|En Espagne|Au Portugal|En Italie|En France|C'est la capitale de la Catalogne.
+monde|Dans quel pays se trouve la ville de Sydney ?|En Australie|Au Canada|En Afrique du Sud|En Irlande|Ce n'est pas la capitale : c'est Canberra.
+monde|Dans quel pays se trouve la ville de Marrakech ?|Au Maroc|En Égypte|En Turquie|En Inde|On la surnomme « la ville rouge ».
+monde|Quel animal bondissant est le symbole de l'Australie ?|Le kangourou|Le lion|Le tigre|Le panda|Il figure sur les armoiries du pays.
+monde|Quel pays est célèbre pour ses pandas géants ?|La Chine|L'Inde|Le Brésil|Le Kenya|Ils se nourrissent presque uniquement de bambou.
+monde|Quel pays est célèbre pour la samba et le carnaval de Rio ?|Le Brésil|Le Mexique|Cuba|L'Argentine|Les écoles de samba défilent dans le Sambodrome.
+monde|Dans quelle ville se trouve la statue de la Liberté ?|New York|Washington|Los Angeles|Chicago|Elle a été offerte par la France.
+monde|Sur quel continent se trouve l'Égypte ?|L'Afrique|L'Asie|L'Europe|L'Amérique|Le Sinaï, lui, est en Asie.
+fr|Quelle ville est surnommée la cité phocéenne ?|Marseille|Nice|Lille|Nantes|Elle a été fondée par des Grecs de Phocée vers 600 av. J.-C.
+fr|Quel fleuve traverse Paris ?|La Seine|La Loire|Le Rhône|La Garonne|Elle se jette dans la Manche au Havre.
+fr|Quel est le plus haut sommet de France ?|Le mont Blanc|Le puy de Dôme|Le Vignemale|Le ballon d'Alsace|Il culmine à un peu plus de 4 800 mètres.
+fr|Quelle île française est surnommée l'île de Beauté ?|La Corse|La Réunion|Oléron|Ré|Ajaccio est son chef-lieu.
+fr|Dans quelle ville se trouve la Canebière ?|Marseille|Lyon|Toulouse|Nice|Cette avenue descend vers le Vieux-Port.
+fr|Quelle ville est surnommée la ville rose ?|Toulouse|Lille|Rennes|Strasbourg|Elle doit ce surnom à ses briques.
+fr|Quelle région est célèbre pour ses crêpes et ses galettes ?|La Bretagne|L'Alsace|La Provence|La Corse|La galette y est faite de farine de sarrasin.
+fr|Quelle région est célèbre pour la choucroute et les cigognes ?|L'Alsace|La Bretagne|Le Pays basque|La Normandie|Strasbourg en est la plus grande ville.
+fr|Quelle ville est célèbre pour sa moutarde ?|Dijon|Reims|Brest|Nice|C'est l'ancienne capitale des ducs de Bourgogne.
+fr|Dans quelle région produit-on le camembert ?|En Normandie|En Corse|En Alsace|En Provence|Camembert est un village de l'Orne.
+fr|Quel vin pétillant porte le nom de sa région, près de Reims ?|Le champagne|Le beaujolais|Le bordeaux|Le muscadet|Dom Pérignon a contribué à l'améliorer, mais ne l'a pas inventé.
+fr|Dans quelle ville se trouve la tour Eiffel ?|Paris|Lyon|Lille|Nantes|Elle mesure 330 mètres avec ses antennes.
+fr|Quel plat provençal de poissons vient de Marseille ?|La bouillabaisse|Le cassoulet|La raclette|La potée|On la sert avec de la rouille et des croûtons.
+fr|Quelle région est célèbre pour ses champs de lavande et ses cigales ?|La Provence|La Lorraine|La Picardie|La Bretagne|Le plateau de Valensole est l'un des plus photographiés.
+fr|Quelle ville alsacienne accueille le Parlement européen ?|Strasbourg|Mulhouse|Colmar|Metz|Les sessions s'y tiennent en général une fois par mois.
+fr|Quel monument breton rappelle Obélix ?|Le menhir|Le donjon|L'arc de triomphe|Le phare|Les alignements de Carnac en comptent près de 3 000.
+fr|Comment appelle-t-on les habitants de Paris ?|Les Parisiens|Les Lutins|Les Parisois|Les Pariens|La ville s'appelait Lutèce à l'époque romaine.
+fr|Comment appelle-t-on les habitants de Lyon ?|Les Lyonnais|Les Lions|Les Lyoniens|Les Lyonnois|La ville est au confluent du Rhône et de la Saône.
+fr|Dans quelle ville les 24 Heures automobiles ont-elles lieu ?|Le Mans|Lyon|Rouen|Brest|La première édition date de 1923.
+fr|Quelle ville célèbre la fête des Lumières le 8 décembre ?|Lyon|Paris|Bordeaux|Montpellier|Les habitants posent des lumignons à leurs fenêtres.
+fr|Quelle ville du Sud accueille un festival de théâtre chaque été ?|Avignon|Lille|Metz|Caen|Il a été créé par Jean Vilar en 1947.
+fr|Sur le pont de quelle ville danse-t-on dans une chanson ?|Avignon|Cahors|Tours|Bayonne|C'est le pont Saint-Bénézet.
+fr|Quel mont entouré par la mer se visite en Normandie ?|Le Mont-Saint-Michel|Le mont Ventoux|Le mont Dore|Le mont Blanc|Il reçoit plusieurs millions de visiteurs par an.
+fr|Quelle grande ville du Nord est célèbre pour sa braderie ?|Lille|Nantes|Dijon|Tours|On y mange traditionnellement des moules-frites.
+fr|Quelle ville est réputée pour ses vins et ses cannelés ?|Bordeaux|Lille|Grenoble|Strasbourg|Le cannelé est parfumé au rhum et à la vanille.
+fr|Quelles montagnes séparent la France de l'Italie ?|Les Alpes|Les Vosges|Les Pyrénées|Le Jura|Le mont Blanc en est le sommet le plus élevé.
+fr|Quelle mer borde la Côte d'Azur ?|La Méditerranée|La Manche|La mer du Nord|L'Atlantique|Nice, Cannes et Antibes s'y trouvent.
+fr|Quel plat du Sud-Ouest associe haricots blancs, canard et saucisse ?|Le cassoulet|La choucroute|La quiche|La tartiflette|Castelnaudary, Toulouse et Carcassonne s'en disputent la recette.
+fr|Quelle région a donné son nom à une quiche aux lardons ?|La Lorraine|La Bretagne|L'Auvergne|La Corse|La recette d'origine ne contient pas de fromage.
+fr|Dans quelle ville se trouve le célèbre château de Louis XIV ?|Versailles|Chantilly|Blois|Amboise|On y visite la galerie des Glaces.
+mon|Sur quelle avenue parisienne se trouve l'Arc de triomphe ?|Les Champs-Élysées|La rue de Rivoli|Le boulevard Haussmann|L'avenue Foch|L'avenue le relie à la place de la Concorde.
+mon|Quelle tour penche dans une ville d'Italie ?|La tour de Pise|La tour Eiffel|La tour de Londres|Big Ben|Elle s'est mise à pencher dès sa construction.
+mon|Quelle cathédrale parisienne a brûlé en avril 2019 ?|Notre-Dame|Le Sacré-Cœur|Saint-Sulpice|La Madeleine|Elle a rouvert en décembre 2024.
+mon|Dans quelle ville se trouve le Colisée ?|Rome|Athènes|Venise|Madrid|Il pouvait accueillir environ 50 000 spectateurs.
+mon|Dans quelle ville se trouve le Parthénon ?|Athènes|Rome|Le Caire|Istanbul|Il domine la ville depuis l'Acropole.
+mon|Dans quel pays se trouve le Taj Mahal ?|En Inde|En Chine|En Iran|En Égypte|C'est un tombeau construit par un empereur pour son épouse.
+mon|Quel animal au visage humain garde les pyramides de Gizeh ?|Le Sphinx|Le Minotaure|Le Dragon|Le Griffon|Il a un corps de lion.
+mon|Quel monument parisien est entièrement fait de fer et mesure 330 mètres ?|La tour Eiffel|L'Arc de triomphe|Le Louvre|Le Panthéon|Elle est repeinte environ tous les sept ans.
+mon|Quel palais français possède une galerie des Glaces ?|Versailles|Le Louvre|L'Élysée|Fontainebleau|Elle compte 357 miroirs.
+mon|Qui habite au palais de l'Élysée ?|Le président de la République|Le Premier ministre|Le maire de Paris|Le roi|Il est la résidence des présidents depuis 1848.
+mon|Quel palais londonien est la résidence officielle du roi ?|Buckingham|Versailles|Kensington|Windsor|La relève de la garde attire de nombreux touristes.
+mon|Quelle basilique blanche domine la butte Montmartre ?|Le Sacré-Cœur|Notre-Dame|Saint-Denis|La Madeleine|Sa pierre blanchit avec la pluie.
+mon|Quel pays a construit la Grande Muraille pour se protéger des envahisseurs ?|La Chine|Le Japon|L'Inde|La Russie|Contrairement à la légende, on ne la voit pas depuis la Lune à l'œil nu.
+gas|Avec quoi fait-on les frites ?|Des pommes de terre|Des carottes|Du riz|Des navets|Les Belges et les Français s'en disputent l'invention.
+gas|De quel pays vient la pizza ?|D'Italie|De France|D'Espagne|De Grèce|La margherita est née à Naples.
+gas|Quel fromage fondu mange-t-on avec des pommes de terre et de la charcuterie ?|La raclette|Le roquefort|La mozzarella|La feta|Son nom vient de l'action de racler le fromage.
+gas|Quel produit les abeilles fabriquent-elles ?|Le miel|Le sucre|La confiture|Le sirop d'érable|Le sirop d'érable, lui, vient de la sève d'un arbre.
+gas|Quel ingrédient fait lever le pain ?|La levure|Le sel|L'huile|Le poivre|Elle produit des bulles de gaz dans la pâte.
+gas|Quel fruit trouve-t-on dans le guacamole ?|L'avocat|La banane|Le kiwi|Le melon|C'est une recette mexicaine.
+gas|Avec quel lait fait-on le roquefort ?|Le lait de brebis|Le lait de vache|Le lait de chèvre|Le lait de soja|Il est affiné dans les caves de Roquefort-sur-Soulzon.
+gas|Que mange-t-on pour l'Épiphanie en France ?|La galette des rois|La bûche|Des crêpes|Des œufs en chocolat|Celui qui trouve la fève devient roi ou reine.
+lang|Combien de lettres l'alphabet français compte-t-il ?|26|24|28|30|Six d'entre elles sont des voyelles.
+lang|Quel est le contraire de « grand » ?|Petit|Haut|Large|Long|On parle aussi d'antonyme.
+lang|Quel est le pluriel de « cheval » ?|Chevaux|Chevals|Chevales|Chevaus|Mais on dit « des festivals » et « des carnavals ».
+lang|Que veut dire « il pleut des cordes » ?|Il pleut beaucoup|Il pleut un peu|Il neige|Il fait beau|Les Anglais disent qu'il pleut des chats et des chiens.
+lang|Que veut dire « donner sa langue au chat » ?|Renoncer à deviner|Se taire|Mentir|Manger trop vite|On le dit quand on demande la réponse.
+lang|Que veut dire « avoir un chat dans la gorge » ?|Être enroué|Avoir faim|Être en colère|Avoir peur|Les Anglais, eux, y ont une grenouille.
+lang|Complétez le proverbe : « Qui vole un œuf vole un... »|Bœuf|Mouton|Poulet|Trésor|Un petit délit peut en annoncer un plus grand.
+lang|Complétez le proverbe : « Quand le chat n'est pas là, les souris... »|Dansent|Dorment|Mangent|Pleurent|Sans surveillance, chacun fait ce qu'il veut.
+lang|Quel mot anglais veut dire « bonjour » ?|Hello|Goodbye|Thank you|Please|« Goodbye » veut dire « au revoir ».
+lang|Quel mot anglais veut dire « merci » ?|Thank you|Sorry|Hello|Yes|En allemand, on dit « danke ».
+lang|Quel mot italien utilise-t-on aussi en français pour dire « au revoir » ?|Ciao|Grazie|Prego|Pronto|En Italie, il sert aussi à dire bonjour.
+lang|Quel accent se trouve sur le premier « e » du mot « été » ?|L'accent aigu|L'accent grave|L'accent circonflexe|Le tréma|Il n'existe que sur la lettre « e ».
+ser|Dans quelle ville se passe la série « Friends » ?|New York|Los Angeles|Paris|Chicago|Les amis se retrouvent au café Central Perk.
+ser|Combien d'amis forment la bande de « Friends » ?|6|4|5|8|Rachel, Monica, Phoebe, Ross, Chandler et Joey.
+ser|De quelle couleur est la peau des Simpson ?|Jaune|Bleue|Verte|Rose|La série existe depuis 1989.
+ser|Comment s'appelle le père de la famille Simpson ?|Homer|Bart|Moe|Ned|Il travaille à la centrale nucléaire.
+ser|Dans quelle ville Bart Simpson habite-t-il ?|Springfield|New York|Gotham|Quahog|La série ne dit jamais dans quel État elle se trouve.
+ser|De quelle couleur est la combinaison des braqueurs de « La Casa de Papel » ?|Rouge|Verte|Bleue|Jaune|Ils portent aussi un masque de Salvador Dalí.
+ser|Quelle série coréenne met en scène des jeux d'enfants mortels ?|Squid Game|Stranger Things|Dark|Lupin|Elle est sortie sur Netflix en 2021.
+ser|Quel acteur français joue dans la série « Lupin » ?|Omar Sy|Jean Dujardin|Gad Elmaleh|Vincent Cassel|Il y joue Assane Diop.
+ser|Quelle lettre Zorro trace-t-il avec son épée ?|Un Z|Un X|Un O|Un V|Zorro veut dire « renard » en espagnol.
+ser|Quel est le métier du docteur House ?|Médecin|Avocat|Policier|Professeur|Il marche avec une canne.
+ser|Dans quelle série des dragons et des familles se disputent-ils un trône de fer ?|Game of Thrones|Vikings|The Crown|Kaamelott|Elle est adaptée des romans de George R. R. Martin.
+ser|Quel roi Alexandre Astier joue-t-il dans « Kaamelott » ?|Le roi Arthur|Louis XIV|Charlemagne|Henri IV|Il a aussi créé et réalisé la série.
+ser|Dans quelle ville se passe « Plus belle la vie » ?|Marseille|Lyon|Paris|Lille|Le quartier du Mistral est imaginaire.
+ser|Quels sont les prénoms du couple de « Un gars, une fille » ?|Jean et Alexandra|Marc et Sophie|Paul et Julie|Luc et Anne|Ils se surnomment Loulou et Chouchou.
+ser|Quel lieutenant porte un vieil imperméable et parle toujours de sa femme ?|Columbo|Kojak|Navarro|Magnum|Il revient toujours pour « une dernière chose ».
+ser|Quel est le métier de Julie Lescaut ?|Commissaire de police|Médecin|Avocate|Institutrice|Elle est jouée par Véronique Genest.
+ser|Dans « Mercredi », à quelle famille l'héroïne appartient-elle ?|La famille Addams|Les Simpson|Les Ingalls|Les Stark|Son père s'appelle Gomez et sa mère Morticia.
+ser|Dans quelle série un professeur de chimie devient-il trafiquant de drogue ?|Breaking Bad|Dr House|Friends|Lost|Le professeur s'appelle Walter White.
+ser|Où les survivants de « Lost » s'écrasent-ils ?|Sur une île|Dans le désert|En montagne|Sur la Lune|Leur avion reliait Sydney à Los Angeles.
+ser|Quelle reine la série « The Crown » raconte-t-elle ?|Élisabeth II|Victoria|Marie-Antoinette|Cléopâtre|Plusieurs actrices se succèdent dans le rôle.
+ser|Quels petits êtres bleus vivent dans des champignons ?|Les Schtroumpfs|Les Minions|Les Bisounours|Les Pokémon|Ils ont été créés par le Belge Peyo.
+inf|Quel objet déplace-t-on pour bouger le curseur d'un ordinateur ?|La souris|Le clavier|L'écran|L'imprimante|Elle a été inventée par Douglas Engelbart dans les années 1960.
+inf|Sur quoi tape-t-on pour écrire à l'ordinateur ?|Le clavier|La souris|Le micro|Le haut-parleur|En France, il est dit « AZERTY ».
+inf|Quel appareil sert à mettre un document sur papier ?|L'imprimante|Le scanner|Le modem|La webcam|Le scanner fait l'inverse.
+inf|Quelle entreprise fabrique l'iPhone ?|Apple|Samsung|Google|Microsoft|Le premier modèle est sorti en 2007.
+inf|Quelle entreprise a créé le système Windows ?|Microsoft|Apple|Google|Amazon|Elle a été fondée par Bill Gates et Paul Allen.
+inf|Quel est le moteur de recherche le plus utilisé au monde ?|Google|Bing|Yahoo|Qwant|Le verbe « googler » vient de son nom.
+inf|Sur quel site regarde-t-on des vidéos mises en ligne par tout le monde ?|YouTube|Wikipédia|LinkedIn|Gmail|Il appartient à Google depuis 2006.
+inf|Quelle encyclopédie en ligne chacun peut-il modifier ?|Wikipédia|Larousse|Universalis|Netflix|Elle existe depuis 2001.
+inf|Quel réseau social est célèbre pour ses courtes vidéos de danse ?|TikTok|LinkedIn|Pinterest|Skype|L'application appartient au groupe chinois ByteDance.
+inf|Que faut-il saisir avec son identifiant pour se connecter à un compte ?|Un mot de passe|Une adresse postale|Une photo|Un numéro de rue|Mieux vaut en choisir un différent pour chaque site.
+inf|Quelle application verte sert à envoyer des messages et à appeler ?|WhatsApp|Snapchat|Twitter|Facebook|Elle appartient à Meta.
+inf|Que veut dire « www » au début d'une adresse ?|World Wide Web|World War Web|Web World Win|Wide Wide Web|Le Web a été inventé par Tim Berners-Lee.
+inf|Quel petit objet se branche en USB pour transporter des fichiers ?|Une clé USB|Un clavier|Un câble HDMI|Un micro|Elle a remplacé la disquette et le CD.
+inf|Quelle touche du clavier sert à mettre un espace ?|La barre d'espace|La touche Entrée|La touche Échap|La touche F1|C'est la plus longue du clavier.
+inf|Quel est le raccourci pour copier sous Windows ?|Ctrl + C|Ctrl + V|Ctrl + Z|Ctrl + P|Ctrl + V sert à coller.
+inf|Comment appelle-t-on un petit visage jaune dans un message ?|Un émoji|Un pixel|Un cookie|Un onglet|Le mot vient du japonais.
+inf|Quel réseau social a été créé par Mark Zuckerberg ?|Facebook|Twitter|YouTube|Snapchat|Il l'a lancé en 2004, à l'université Harvard.
+inf|Quelle entreprise de vente en ligne Jeff Bezos a-t-il fondée ?|Amazon|eBay|Cdiscount|Alibaba|Elle ne vendait que des livres au début.
+inf|Comment appelle-t-on les minuscules points qui forment une image à l'écran ?|Les pixels|Les octets|Les puces|Les liens|Le mot vient de « picture element ».
+inf|Quel fruit croqué est le logo d'une marque d'ordinateurs ?|Une pomme|Une poire|Une orange|Une cerise|C'est le logo d'Apple.
+auto|Combien de roues une voiture a-t-elle en général ?|4|3|2|6|Sans compter la roue de secours.
+auto|Quel objet tourne-t-on pour diriger une voiture ?|Le volant|Le levier de vitesse|Le frein à main|Le rétroviseur|En Angleterre, il est placé à droite.
+auto|Que doit-on faire à un feu rouge ?|S'arrêter|Accélérer|Klaxonner|Tourner à droite|Au feu orange aussi, sauf si l'on ne peut plus s'arrêter sans danger.
+auto|De quelle couleur est le feu qui autorise à passer ?|Vert|Rouge|Orange|Bleu|Il clignote avant de changer dans certains pays.
+auto|Quelle forme le panneau STOP a-t-il ?|Un octogone|Un triangle|Un cercle|Un carré|On le reconnaît ainsi même de dos ou sous la neige.
+auto|De quel pays vient la marque Renault ?|De France|D'Allemagne|D'Italie|Du Japon|Elle a été fondée en 1899.
+auto|De quel pays vient la marque Ferrari ?|D'Italie|De France|D'Espagne|Des États-Unis|Ses voitures sortent de l'usine de Maranello.
+auto|De quel pays vient la marque Toyota ?|Du Japon|De Chine|De Corée du Sud|D'Allemagne|C'est l'un des premiers constructeurs mondiaux.
+auto|De quel pays vient la marque BMW ?|D'Allemagne|D'Autriche|De Suède|D'Italie|Le B du nom correspond à la Bavière.
+auto|De quel pays vient la marque Ford ?|Des États-Unis|D'Angleterre|D'Allemagne|De France|Elle a popularisé le travail à la chaîne.
+auto|Quel animal figure sur le logo de Peugeot ?|Un lion|Un cheval|Un taureau|Un jaguar|Il est utilisé par la marque depuis le XIXe siècle.
+auto|Combien d'anneaux le logo d'Audi compte-t-il ?|4|3|5|2|Chacun représente l'une des quatre marques d'origine.
+auto|Quel logo la marque Mercedes utilise-t-elle ?|Une étoile à trois branches|Un cheval cabré|Deux chevrons|Un losange|Elle évoque la terre, la mer et l'air.
+auto|Quel logo la marque Citroën utilise-t-elle ?|Deux chevrons|Un losange|Un lion|Une étoile|Ils rappellent la forme des dents d'un engrenage.
+auto|Quel logo la marque Renault utilise-t-elle ?|Un losange|Un lion|Deux chevrons|Un cercle|Il est utilisé depuis 1925.
+auto|Quelle marque de voitures électriques Elon Musk dirige-t-il ?|Tesla|Toyota|Volvo|Ford|Elle porte le nom de l'inventeur Nikola Tesla.
+auto|Quel véhicule a deux roues et des pédales ?|Le vélo|La moto|Le camion|Le tramway|En France, un vélo doit avoir une sonnette.
+auto|Quel véhicule roule sur des rails ?|Le train|Le bus|Le camion|Le scooter|Le tramway et le métro aussi, le plus souvent.
+auto|Que veut dire TGV ?|Train à grande vitesse|Train de grands voyages|Très grande voiture|Train gris et vert|Il roule jusqu'à 320 km/h en service.
+auto|Quel véhicule vole grâce à une grande hélice sur son toit ?|L'hélicoptère|L'avion|Le planeur|La fusée|Il peut rester immobile en l'air.
+auto|Quel engin envoie les astronautes dans l'espace ?|La fusée|L'avion|Le dirigeable|L'hélicoptère|Ariane est une famille de fusées européennes.
+auto|Quel véhicule navigue sous l'eau ?|Le sous-marin|Le voilier|Le ferry|La barque|Il se sert de réservoirs remplis d'eau pour plonger.
+auto|Quel véhicule rouge les pompiers utilisent-ils ?|Un camion|Un tracteur|Un tramway|Une moto|En France, on les appelle en composant le 18 ou le 112.
+auto|Quel véhicule un agriculteur utilise-t-il dans ses champs ?|Un tracteur|Un taxi|Un scooter|Un autobus|Ses grandes roues l'empêchent de s'enfoncer.
+auto|De quelle couleur sont les taxis de New York ?|Jaunes|Noirs|Rouges|Verts|On les appelle « yellow cabs ».
+auto|Quelle est la vitesse maximale sur autoroute en France par temps sec ?|130 km/h|110 km/h|90 km/h|150 km/h|Par temps de pluie, elle descend à 110 km/h.
+auto|Que doit-on boucler en montant dans une voiture ?|Sa ceinture|Ses lacets|Son casque|Son sac|Elle est obligatoire à l'avant comme à l'arrière.
+auto|Que doit porter un motard sur la tête ?|Un casque|Un bonnet|Une casquette|Un béret|Il doit aussi porter des gants en France.
+auto|Quel petit modèle de Citroën est surnommé « la deudeuche » ?|La 2 CV|La DS|La Méhari|L'Ami 6|Elle a été produite de 1948 à 1990.
+auto|Dans quel pays arrive-t-on en prenant le tunnel sous la Manche depuis la France ?|Au Royaume-Uni|En Irlande|En Espagne|En Norvège|Le tunnel a ouvert en 1994.
+myt|Quel dieu grec lance la foudre ?|Zeus|Poséidon|Hadès|Apollon|Il règne sur l'Olympe.
+myt|Quel dieu grec règne sur la mer avec un trident ?|Poséidon|Zeus|Hermès|Arès|Les Romains l'appelaient Neptune.
+myt|Quelle déesse romaine est celle de l'amour ?|Vénus|Junon|Minerve|Diane|Les Grecs l'appelaient Aphrodite.
+myt|Quel dieu nordique manie un marteau ?|Thor|Loki|Odin|Zeus|Son marteau s'appelle Mjöllnir.
+myt|Quel héros grec était connu pour sa force immense ?|Hercule|Ulysse|Orphée|Icare|Il a accompli douze travaux.
+myt|Quel cheval ailé trouve-t-on dans la mythologie grecque ?|Pégase|Bucéphale|Cerbère|Centaure|Il est né du sang de Méduse.
+myt|Quel animal fabuleux a une corne au milieu du front ?|La licorne|Le dragon|Le phénix|Le griffon|C'est l'emblème de l'Écosse.
+myt|Quel être fabuleux a une queue de poisson et un buste de femme ?|La sirène|La fée|La sorcière|La gorgone|Dans l'Antiquité grecque, les sirènes étaient plutôt des femmes-oiseaux.
+myt|Que cache-t-on dans le jardin à Pâques ?|Des œufs|Des bougies|Des citrouilles|Des guirlandes|La tradition dit que les cloches les apportent.
+myt|Quel est le livre sacré des musulmans ?|Le Coran|La Bible|La Torah|Le Talmud|Il compte 114 sourates.
+myt|Quel est le lieu de culte des musulmans ?|La mosquée|L'église|La synagogue|Le temple|L'appel à la prière est lancé depuis le minaret.
+myt|Que glisse-t-on sous l'oreiller des enfants pour la petite souris ?|Une dent|Un bonbon|Une lettre|Une chaussette|Dans d'autres pays, c'est la fée des dents qui passe.
+mode|Quelle couleur porte traditionnellement la mariée en Occident ?|Le blanc|Le noir|Le vert|Le rouge|La reine Victoria a popularisé cette couleur en 1840.
+mode|Que porte-t-on aux pieds sous ses chaussures ?|Des chaussettes|Des gants|Un bonnet|Une écharpe|Les bas et les collants montent plus haut.
+mode|Quel accessoire porte-t-on autour du cou en hiver ?|Une écharpe|Une ceinture|Des gants|Un bracelet|On parle aussi de cache-nez.
+mode|Que met-on aux mains quand il fait froid ?|Des gants|Des chaussettes|Un bonnet|Un collier|Les moufles, elles, ne séparent que le pouce.
+mode|Quel bijou porte-t-on au doigt ?|Une bague|Un collier|Un bracelet|Une broche|L'alliance se porte à l'annulaire.
+mode|Quel bijou porte-t-on au poignet ?|Un bracelet|Une bague|Un collier|Un diadème|À la cheville, on parle de chaîne ou de chevillère.
+mode|Quelle marque de sport a pour logo une virgule ?|Nike|Adidas|Puma|Reebok|On l'appelle le « swoosh ».
+mode|Quelle marque de sport a pour logo trois bandes ?|Adidas|Nike|Puma|Lacoste|Son nom vient de son fondateur, Adi Dassler.
+mode|Quel animal est le logo de Lacoste ?|Un crocodile|Un puma|Un cheval|Un lion|C'était le surnom du joueur de tennis René Lacoste.
+mode|Quel animal bondit sur le logo de Puma ?|Un félin|Un cerf|Un kangourou|Un cheval|La marque a été fondée par le frère du créateur d'Adidas.
+mode|Quelle créatrice a rendu célèbre la petite robe noire ?|Coco Chanel|Jeanne Lanvin|Sonia Rykiel|Vivienne Westwood|Son vrai prénom était Gabrielle.
+mode|Quel parfum de Chanel porte un numéro ?|Le N° 5|Le N° 1|Le N° 7|Le N° 100|Il a été lancé en 1921.
+mode|Quelle ville accueille une célèbre semaine de la mode, en France ?|Paris|Lyon|Nice|Brest|Avec Milan, Londres et New York, c'est l'une des quatre plus importantes.
+mode|En quelle matière sont faits les jeans ?|En coton|En soie|En laine|En cuir|Cette toile s'appelle le denim, du nom de la ville de Nîmes.
+mode|De quel animal vient le plus souvent la laine ?|Du mouton|De la vache|Du cochon|Du cheval|Le cachemire vient d'une chèvre.
+mode|Quel insecte produit la soie ?|Le ver à soie|L'abeille|La fourmi|La mouche|C'est la chenille d'un papillon, le bombyx du mûrier.
+mode|Quelle marque suédoise vend des meubles à monter soi-même ?|Ikea|Conforama|But|Habitat|Elle a été fondée par Ingvar Kamprad.
+mode|Quelle chaîne de fast-food a pour logo un grand M jaune ?|McDonald's|Burger King|KFC|Quick|Son plus célèbre hamburger est le Big Mac.
+mode|Quelle marque de pâte à tartiner contient des noisettes et du cacao ?|Nutella|Maïzena|Maille|Benco|Elle appartient à l'Italien Ferrero.
+mode|Quelle marque de pneus a pour mascotte un bonhomme blanc ?|Michelin|Goodyear|Pirelli|Dunlop|Il s'appelle Bibendum.
+mode|Quelle marque de petites briques est appréciée des enfants ?|Lego|Barbie|Playmobil|Hasbro|Elle vient du Danemark.
+mode|Quel chapeau rond et plat est associé aux Français ?|Le béret|Le sombrero|Le haut-de-forme|Le turban|Il vient du Béarn et du Pays basque.
+mode|Quel grand chapeau est associé au Mexique ?|Le sombrero|Le béret|La chapka|Le fez|Son nom vient de « sombra », l'ombre.
+mode|Quel vêtement traditionnel les Écossais portent-ils ?|Le kilt|Le kimono|Le sari|Le poncho|Son motif s'appelle le tartan.
+mode|Quel vêtement traditionnel japonais se ferme avec une large ceinture ?|Le kimono|Le kilt|Le sari|Le boubou|Cette ceinture s'appelle l'obi.
+mode|Que met-on sur son nez pour se protéger du soleil ?|Des lunettes de soleil|Un foulard|Une cravate|Un parapluie|L'indication CE et la catégorie renseignent sur leur protection.
+mode|Quel vêtement deux pièces porte le nom d'un atoll du Pacifique ?|Le bikini|Le tailleur|Le pyjama|Le jogging|Il a été présenté à Paris en 1946.

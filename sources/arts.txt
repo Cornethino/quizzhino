@@ -1,0 +1,40 @@
+Qui a peint « La Joconde » ?|Léonard de Vinci|Raphaël|Michel-Ange|Botticelli|Elle est exposée au Louvre, à Paris.
+Qui a peint « Guernica » ?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya|Le tableau dénonce le bombardement de la ville basque en 1937.
+Qui a peint « La Nuit étoilée » ?|Vincent van Gogh|Paul Gauguin|Claude Monet|Paul Cézanne|Il l'a peinte en 1889, à Saint-Rémy-de-Provence.
+Quel tableau de Monet a donné son nom à l'impressionnisme ?|Impression, soleil levant|Les Nymphéas|Le Déjeuner sur l'herbe|La Gare Saint-Lazare|Il représente le port du Havre.
+Qui a peint le plafond de la chapelle Sixtine ?|Michel-Ange|Raphaël|Léonard de Vinci|Le Caravage|Il y travaille de 1508 à 1512.
+Qui a sculpté « Le Penseur » ?|Auguste Rodin|Camille Claudel|Antoine Bourdelle|Aristide Maillol|La figure était d'abord prévue pour « La Porte de l'enfer ».
+Qui a peint « La Jeune Fille à la perle » ?|Johannes Vermeer|Rembrandt|Frans Hals|Rubens|On ne connaît que moins de quarante tableaux de lui.
+Qui a peint « Le Cri » ?|Edvard Munch|Gustav Klimt|Egon Schiele|Wassily Kandinsky|Ce peintre norvégien en a réalisé plusieurs versions.
+Qui a peint « Le Radeau de la Méduse » ?|Théodore Géricault|Eugène Delacroix|Jacques-Louis David|Gustave Courbet|Il s'inspire d'un naufrage réel survenu en 1816.
+Qui a peint « La Liberté guidant le peuple » ?|Eugène Delacroix|Théodore Géricault|Jacques-Louis David|Ingres|Le tableau évoque la révolution de juillet 1830, pas celle de 1789.
+Quel mouvement André Breton a-t-il fondé ?|Le surréalisme|Le cubisme|Le fauvisme|Le romantisme|Il en publie le Manifeste en 1924.
+Quel architecte a conçu la Sagrada Família ?|Antoni Gaudí|Santiago Calatrava|Le Corbusier|Ricardo Bofill|Il est mort en 1926, percuté par un tramway.
+Qui a conçu la pyramide du Louvre ?|Ieoh Ming Pei|Jean Nouvel|Renzo Piano|Frank Gehry|Elle a été inaugurée en 1989.
+Quelle artiste mexicaine est connue pour ses autoportraits ?|Frida Kahlo|Tina Modotti|Georgia O'Keeffe|Tamara de Lempicka|Elle a été l'épouse du peintre Diego Rivera.
+Qui a écrit « Les Misérables » ?|Victor Hugo|Émile Zola|Honoré de Balzac|Alexandre Dumas|Le roman paraît en 1862, pendant son exil à Guernesey.
+Qui a écrit « Madame Bovary » ?|Gustave Flaubert|Stendhal|Guy de Maupassant|George Sand|Le roman lui a valu un procès, qu'il a gagné, en 1857.
+Quel roman raconte l'ascension de Julien Sorel ?|Le Rouge et le Noir|Bel-Ami|Le Père Goriot|La Chartreuse de Parme|Stendhal le publie en 1830.
+Qui a écrit « Les Fleurs du mal » ?|Charles Baudelaire|Arthur Rimbaud|Paul Verlaine|Stéphane Mallarmé|Six poèmes ont été interdits par la justice en 1857.
+Quel roman de Zola se passe dans les mines du Nord ?|Germinal|L'Assommoir|Nana|Au Bonheur des Dames|Il appartient au cycle des Rougon-Macquart.
+Quelle pièce de Molière met en scène un avare nommé Harpagon ?|L'Avare|Tartuffe|Le Misanthrope|Le Bourgeois gentilhomme|Dans « Le Misanthrope », le héros se nomme Alceste.
+Quel auteur a écrit « Le Cid » ?|Pierre Corneille|Jean Racine|Molière|Marivaux|La pièce est créée en 1637.
+Quel philosophe a écrit « Candide » ?|Voltaire|Jean-Jacques Rousseau|Denis Diderot|Montesquieu|Ce conte de 1759 se conclut par « il faut cultiver notre jardin ».
+Qui a écrit « Du contrat social » ?|Jean-Jacques Rousseau|Voltaire|Montesquieu|John Locke|Le livre paraît en 1762.
+Qui a écrit « L'Étranger » ?|Albert Camus|Jean-Paul Sartre|André Malraux|Boris Vian|Son héros, Meursault, vit à Alger.
+Qui a écrit « Le Deuxième Sexe » ?|Simone de Beauvoir|Marguerite Duras|Marguerite Yourcenar|Colette|« On ne naît pas femme : on le devient. »
+Qui est la première femme élue à l'Académie française ?|Marguerite Yourcenar|Simone de Beauvoir|Colette|Marguerite Duras|Elle est élue en 1980.
+Quel est le premier volume d'« À la recherche du temps perdu » ?|Du côté de chez Swann|Le Temps retrouvé|Sodome et Gomorrhe|La Prisonnière|Marcel Proust le publie à compte d'auteur en 1913.
+Qui a écrit « Don Quichotte » ?|Miguel de Cervantes|Lope de Vega|Federico García Lorca|Calderón|La première partie paraît en 1605.
+Dans quelle ville se passe « Roméo et Juliette » ?|Vérone|Venise|Florence|Rome|Shakespeare l'a écrite vers 1595.
+Qui a écrit « Crime et Châtiment » ?|Fiodor Dostoïevski|Léon Tolstoï|Anton Tchekhov|Nicolas Gogol|Le héros, Raskolnikov, est un étudiant de Saint-Pétersbourg.
+Qui a écrit « Guerre et Paix » ?|Léon Tolstoï|Fiodor Dostoïevski|Alexandre Pouchkine|Ivan Tourgueniev|Le roman a pour toile de fond les guerres napoléoniennes.
+Qui a écrit « 1984 » ?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells|« Big Brother » vient de ce roman de 1949.
+Qui a écrit « Cent ans de solitude » ?|Gabriel García Márquez|Jorge Luis Borges|Pablo Neruda|Mario Vargas Llosa|L'auteur colombien a reçu le Nobel en 1982.
+Qui a écrit « La Métamorphose » ?|Franz Kafka|Stefan Zweig|Thomas Mann|Hermann Hesse|Gregor Samsa se réveille un matin transformé en insecte.
+Qui a écrit « Frankenstein » ?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Emily Brontë|Elle a commencé le roman à 18 ans, près du lac Léman.
+Quel détective Agatha Christie a-t-elle créé ?|Hercule Poirot|Sherlock Holmes|Jules Maigret|Arsène Lupin|Il est belge. Miss Marple est son autre grande héroïne.
+Dans quelle épopée Ulysse tente-t-il de rentrer à Ithaque ?|L'Odyssée|L'Iliade|L'Énéide|La Théogonie|« L'Iliade » raconte un épisode de la guerre de Troie.
+Qui guide Dante en Enfer dans « La Divine Comédie » ?|Virgile|Homère|Ovide|Béatrice|Béatrice prend le relais au Paradis.
+Qui a composé « Les Quatre Saisons » ?|Antonio Vivaldi|Jean-Sébastien Bach|Joseph Haydn|Georg Friedrich Haendel|Ce sont quatre concertos pour violon, publiés en 1725.
+Quel compositeur, devenu sourd, a écrit la « Neuvième Symphonie » ?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Franz Schubert|Johannes Brahms|Son « Ode à la joie » est devenue l'hymne européen.
