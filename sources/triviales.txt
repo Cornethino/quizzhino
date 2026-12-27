@@ -1,0 +1,26 @@
+# Questions trop évidentes, retirées du niveau facile (et du jeu) quand la difficulté a été relevée.
+q10_1 q10_4 q10_6 q48_1 q48_2 q48_6 q49_2 q49_3 q49_4 q49_7 q49_8 q49_9 q49_10 q50_1 q50_2 q50_3 q50_6 q50_9 q50_10 q116_7 q145_1 q184_5 q237_1 q237_3 q237_4 q237_7
+zart9 zart11 zart12 zart13 zart14 zart15 zart16 zart17 zart18 zart21
+q44_1 q44_4 q132_7 zauto1 zauto2 zauto3 zauto4 zauto6 zauto7 zauto13 zauto17 zauto18 zauto19 zauto20 zauto21 zauto22 zauto23 zauto24 zauto27 zauto28 zauto30
+q2_1 q2_2 q2_4 q2_6 q2_7 q2_8 q2_9 q2_10 q4_4 q4_6 q4_10 q52_1 q93_5 q93_6 q93_7 q114_1 q114_2 q114_8 q3_7
+q15_9 q16_7 q63_2 q90_3 q90_7 q92_4
+q58_1 q58_5 q58_6 q58_7 q58_9 zcorps1 zcorps2 zcorps3 zcorps4 zcorps5 zcorps6 zcorps7 zcorps8 zcorps9 zcorps10 zcorps11 zcorps12 zcorps13 zcorps15 zcorps18 zcorps19
+q77_2 q77_3 q77_7 q77_10 q125_2 q125_7 q125_9 q125_10 q129_3 q129_4 q129_6 q129_8 q129_9 q129_10 q155_4 q155_6 q200_10 q254_2 q254_4
+zfr2 zfr12 zfr16 zfr17 zfr18 zfr30 zfr27
+q11_1 q11_3 q28_1 q80_5 q80_7 q80_8 q99_2 q99_5 q207_1 q207_2 zgas1 zgas2 zgas4 zgas6 zgas8 q260_2
+geo3 geo4 geo17 q61_5 q105_10 q115_4 q174_4 q174_10 q115_2 q105_9
+q160_7 q120_3
+q20_1 q20_2 q20_3 q20_5 q20_6 q20_9 q20_10 q32_1 q45_5 zinf1 zinf2 zinf3 zinf4 zinf5 zinf6 zinf7 zinf8 zinf10 zinf11 zinf13 zinf14 zinf16 zinf20 zinf17
+q35_1 q40_9 zjeu1 zjeu2 zjeu3 zjeu4 zjeu5 zjeu6 zjeu17 zjeu18 zjeu19 zjeu15
+q457_1 q457_2 q457_3 q550_6 q550_7 q555_4 q219_8 zlang1 zlang2 zlang3 zlang4 zlang9 zlang10 zlang11 zlang12 q234_3
+zlit1 zlit5 zlit6 zlit16 zlit17 zlit18 zlit19 zlit22 q139_6
+q1_6 zmode1 zmode2 zmode3 zmode4 zmode5 zmode6 zmode7 zmode8 zmode13 zmode15 zmode18 zmode26
+q22_3 q22_4 q22_5 q22_7 q22_8 q86_7 zmon4 zmon8 zmon10 zmon13 zmon2
+q30_1 q91_3 q91_8 q91_9 q109_1 q109_7 q133_1 zmonde1 zmonde3 zmonde4 zmonde5 zmonde6 zmonde7 zmonde9 zmonde12
+zmus2 zmus3 zmus4 zmus8 zmus9 zmus12
+q180_1 q180_2 q277_1 q277_4 q277_5 q294_4 zmyt7 zmyt8 zmyt9 zmyt12 zmyt11 q246_9
+q65_1 q67_1 q67_9 q67_10 znat1 znat2 znat4 znat5 znat6 znat7 znat8 znat9 znat10 znat11 znat12 znat18 znat19 znat21
+q97_3 q119_5 q119_7 q119_8 zsci1 zsci2 zsci3 zsci4 zsci7 zsci8 zsci9 zsci11 zsci13 zsci14 zsci15 zsci16 zsci18
+zser2 zser3 zser4 zser9 zser10 zser21 q5_1
+q23_1 q23_2 q23_7 q23_9 q138_1 q144_4 q144_6 q144_8 q153_3 q185_1 q185_3 q185_6 q383_9 q60_2
+neni14 nboi11 njo10 ndiv1

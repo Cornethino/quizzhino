@@ -1,0 +1,363 @@
+# Questions maison : catégorie|niveau (1 à 4)|question|bonne|3 fausses|explication. Ajouter toujours à la fin.
+esp|1|Quelle est la planète la plus proche du Soleil ?|Mercure|Vénus|Mars|La Terre|Elle en fait le tour en 88 jours seulement.
+esp|1|Qui a été le premier homme à marcher sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|John Glenn|Le 21 juillet 1969 en heure française, lors de la mission Apollo 11.
+esp|1|Comment s'appelle notre galaxie ?|La Voie lactée|Andromède|La Grande Ourse|Orion|Le Soleil n'est qu'une de ses centaines de milliards d'étoiles.
+esp|1|Quel astronaute français a commandé la Station spatiale internationale en 2021 ?|Thomas Pesquet|Jean-Loup Chrétien|Patrick Baudry|Philippe Perrin|C'est le premier Français à avoir occupé ce poste.
+esp|1|Quel phénomène se produit quand la Lune passe devant le Soleil ?|Une éclipse solaire|Une aurore polaire|Une pleine lune|Une marée basse|Elle n'est totale que sur une bande étroite de la Terre.
+esp|1|Quelle planète est la plus grosse du système solaire ?|Jupiter|Saturne|Neptune|Uranus|Sa masse dépasse celle de toutes les autres planètes réunies.
+esp|1|Depuis quel territoire français décollent les fusées Ariane ?|La Guyane|La Réunion|La Guadeloupe|La Corse|Le Centre spatial se trouve à Kourou, tout près de l'équateur.
+esp|1|Quel corps céleste a perdu son statut de planète en 2006 ?|Pluton|Cérès|Neptune|Mercure|Elle est désormais classée parmi les planètes naines.
+esp|1|Quel petit animal soviétique, prénommé Laïka, est parti dans l'espace en 1957 ?|Une chienne|Une guenon|Une chatte|Une souris|Elle voyageait à bord de Spoutnik 2.
+esp|1|Quel astre provoque principalement les marées sur Terre ?|La Lune|Mars|Vénus|Jupiter|Le Soleil y contribue aussi, mais moins fortement.
+esp|1|Que voit-on briller quand une poussière venue de l'espace brûle dans l'atmosphère ?|Une étoile filante|Une comète|Une supernova|Un satellite|Son nom scientifique est un météore.
+esp|1|Quelle entreprise spatiale Elon Musk a-t-il fondée ?|SpaceX|Blue Origin|Virgin Galactic|Arianespace|Ses fusées Falcon 9 reviennent se poser sur Terre.
+esp|1|Quelle constellation contient une forme de casserole ?|La Grande Ourse|Le Scorpion|Cassiopée|Le Cygne|Elle aide à trouver l'étoile Polaire.
+esp|2|Quelle est la planète la plus chaude du système solaire ?|Vénus|Mercure|Mars|Jupiter|Son atmosphère de gaz carbonique y crée un effet de serre extrême, à plus de 460 °C.
+esp|2|Combien de temps la lumière du Soleil met-elle à atteindre la Terre ?|Environ 8 minutes|Environ 8 secondes|Environ 8 heures|Environ 8 jours|Elle parcourt près de 150 millions de kilomètres.
+esp|2|Quel est le nom du premier satellite artificiel, lancé en 1957 ?|Spoutnik 1|Explorer 1|Vostok 1|Astérix|Cette sphère soviétique émettait un simple « bip ».
+esp|2|Qui a été la première femme dans l'espace ?|Valentina Terechkova|Sally Ride|Claudie Haigneré|Svetlana Savitskaïa|Elle a volé seule en juin 1963, à bord de Vostok 6.
+esp|2|Quel télescope spatial a été lancé le 25 décembre 2021 ?|James-Webb|Hubble|Kepler|Spitzer|Il a décollé de Kourou sur une fusée Ariane 5.
+esp|2|Quelle est l'étoile la plus proche de la Terre ?|Le Soleil|Proxima du Centaure|Sirius|L'étoile Polaire|Proxima est la plus proche après le Soleil, à un peu plus de 4 années-lumière.
+esp|2|Que mesure une année-lumière ?|Une distance|Une durée|Une luminosité|Une vitesse|Elle vaut environ 9 460 milliards de kilomètres.
+esp|2|Quelle planète tourne presque couchée sur le côté ?|Uranus|Saturne|Neptune|Mars|Son axe est incliné d'environ 98 degrés.
+esp|2|Comment s'appelle la mission habitée victime d'une explosion en 1970 ?|Apollo 13|Apollo 8|Apollo 11|Gemini 8|« Houston, nous avons eu un problème » : l'équipage est revenu sain et sauf.
+esp|2|Quelle comète revient près de la Terre environ tous les 76 ans ?|La comète de Halley|La comète Hale-Bopp|La comète Shoemaker-Levy 9|La comète Tchouri|Son prochain passage est attendu en 2061.
+esp|2|Quelle planète a la plus grande montagne connue du système solaire, Olympus Mons ?|Mars|Vénus|La Terre|Mercure|Ce volcan s'élève à plus de 20 km.
+esp|2|Qui a été la première Française dans l'espace ?|Claudie Haigneré|Sophie Adenot|Michèle Morgan|Marie Marvingt|Elle a rejoint la station Mir en 1996.
+esp|2|Où se trouve la ceinture principale d'astéroïdes ?|Entre Mars et Jupiter|Entre la Terre et Mars|Entre Jupiter et Saturne|Après Neptune|Cérès en est le plus gros objet.
+esp|3|Quel satellite de Jupiter est le plus gros du système solaire ?|Ganymède|Europe|Io|Callisto|Il est plus grand que la planète Mercure.
+esp|3|Quel satellite de Saturne possède une atmosphère épaisse et des lacs de méthane ?|Titan|Encelade|Mimas|Japet|La sonde européenne Huygens s'y est posée en 2005.
+esp|3|Quel robot s'est posé sur la comète Tchouri en 2014 ?|Philae|Huygens|Curiosity|Beagle 2|Il avait été largué par la sonde Rosetta.
+esp|3|Quel astronome a affirmé en 1543 que la Terre tourne autour du Soleil ?|Nicolas Copernic|Tycho Brahe|Ptolémée|Isaac Newton|Son livre a paru l'année de sa mort.
+esp|3|Quelle est l'étoile la plus brillante du ciel nocturne ?|Sirius|Bételgeuse|Véga|L'étoile Polaire|Elle se trouve dans la constellation du Grand Chien.
+esp|3|Comment appelle-t-on la limite autour d'un trou noir d'où rien ne peut sortir ?|L'horizon des événements|La couronne|La zone de Roche|Le périhélie|Même la lumière ne peut plus s'en échapper.
+esp|3|Quel rover de la NASA s'est posé sur Mars en février 2021 ?|Perseverance|Opportunity|Spirit|Sojourner|Il emportait un petit hélicoptère, Ingenuity.
+esp|3|Quelle planète a été découverte par le calcul, grâce à Urbain Le Verrier ?|Neptune|Uranus|Saturne|Pluton|Elle a été observée en 1846 tout près de l'endroit prévu.
+esp|3|Comment s'appelait la station spatiale soviétique puis russe désorbitée en 2001 ?|Mir|Skylab|Saliout 1|Tiangong|Son nom signifie à la fois « paix » et « monde ».
+esp|3|Que devient une étoile comme le Soleil à la toute fin de sa vie ?|Une naine blanche|Un trou noir|Une étoile à neutrons|Une supernova|Elle passe d'abord par le stade de géante rouge.
+esp|3|Quelle navette américaine s'est désintégrée peu après son décollage en 1986 ?|Challenger|Columbia|Atlantis|Discovery|Une institutrice, Christa McAuliffe, était à bord.
+esp|3|Quel élément chimique est le plus abondant dans l'Univers ?|L'hydrogène|L'hélium|L'oxygène|Le carbone|Il forme environ les trois quarts de la matière ordinaire.
+esp|3|Quelle est la durée approximative d'un jour sur Jupiter ?|10 heures|24 heures|3 jours|10 jours|C'est la planète qui tourne le plus vite sur elle-même.
+esp|4|Quelle sonde lancée en 1977 est l'objet humain le plus éloigné de la Terre ?|Voyager 1|Pioneer 10|Voyager 2|New Horizons|Elle est entrée dans l'espace interstellaire en 2012.
+esp|4|Quel satellite de Neptune tourne dans le sens inverse de sa planète ?|Triton|Néréide|Charon|Protée|C'est sans doute un ancien objet de la ceinture de Kuiper.
+esp|4|Qui a découvert Pluton en 1930 ?|Clyde Tombaugh|Percival Lowell|Edwin Hubble|William Herschel|Il avait alors 24 ans.
+esp|4|Quelle limite de masse, environ 1,4 fois celle du Soleil, porte le nom d'un physicien indien ?|La limite de Chandrasekhar|La limite de Roche|La limite d'Eddington|La limite de Hubble|C'est la masse maximale d'une naine blanche stable.
+esp|4|Quelle astrophysicienne a découvert le premier pulsar en 1967 ?|Jocelyn Bell|Vera Rubin|Cecilia Payne|Caroline Herschel|Le prix Nobel est revenu à son directeur de thèse.
+esp|4|Combien d'hommes ont marché sur la Lune ?|12|6|18|24|Ils participaient à six missions, de 1969 à 1972.
+esp|4|Qui a découvert Uranus en 1781 ?|William Herschel|Galilée|Charles Messier|Johannes Kepler|Il pensait d'abord avoir trouvé une comète.
+esp|4|Quel nom porte le trou noir au centre de notre galaxie ?|Sagittarius A*|Cygnus X-1|M87*|Andromeda X|Sa première image a été dévoilée en 2022.
+esp|4|Qui a effectué la première sortie dans l'espace, en 1965 ?|Alexeï Leonov|Ed White|Guerman Titov|Youri Gagarine|Sa combinaison a gonflé et il a eu du mal à rentrer.
+esp|4|Dans quelle constellation se trouve l'étoile Bételgeuse ?|Orion|Le Taureau|Le Lion|Persée|Cette supergéante rouge marque l'épaule du chasseur.
+esp|4|Quelle sonde a survolé Pluton en juillet 2015 ?|New Horizons|Cassini|Juno|Dawn|Elle avait mis plus de neuf ans pour l'atteindre.
+esp|4|Quel paradoxe demande pourquoi nous n'avons jamais vu d'extraterrestres ?|Le paradoxe de Fermi|Le paradoxe d'Olbers|Le paradoxe des jumeaux|Le paradoxe de Drake|Le physicien l'aurait lancé lors d'un déjeuner en 1950.
+pir|1|Quel navigateur atteint l'Amérique en 1492 ?|Christophe Colomb|Fernand de Magellan|Jacques Cartier|Vasco de Gama|Il pensait avoir rejoint les Indes.
+pir|1|Quel dessin orne le pavillon noir des pirates ?|Une tête de mort|Une ancre|Un perroquet|Un requin|On l'appelle aussi le Jolly Roger.
+pir|1|Quel pirate Johnny Depp joue-t-il au cinéma ?|Jack Sparrow|Barbe Noire|Le capitaine Crochet|Long John Silver|Il commande le Black Pearl dans « Pirates des Caraïbes ».
+pir|1|Quel marchand vénitien raconte son voyage en Chine au XIIIe siècle ?|Marco Polo|Amerigo Vespucci|Ibn Battuta|Jean Cabot|Il a dicté son récit en prison.
+pir|1|Quel paquebot a sombré après avoir heurté un iceberg en 1912 ?|Le Titanic|Le Lusitania|Le France|Le Normandie|C'était son voyage inaugural.
+pir|1|Quel commandant au bonnet rouge a exploré les mers à bord de la Calypso ?|Jacques-Yves Cousteau|Alain Colas|Éric Tabarly|Paul-Émile Victor|Son film « Le Monde du silence » a reçu la Palme d'or en 1956.
+pir|1|Qui est l'ennemi juré de Peter Pan ?|Le capitaine Crochet|Le capitaine Nemo|Barbe Rouge|Le capitaine Haddock|Un crocodile lui a dévoré la main.
+pir|1|Quel capitaine commande le sous-marin Nautilus ?|Le capitaine Nemo|Le capitaine Achab|Le capitaine Fracasse|Le capitaine Flint|C'est un personnage de Jules Verne.
+pir|1|Qui a perdu une jambe à cause de la baleine Moby Dick ?|Le capitaine Achab|Le capitaine Nemo|Robinson Crusoé|Sinbad|Le roman d'Herman Melville raconte sa vengeance.
+pir|1|Quel naufragé vit sur une île avec Vendredi ?|Robinson Crusoé|Gulliver|Ulysse|Sinbad|Daniel Defoe a publié son histoire en 1719.
+pir|1|Quel peuple scandinave naviguait à bord de drakkars ?|Les Vikings|Les Celtes|Les Francs|Les Phéniciens|Leurs navires remontaient aussi les fleuves, jusqu'à Paris.
+pir|1|Quel instrument les marins utilisent-ils pour trouver le nord ?|La boussole|Le baromètre|Le sablier|Le sonar|Son aiguille s'aligne sur le champ magnétique terrestre.
+pir|1|Quel mot désigne le côté gauche d'un bateau quand on regarde vers l'avant ?|Bâbord|Tribord|Poupe|Proue|Astuce : lisez « batterie », bâ à gauche, tri à droite.
+pir|2|Quel explorateur a donné son prénom à l'Amérique ?|Amerigo Vespucci|Christophe Colomb|Hernán Cortés|Jean Cabot|Il avait compris qu'il s'agissait d'un nouveau continent.
+pir|2|Quel Français explore le Saint-Laurent en 1534 et 1535 ?|Jacques Cartier|Samuel de Champlain|La Pérouse|Bougainville|Ce Malouin prend possession du Canada au nom de François Ier.
+pir|2|Quel navigateur portugais atteint l'Inde en contournant l'Afrique en 1498 ?|Vasco de Gama|Bartolomeu Dias|Magellan|Pedro Cabral|Il ouvre ainsi la route maritime des épices.
+pir|2|Comment appelait-on un marin autorisé par son roi à attaquer les navires ennemis ?|Un corsaire|Un flibustier|Un pirate|Un mousse|Il détenait une « lettre de course ».
+pir|2|De quelle ville le corsaire Robert Surcouf était-il originaire ?|Saint-Malo|Brest|Dunkerque|La Rochelle|On la surnomme la cité corsaire.
+pir|2|Quelle île des Caraïbes était un célèbre repaire de flibustiers ?|L'île de la Tortue|L'île de Pâques|Madère|Sainte-Hélène|Elle se trouve au nord d'Haïti.
+pir|2|Qui atteint le pôle Sud en premier, en décembre 1911 ?|Roald Amundsen|Robert Falcon Scott|Ernest Shackleton|Robert Peary|Le Norvégien y devance Scott d'environ cinq semaines.
+pir|2|Qui a gravi l'Everest pour la première fois avec Tensing Norgay ?|Edmund Hillary|George Mallory|Reinhold Messner|Maurice Herzog|C'était le 29 mai 1953.
+pir|2|Comment s'appelaient la Niña, la Pinta et la Santa María ?|Les navires de Colomb|Les filles de Magellan|Des îles des Antilles|Des galions pirates|La Santa María s'est échouée à Noël 1492.
+pir|2|Quel roman de Stevenson raconte la recherche d'un trésor de pirates ?|« L'Île au trésor »|« Moby Dick »|« L'Île mystérieuse »|« Le Corsaire rouge »|Jim Hawkins y affronte Long John Silver.
+pir|2|Quelle maladie due au manque de vitamine C décimait les équipages ?|Le scorbut|Le choléra|La peste|Le paludisme|Les agrumes permettaient de l'éviter.
+pir|2|Quelle cité légendaire en or les conquistadors cherchaient-ils ?|L'Eldorado|L'Atlantide|Avalon|Shangri-La|Le nom signifie « le doré » en espagnol.
+pir|2|Qui a traversé l'Atlantique en avion en solitaire et sans escale en 1927 ?|Charles Lindbergh|Louis Blériot|Jean Mermoz|Roland Garros|Il a relié New York à Paris en 33 heures et demie.
+pir|3|Quelle expédition a bouclé le premier tour du monde, en 1522 ?|Celle de Magellan|Celle de Drake|Celle de Cook|Celle de Colomb|Magellan est mort en route : Elcano a ramené le dernier navire.
+pir|3|Quel navigateur britannique est mort à Hawaï en 1779 ?|James Cook|Francis Drake|George Vancouver|Walter Raleigh|Il avait exploré le Pacifique lors de trois grands voyages.
+pir|3|Quel était le nom probable du pirate Barbe Noire ?|Edward Teach|Henry Morgan|William Kidd|Bartholomew Roberts|Il a été tué en 1718 au large de la Caroline du Nord.
+pir|3|Quelle femme pirate a navigué avec Mary Read et Jack Rackham ?|Anne Bonny|Grace O'Malley|Ching Shih|Jeanne de Belleville|Elles ont été capturées en 1720 près de la Jamaïque.
+pir|3|Quel navire de Shackleton a été broyé par les glaces en 1915 ?|L'Endurance|Le Discovery|Le Fram|Le Terra Nova|Son épave a été retrouvée en 2022 à 3 000 m de fond.
+pir|3|Qui a dit « Docteur Livingstone, je présume ? » ?|Henry Morton Stanley|Richard Burton|John Speke|Savorgnan de Brazza|La rencontre a eu lieu en 1871 au bord du lac Tanganyika.
+pir|3|Quel conquistador a renversé l'Empire aztèque ?|Hernán Cortés|Francisco Pizarro|Vasco de Balboa|Hernando de Soto|Tenochtitlan est tombée en août 1521.
+pir|3|Quel navigateur français a disparu dans le Pacifique en 1788 ?|La Pérouse|Bougainville|Dumont d'Urville|Kerguelen|Ses navires ont fait naufrage à Vanikoro.
+pir|3|Quelle première femme a fait le tour du monde, déguisée en homme ?|Jeanne Barret|Alexandra David-Néel|Isabelle Eberhardt|Anita Conti|Elle accompagnait le botaniste de l'expédition Bougainville.
+pir|3|Quel pirate français a donné son nom à un trésor cherché à La Réunion ?|La Buse|Surcouf|Jean Bart|Jean Lafitte|Il aurait lancé un cryptogramme à la foule avant d'être pendu en 1730.
+pir|3|Quelle exploratrice est entrée clandestinement à Lhassa en 1924 ?|Alexandra David-Néel|Ella Maillart|Gertrude Bell|Freya Stark|Elle s'était déguisée en mendiante.
+pir|3|À bord de quel radeau Thor Heyerdahl traverse-t-il le Pacifique en 1947 ?|Le Kon-Tiki|Le Râ|Le Tigris|Le Calypso|Il était fait de troncs de balsa.
+pir|3|Quel amiral chinois a mené de grandes expéditions vers l'Afrique au XVe siècle ?|Zheng He|Kubilaï Khan|Sun Tzu|Xuanzang|Sa flotte comptait des dizaines de très grands navires.
+pir|4|Quel traité partage les nouvelles terres entre l'Espagne et le Portugal en 1494 ?|Tordesillas|Utrecht|Saragosse|Westphalie|C'est pourquoi on parle portugais au Brésil.
+pir|4|Quelle Chinoise dirigeait des dizaines de milliers de pirates vers 1810 ?|Ching Shih|Mulan|Cixi|Lin Hei'er|Elle a négocié son amnistie et fini sa vie libre.
+pir|4|Quel port de la Jamaïque, repaire de pirates, a été englouti par un séisme en 1692 ?|Port Royal|Kingston|Nassau|Montego Bay|On l'appelait la ville la plus dépravée du monde.
+pir|4|Quel navigateur a franchi le premier le cap de Bonne-Espérance en 1488 ?|Bartolomeu Dias|Vasco de Gama|Henri le Navigateur|Diogo Cão|Il l'aurait d'abord nommé cap des Tempêtes.
+pir|4|Quel était le navire amiral de Francis Drake pendant son tour du monde ?|Le Golden Hind|Le Mayflower|Le Bounty|Le Victory|Il s'appelait d'abord le Pelican.
+pir|4|Quel Berbère de Tanger a parcouru près de 120 000 km au XIVe siècle ?|Ibn Battuta|Ibn Khaldoun|Al-Idrissi|Léon l'Africain|Son récit de voyage s'appelle la « Rihla ».
+pir|4|Quel navire anglais est célèbre pour la mutinerie de 1789 contre William Bligh ?|Le Bounty|L'Endeavour|Le Beagle|Le Hood|Des mutins se sont installés sur l'île de Pitcairn.
+pir|4|Quel scientifique allemand explore l'Amérique du Sud avec Aimé Bonpland ?|Alexander von Humboldt|Georg Forster|Heinrich Barth|Alfred Wegener|Il a gravi le Chimborazo presque jusqu'au sommet en 1802.
+pir|4|Quelle ville africaine René Caillié atteint-il en 1828 ?|Tombouctou|Agadez|Djenné|Zanzibar|C'est le premier Européen à en revenir vivant.
+pir|4|Quel fossé marin Piccard et Walsh ont-ils exploré en 1960 ?|La fosse des Mariannes|La fosse de Porto Rico|La fosse des Kouriles|La fosse de Java|Leur bathyscaphe Trieste a touché le fond à près de 11 km.
+pir|4|Quel Viking aurait atteint l'Amérique du Nord vers l'an 1000 ?|Leif Erikson|Harald à la dent bleue|Rollon|Ragnar Lodbrok|Des vestiges ont été trouvés à L'Anse aux Meadows, à Terre-Neuve.
+pir|4|Quel corsaire dunkerquois s'évade de Plymouth à la rame en 1689 ?|Jean Bart|Robert Surcouf|René Duguay-Trouin|Jacques Cassard|Louis XIV l'a anobli en 1694.
+enq|1|Quel est le matricule de James Bond ?|007|008|006|707|Le double zéro correspond au permis de tuer.
+enq|1|Quel détective belge est célèbre pour sa moustache ?|Hercule Poirot|Jules Maigret|Sherlock Holmes|Rouletabille|Il parle souvent de ses « petites cellules grises ».
+enq|1|Quel surnom porte le tueur en série de Londres en 1888 ?|Jack l'Éventreur|L'Étrangleur de Boston|Le Zodiaque|Le Vampire de Düsseldorf|Son identité reste inconnue.
+enq|1|Quel gangster de Chicago a été condamné pour fraude fiscale ?|Al Capone|Lucky Luciano|John Dillinger|Pablo Escobar|Il a passé une partie de sa peine à Alcatraz.
+enq|1|Que laisse un doigt sur un verre, utile aux policiers ?|Une empreinte digitale|Un code-barres|Un alibi|Un indice carbone|Deux personnes n'ont jamais exactement les mêmes.
+enq|1|Quel commissaire à la pipe Georges Simenon a-t-il créé ?|Maigret|Navarro|Moulin|Adamsberg|Il apparaît dans 75 romans.
+enq|1|Comment appelle-t-on la preuve qu'un suspect était ailleurs au moment du crime ?|Un alibi|Un mobile|Un mandat|Un aveu|Le mot signifie « ailleurs » en latin.
+enq|1|Quelle vieille dame de St. Mary Mead résout des crimes en tricotant ?|Miss Marple|Madame Irma|Jessica Fletcher|Agatha Raisin|Agatha Christie l'a imaginée en 1927.
+enq|1|Quelle agence de renseignement américaine a son siège à Langley ?|La CIA|Le FBI|La NSA|Le KGB|Elle agit à l'étranger, le FBI aux États-Unis.
+enq|1|Dans quel train célèbre Hercule Poirot enquête-t-il sur un meurtre ?|L'Orient-Express|Le Transsibérien|Le Train bleu|Le Mistral|Le roman a paru en 1934.
+enq|1|Quel tableau a été volé au Louvre en 1911 ?|La Joconde|Le Radeau de la Méduse|La Dentellière|L'Olympia|Vincenzo Peruggia l'avait caché dans sa chambre.
+enq|1|Quelle prison d'une île de San Francisco était réputée sans évasion possible ?|Alcatraz|Sing Sing|Guantánamo|Rikers Island|Trois hommes s'en sont pourtant échappés en 1962.
+enq|1|Comment appelle-t-on un espion infiltré chez l'ennemi ?|Une taupe|Une belette|Un corbeau|Un renard|Le corbeau, lui, écrit des lettres anonymes.
+enq|2|Quelle danseuse a été fusillée pour espionnage en 1917 ?|Mata Hari|Joséphine Baker|La Goulue|Isadora Duncan|Néerlandaise, elle s'appelait Margaretha Zelle.
+enq|2|Quel écrivain a créé James Bond ?|Ian Fleming|John le Carré|Graham Greene|Tom Clancy|Il avait travaillé pour le renseignement naval.
+enq|2|Quel service secret emploie James Bond ?|Le MI6|Le MI5|La CIA|Scotland Yard|Le MI5 s'occupe de la sécurité intérieure.
+enq|2|Quel scandale a poussé Richard Nixon à démissionner en 1974 ?|Le Watergate|L'Irangate|Les Pentagon Papers|Le Whitewater|Tout est parti d'un cambriolage au siège du Parti démocrate.
+enq|2|Quel capitaine français a été condamné à tort pour trahison en 1894 ?|Alfred Dreyfus|Ferdinand Esterhazy|Georges Picquart|Hubert Henry|Il a été réhabilité en 1906.
+enq|2|Quelle machine à chiffrer les Allemands utilisaient-ils pendant la guerre ?|Enigma|Colossus|Ultra|Purple|Alan Turing a contribué à percer son code.
+enq|2|Quel couple de braqueurs américains est mort dans une embuscade en 1934 ?|Bonnie et Clyde|Thelma et Louise|Sid et Nancy|Mickey et Mallory|Serge Gainsbourg leur a consacré une chanson.
+enq|2|Qui a écrit « J'accuse… ! » en 1898 ?|Émile Zola|Victor Hugo|Jean Jaurès|Anatole France|La lettre a paru dans « L'Aurore ».
+enq|2|Quel tueur en série français a été guillotiné en 1922 ?|Henri Landru|Le docteur Petiot|Joseph Vacher|Émile Louis|Il brûlait ses victimes dans sa cuisinière.
+enq|2|Quel cerveau du crime est l'ennemi de Sherlock Holmes ?|Le professeur Moriarty|Le docteur No|Fantômas|Arsène Lupin|Ils tombent ensemble aux chutes du Reichenbach.
+enq|2|Dans quelle ville française se trouve le siège d'Interpol ?|Lyon|Paris|Strasbourg|Lille|L'organisation y est installée depuis 1989.
+enq|2|Que cherche un graphologue ?|À analyser l'écriture|À dater un tableau|À identifier un poison|À reconnaître une voix|Il compare notamment les signatures.
+enq|2|Qui a été accusé d'avoir assassiné John F. Kennedy ?|Lee Harvey Oswald|Jack Ruby|James Earl Ray|Sirhan Sirhan|Il a été abattu deux jours plus tard par Jack Ruby.
+enq|3|Quel couple américain a été exécuté pour espionnage en 1953 ?|Les Rosenberg|Les Kroger|Les Barrow|Les Lindbergh|Ils étaient accusés d'avoir livré des secrets atomiques à l'URSS.
+enq|3|Quel policier français a créé les fiches de mensurations des criminels ?|Alphonse Bertillon|Eugène-François Vidocq|Edmond Locard|Louis Lépine|Son système s'appelait l'anthropométrie judiciaire.
+enq|3|Quel ancien bagnard est devenu chef de la Sûreté ?|Vidocq|Cartouche|Mandrin|Lacenaire|Il a inspiré le personnage de Vautrin à Balzac.
+enq|3|Qui a fondé à Lyon l'un des premiers laboratoires de police scientifique ?|Edmond Locard|Alphonse Bertillon|Alexandre Lacassagne|Francis Galton|Son principe : tout contact laisse une trace.
+enq|3|Quel nom portait le groupe d'espions britanniques recrutés à Cambridge par l'URSS ?|Les Cinq de Cambridge|L'Orchestre rouge|Le Cercle de Trinity|Les Apôtres rouges|Kim Philby en était le plus célèbre.
+enq|3|Quel poison Emma Bovary avale-t-elle ?|L'arsenic|Le cyanure|La strychnine|La ciguë|On le surnommait « poudre de succession ».
+enq|3|Quel philosophe grec est condamné à boire la ciguë ?|Socrate|Platon|Aristote|Diogène|Le procès a eu lieu à Athènes en 399 av. J.-C.
+enq|3|Quel gang a commis l'attaque du train postal Glasgow-Londres avec Ronnie Biggs ?|Le gang de Bruce Reynolds|Le gang des Kray|Le gang des postiches|Les Peaky Blinders|En 1963, ils ont emporté 2,6 millions de livres.
+enq|3|Qui raconte un quadruple meurtre au Kansas dans « De sang-froid » ?|Truman Capote|Norman Mailer|Tom Wolfe|Ernest Hemingway|Le livre a paru en 1966, après six ans d'enquête.
+enq|3|Quel pilote d'avion espion américain a été capturé en URSS en 1960 ?|Francis Gary Powers|Chuck Yeager|Rudolf Abel|Gus Grissom|Son U-2 avait été abattu. Il a été échangé en 1962.
+enq|3|Comment appelle-t-on une affaire qui reste non résolue pendant des années ?|Un cold case|Un copycat|Un huis clos|Un thriller|Un pôle spécialisé existe à Nanterre depuis 2022.
+enq|3|Qui a écrit « La Taupe » et « L'Espion qui venait du froid » ?|John le Carré|Ian Fleming|Ken Follett|Robert Ludlum|Lui-même avait travaillé pour le MI5 et le MI6.
+enq|3|Quel braqueur a dévalisé la Société générale de Nice en passant par les égouts, en 1976 ?|Albert Spaggiari|Jacques Mesrine|Antonio Ferrara|Roger Knobelspiess|Le message laissé sur place : « sans armes, ni haine, ni violence ».
+enq|4|Quel pirate de l'air a sauté en parachute avec une rançon en 1971 ?|D. B. Cooper|Frank Abagnale|Ted Kaczynski|John Gotti|Il n'a jamais été retrouvé.
+enq|4|Quel escroc a « vendu » la tour Eiffel à un ferrailleur en 1925 ?|Victor Lustig|Charles Ponzi|Alexandre Stavisky|Philippe Berr|Il se faisait passer pour un haut fonctionnaire.
+enq|4|Quel était le nom de code de l'agent double espagnol Juan Pujol ?|Garbo|Zigzag|Tricycle|Cicéron|Il a trompé les nazis sur le lieu du Débarquement.
+enq|4|Quelle opération a trompé les Allemands avec un cadavre porteur de faux papiers ?|Mincemeat|Overlord|Fortitude|Valkyrie|En 1943, elle a masqué le débarquement en Sicile.
+enq|4|Quel nom porte le tueur qui envoyait des cryptogrammes aux journaux de San Francisco ?|Le Zodiaque|Le Fils de Sam|Le Golden State Killer|BTK|L'un de ses messages n'a été déchiffré qu'en 2020.
+enq|4|Quel espion soviétique à Tokyo a averti Staline de l'attaque allemande de 1941 ?|Richard Sorge|Leopold Trepper|Rudolf Abel|Klaus Fuchs|Il se présentait comme journaliste allemand.
+enq|4|Quel physicien a livré à l'URSS des secrets du projet Manhattan ?|Klaus Fuchs|Robert Oppenheimer|Niels Bohr|Edward Teller|Il a été condamné en 1950 au Royaume-Uni.
+enq|4|Quel roman d'Edgar Allan Poe met en scène le chevalier Dupin et un orang-outan ?|« Double Assassinat dans la rue Morgue »|« Le Scarabée d'or »|« Le Chat noir »|« La Lettre volée »|Paru en 1841, il est souvent vu comme le premier récit policier moderne.
+enq|4|Quelle empoisonneuse est au cœur de l'affaire des poisons sous Louis XIV ?|La Voisin|La marquise de Sévigné|Marie Besnard|Hélène Jégado|Elle a été brûlée en place de Grève en 1680.
+enq|4|Dans quel musée de Boston 13 œuvres ont-elles été volées en 1990 ?|Isabella Stewart Gardner|Fogg|Peabody|Frick|Un Vermeer et des Rembrandt n'ont jamais été retrouvés.
+enq|4|Quel dissident bulgare a été tué à Londres avec un parapluie empoisonné ?|Gueorgui Markov|Alexandre Litvinenko|Viktor Iouchtchenko|Oleg Gordievsky|En 1978, on lui a injecté de la ricine.
+enq|4|Quel nom portait la police secrète d'Allemagne de l'Est ?|La Stasi|La Securitate|La Gestapo|Le NKVD|Elle comptait des dizaines de milliers d'informateurs.
+eni|1|Combien font 7 × 8 ?|56|54|63|48|Un moyen de s'en souvenir : 5, 6, 7, 8, car 56 = 7 × 8.
+eni|1|Combien de jours compte une année bissextile ?|366|365|364|367|Le jour ajouté est le 29 février.
+eni|1|Quel est le nombre suivant : 2, 4, 8, 16… ?|32|24|18|64|Chaque nombre est le double du précédent.
+eni|1|Combien de côtés un hexagone a-t-il ?|6|5|7|8|Les alvéoles des abeilles ont cette forme.
+eni|1|Quelle est la moitié de 250 ?|125|120|150|75|Et le quart vaut 62,5.
+eni|1|Combien de secondes y a-t-il dans deux minutes et demie ?|150|120|180|250|60 + 60 + 30.
+eni|1|Le père de Paul a trois fils : Pim, Pam et… ?|Paul|Pom|Poum|Pierre|La réponse était dans la question.
+eni|1|Combien de zéros un million compte-t-il ?|6|5|7|9|Un milliard en a neuf.
+eni|1|Un article à 80 € est soldé à moins 25 %. Combien coûte-t-il ?|60 €|55 €|65 €|20 €|Un quart de 80, c'est 20.
+eni|1|Combien de degrés un angle droit mesure-t-il ?|90|45|180|100|Un tour complet en fait 360.
+eni|1|Qu'est-ce qui est le plus lourd : un kilo de plumes ou un kilo de plomb ?|C'est pareil|Le plomb|Les plumes|Cela dépend du vent|Un kilo reste un kilo.
+eni|1|Combien y a-t-il de semaines entières dans une année ?|52|48|50|54|52 semaines font 364 jours.
+eni|1|Quel chiffre romain représente 50 ?|L|C|D|X|C vaut 100 et D vaut 500.
+eni|1|Combien de faces un cube a-t-il ?|6|4|8|12|Il a aussi 8 sommets et 12 arêtes.
+eni|2|Quel est le nombre suivant : 1, 1, 2, 3, 5, 8… ?|13|11|12|16|C'est la suite de Fibonacci : chaque nombre est la somme des deux précédents.
+eni|2|Quelle est la racine carrée de 144 ?|12|14|11|16|12 × 12 = 144.
+eni|2|Dans un panier de 5 oranges, vous en prenez 2. Combien en avez-vous ?|2|3|5|7|Vous avez celles que vous avez prises.
+eni|2|Quel est le seul nombre premier pair ?|2|0|4|6|Tous les autres nombres pairs sont divisibles par 2.
+eni|2|Quel est le nombre suivant : 1, 4, 9, 16, 25… ?|36|30|35|49|Ce sont les carrés de 1, 2, 3, 4, 5, 6.
+eni|2|Quelle est la somme des angles d'un triangle ?|180°|90°|270°|360°|C'est vrai pour tous les triangles tracés sur un plan.
+eni|2|Combien vaut MMXX en chiffres romains ?|2020|2010|2200|1920|M vaut 1 000 et X vaut 10.
+eni|2|Une bouteille et son bouchon coûtent 11 €. La bouteille coûte 10 € de plus que le bouchon. Que vaut le bouchon ?|0,50 €|1 €|1,50 €|0,10 €|10,50 € + 0,50 € = 11 €.
+eni|2|Un escargot monte 3 m le jour et glisse de 2 m la nuit. En combien de jours sort-il d'un puits de 10 m ?|8|10|7|9|Après 7 nuits il est à 7 m, et il sort le 8e jour.
+eni|2|Combien de fois le chiffre 9 apparaît-il de 1 à 100 ?|20|10|11|19|Dix fois aux unités et dix fois aux dizaines.
+eni|2|Combien font 15 % de 200 ?|30|15|35|20|10 % font 20 et 5 % font 10.
+eni|2|Quel jour serons-nous 100 jours après un lundi ?|Mercredi|Lundi|Mardi|Jeudi|100 = 14 semaines et 2 jours.
+eni|2|Quel nombre porte malheur au Japon et en Chine car il se prononce comme « mort » ?|4|7|9|13|Certains immeubles n'ont pas de quatrième étage.
+eni|3|Combien de poignées de main y a-t-il si 10 personnes se saluent toutes une fois ?|45|50|90|100|10 × 9 ÷ 2 = 45.
+eni|3|Si 5 machines font 5 objets en 5 minutes, combien de temps faut-il à 100 machines pour 100 objets ?|5 minutes|100 minutes|20 minutes|1 minute|Chaque machine fait un objet en 5 minutes.
+eni|3|Un nénuphar double chaque jour et couvre un lac en 48 jours. Quand en couvrait-il la moitié ?|Au 47e jour|Au 24e jour|Au 36e jour|Au 12e jour|La veille, il était deux fois plus petit.
+eni|3|Combien valent les nombres de 1 à 100 additionnés ?|5 050|5 000|10 100|4 950|Le jeune Gauss aurait trouvé : 50 paires qui font 101.
+eni|3|Quel est le nombre d'or, arrondi à trois décimales ?|1,618|1,414|2,718|3,142|1,414 est la racine de 2 et 2,718 le nombre e.
+eni|3|Quelle est la probabilité d'obtenir deux six avec deux dés ?|1 sur 36|1 sur 12|1 sur 6|1 sur 18|1/6 × 1/6 = 1/36.
+eni|3|Quel est le nombre suivant : 1, 11, 21, 1211, 111221… ?|312211|112211|131221|122111|On lit à voix haute : trois 1, deux 2, un 1.
+eni|3|Combien de personnes faut-il réunir pour avoir plus d'une chance sur deux que deux partagent leur anniversaire ?|23|57|183|100|C'est le paradoxe des anniversaires.
+eni|3|Combien de sommets un icosaèdre régulier a-t-il ?|12|20|30|10|Il a 20 faces triangulaires et 30 arêtes.
+eni|3|Dans quel siècle se trouve l'an 1800 ?|Le XVIIIe siècle|Le XIXe siècle|Le XVIIe siècle|Le XXe siècle|Le XIXe siècle commence le 1er janvier 1801.
+eni|4|Quel est le plus petit nombre parfait après 6 ?|28|12|24|36|28 = 1 + 2 + 4 + 7 + 14.
+eni|4|Combien de grilles de sudoku 9 × 9 existe-t-il, environ ?|6,7 × 10²¹|9,8 × 10⁹|3,6 × 10¹²|1,2 × 10⁴⁵|Le calcul exact a été publié en 2005.
+eni|4|Quel mathématicien a démontré le grand théorème de Fermat en 1994 ?|Andrew Wiles|Grigori Perelman|Alexandre Grothendieck|Terence Tao|Il a fallu plus de 350 ans pour y parvenir.
+eni|4|Quel nombre est égal à la somme des cubes 1³ + 12³ et 9³ + 10³ ?|1 729|1 728|2 197|1 331|C'est le nombre de Hardy-Ramanujan, celui d'un taxi londonien.
+eni|4|Combien vaut 0,999… avec une infinité de 9 ?|Exactement 1|Un peu moins que 1|0,9|On ne peut pas le savoir|Trois fois 0,333… donne 0,999…, et trois tiers font 1.
+eni|4|En combien de coups minimum résout-on une tour de Hanoï à 5 disques ?|31|25|32|15|La formule est 2ⁿ − 1.
+eni|4|Comment appelle-t-on un nombre comme 12 321, qui se lit dans les deux sens ?|Un palindrome|Un anagramme|Un factoriel|Un nombre premier|C'est aussi le carré de 111.
+eni|4|Quelle conjecture affirme que tout nombre pair supérieur à 2 est somme de deux nombres premiers ?|Goldbach|Riemann|Syracuse|Poincaré|Énoncée en 1742, elle n'est toujours pas démontrée.
+eni|3|Combien de faces un dodécaèdre a-t-il ?|12|10|20|8|Ses faces sont des pentagones.
+jap|1|Quel art martial japonais signifie « voie de la souplesse » ?|Le judo|Le karaté|Le sumo|Le kendo|Jigoro Kano l'a créé en 1882.
+jap|1|Quel guerrier japonais portait deux sabres ?|Le samouraï|Le ninja|Le shogun|Le daimyo|Il suivait un code d'honneur, le bushido.
+jap|1|Comment appelle-t-on une bande dessinée japonaise ?|Un manga|Un haïku|Un origami|Un anime|L'anime est la version animée.
+jap|1|Quelle artiste traditionnelle porte un kimono et un maquillage blanc ?|La geisha|La miko|La kitsune|La ninja|Son nom signifie « personne des arts ».
+jap|1|Quel plat associe du riz vinaigré et du poisson cru ?|Le sushi|Le ramen|Le tempura|Le curry|Le sashimi, lui, se sert sans riz.
+jap|1|Quel alcool de riz boit-on au Japon ?|Le saké|Le soju|Le whisky|La vodka|On le sert froid ou chaud.
+jap|1|Quel studio a réalisé « Mon voisin Totoro » ?|Ghibli|Toei|Pixar|Sunrise|Il a été cofondé par Hayao Miyazaki.
+jap|1|Quel manga raconte la quête de sept boules de cristal ?|Dragon Ball|Naruto|One Piece|Death Note|Akira Toriyama l'a lancé en 1984.
+jap|1|Quel sport oppose deux lutteurs géants dans un cercle ?|Le sumo|Le judo|L'aïkido|Le karaté|Il suffit de faire sortir l'autre du cercle pour gagner.
+jap|1|Quel arbre miniature cultive-t-on en pot au Japon ?|Le bonsaï|Le bambou|Le ginkgo|Le cerisier|Il est taillé régulièrement pour rester petit.
+jap|1|Comment appelle-t-on le train à grande vitesse japonais ?|Le Shinkansen|Le Maglev|Le Transrapid|Le Yamanote|Il roule depuis 1964.
+jap|1|Quel chat blanc sans bouche est une star japonaise ?|Hello Kitty|Doraemon|Luna|Miaouss|Sanrio l'a créé en 1974.
+jap|2|Quelle ville était la capitale impériale avant Tokyo ?|Kyoto|Osaka|Hiroshima|Kobe|Elle compte plus de mille temples bouddhistes.
+jap|2|Comment appelle-t-on un poème japonais de 17 syllabes ?|Un haïku|Un tanka|Un kabuki|Un sudoku|Il se découpe en 5, 7 et 5 syllabes.
+jap|2|Comment appelle-t-on la bouillie de soja fermenté qui sert de base aux soupes ?|Le miso|Le wasabi|Le tofu|Le nori|Le nori est l'algue des makis.
+jap|2|Quelle est la plus grande île du Japon ?|Honshu|Hokkaido|Kyushu|Shikoku|Tokyo, Kyoto et Osaka s'y trouvent.
+jap|2|Quel peintre a réalisé « La Grande Vague de Kanagawa » ?|Hokusai|Hiroshige|Utamaro|Kurosawa|Le mont Fuji apparaît au fond.
+jap|2|Quel pirate au chapeau de paille est le héros de « One Piece » ?|Luffy|Naruto|Goku|Zoro|Il veut devenir le roi des pirates.
+jap|2|Quel réalisateur a tourné « Les Sept Samouraïs » ?|Akira Kurosawa|Hayao Miyazaki|Takeshi Kitano|Yasujiro Ozu|Hollywood en a tiré « Les Sept Mercenaires ».
+jap|2|Comment appelle-t-on une source chaude où l'on se baigne au Japon ?|Un onsen|Un ryokan|Un tatami|Un futon|Le ryokan est l'auberge traditionnelle.
+jap|3|Que signifie « tsundoku » ?|Accumuler des livres sans les lire|Contempler les cerisiers|Réparer à l'or|Dormir au travail|Contempler les fleurs se dit « hanami ».
+jap|3|Quel art consiste à réparer une poterie avec de l'or ?|Le kintsugi|L'ikebana|Le furoshiki|Le shodo|L'ikebana est l'art des bouquets.
+jap|3|Quelle période de l'histoire japonaise commence en 1868 ?|L'ère Meiji|L'époque d'Edo|L'ère Showa|L'époque de Heian|Le pays s'ouvre et s'industrialise.
+jap|3|Quel théâtre japonais utilise des masques en bois ?|Le nô|Le kabuki|Le bunraku|Le manzai|Le kabuki utilise un maquillage spectaculaire.
+jap|4|Quel shogun a unifié le Japon après la bataille de Sekigahara, en 1600 ?|Tokugawa Ieyasu|Oda Nobunaga|Toyotomi Hideyoshi|Minamoto no Yoritomo|Sa famille a gouverné jusqu'en 1868.
+jap|4|Qui a écrit « Le Dit du Genji » vers l'an 1000 ?|Murasaki Shikibu|Sei Shonagon|Matsuo Basho|Natsume Soseki|On le considère souvent comme l'un des premiers romans.
+jap|4|Quel écrivain japonais s'est donné la mort par seppuku en 1970 ?|Yukio Mishima|Yasunari Kawabata|Kenzaburo Oe|Osamu Dazai|Il venait d'échouer à soulever des soldats.
+jap|4|Sur quelle petite île les Hollandais étaient-ils autorisés à commercer pendant la fermeture du Japon ?|Dejima|Okinawa|Miyajima|Tsushima|Elle se trouvait dans le port de Nagasaki.
+civ|1|Dans quel pays se trouvent les ruines de Pompéi ?|En Italie|En Grèce|En Égypte|En Turquie|La ville se trouve près de Naples.
+civ|1|Quelle écriture les Égyptiens de l'Antiquité utilisaient-ils ?|Les hiéroglyphes|Les runes|L'alphabet latin|Les idéogrammes chinois|Champollion les a déchiffrés en 1822.
+civ|1|Comment appelait-on le souverain de l'Égypte antique ?|Le pharaon|Le sultan|Le césar|Le shah|Le mot signifiait d'abord « grande maison ».
+civ|1|Quelle pierre a permis de déchiffrer les hiéroglyphes ?|La pierre de Rosette|La pierre de Rome|L'obélisque de Louxor|La stèle d'Axoum|Elle porte le même texte en trois écritures.
+civ|1|Quel animal servait de monture aux armées d'Hannibal pour traverser les Alpes ?|L'éléphant|Le chameau|Le bison|Le renne|Le général carthaginois attaquait Rome.
+civ|1|Quels jumeaux auraient fondé Rome selon la légende ?|Romulus et Rémus|Castor et Pollux|Caïn et Abel|Hector et Pâris|Ils auraient été nourris par une louve.
+civ|1|Comment appelait-on les combattants de l'arène à Rome ?|Les gladiateurs|Les légionnaires|Les hoplites|Les centurions|Leur nom vient du glaive.
+civ|1|Quelle ville grecque était réputée pour ses soldats et son éducation très dure ?|Sparte|Athènes|Corinthe|Delphes|Les garçons rejoignaient la vie militaire dès 7 ans.
+civ|1|Quel peuple a bâti les cités de Tikal et de Palenque ?|Les Mayas|Les Incas|Les Vikings|Les Romains|Elles se trouvent au Guatemala et au Mexique.
+civ|1|Quel temple d'Angkor figure sur le drapeau du Cambodge ?|Angkor Vat|Borobudur|Prambanan|Le Bayon|C'est l'un des plus grands monuments religieux du monde.
+civ|1|Dans quel pays une armée de soldats en terre cuite garde-t-elle un empereur ?|En Chine|Au Japon|En Inde|En Mongolie|Elle a été découverte par des paysans en 1974, près de Xi'an.
+civ|1|Quelle cité légendaire engloutie Platon a-t-il décrite ?|L'Atlantide|L'Eldorado|Troie|Babylone|Rien ne prouve qu'elle ait existé.
+civ|1|Quel cheval de bois a permis aux Grecs de prendre une ville ?|Le cheval de Troie|Le cheval de Sparte|Pégase|Bucéphale|Les soldats étaient cachés à l'intérieur.
+civ|1|Quelle langue parlait-on à Rome dans l'Antiquité ?|Le latin|L'italien|L'araméen|Le gaulois|Le français, l'espagnol et l'italien en descendent.
+civ|2|Quelle cité rose creusée dans la roche visite-t-on en Jordanie ?|Pétra|Palmyre|Persépolis|Baalbek|Les Nabatéens l'ont bâtie. On la voit dans « Indiana Jones ».
+civ|2|Dans quelle ville antique se trouvaient les célèbres jardins suspendus ?|Babylone|Alexandrie|Éphèse|Ninive|C'est la tradition : leur emplacement n'a jamais été prouvé.
+civ|2|Quelle est la seule des sept merveilles du monde encore debout ?|La pyramide de Khéops|Le colosse de Rhodes|Le phare d'Alexandrie|La statue de Zeus|Elle est pourtant la plus ancienne.
+civ|2|Quel empereur romain a fait construire un mur au nord de l'Angleterre ?|Hadrien|Néron|Auguste|Trajan|Il mesurait environ 117 km.
+civ|2|Quel peuple a inventé l'écriture cunéiforme en Mésopotamie ?|Les Sumériens|Les Égyptiens|Les Phéniciens|Les Hittites|Elle se traçait dans l'argile avec un roseau taillé.
+civ|3|Quelle capitale de l'Empire perse Alexandre le Grand a-t-il incendiée ?|Persépolis|Suse|Babylone|Ecbatane|L'incendie date de 330 av. J.-C.
+mys|1|Dans quel pays se trouve le Loch Ness ?|En Écosse|En Irlande|En Norvège|Au Canada|La première photo célèbre du monstre, en 1934, était un canular.
+mys|1|Quelle créature se transforme les nuits de pleine lune ?|Le loup-garou|Le vampire|Le zombie|Le troll|On l'appelle aussi lycanthrope.
+mys|1|De quoi un vampire se nourrit-il ?|De sang|De peur|D'ombres|De rêves|Le plus célèbre est Dracula.
+mys|1|Quel grand singe des neiges vivrait dans l'Himalaya ?|Le yéti|Le Bigfoot|King Kong|Le Dahu|Le Bigfoot, lui, vivrait en Amérique du Nord.
+mys|1|Que crache un dragon en Europe ?|Du feu|De la glace|De l'encre|De l'or|En Asie, il est plutôt associé à l'eau et à la chance.
+mys|1|Avec quoi tue-t-on un loup-garou selon la légende ?|Une balle en argent|Un pieu en bois|De l'eau salée|Une gousse d'ail|Le pieu et l'ail concernent les vampires.
+mys|1|Quel légume creusé éclaire Halloween ?|La citrouille|Le navet noir|Le potiron bleu|L'aubergine|En Irlande, on utilisait d'abord des navets.
+mys|1|Quel oiseau légendaire renaît de ses cendres ?|Le phénix|Le griffon|La harpie|Le roc|C'est aussi l'oiseau de Dumbledore dans « Harry Potter ».
+mys|1|Quel monstre à tête de taureau vit dans un labyrinthe ?|Le Minotaure|Le Cyclope|Le Centaure|Cerbère|Thésée le tue grâce au fil d'Ariane.
+mys|1|Quel savant de roman crée un monstre avec des morceaux de cadavres ?|Frankenstein|Jekyll|Van Helsing|Moreau|Mary Shelley n'avait pas 20 ans quand elle l'a imaginé.
+mys|1|Sur quel véhicule les sorcières volent-elles ?|Un balai|Un tapis|Un chaudron|Une citrouille|Le tapis volant vient des contes orientaux.
+mys|1|Quel était le super-pouvoir de Méduse ?|Changer en pierre|Voler|Lire l'avenir|Être invisible|Persée l'a vaincue en regardant son reflet.
+mys|2|Quel monstre marin géant à tentacules hante les légendes nordiques ?|Le kraken|Le Léviathan|L'hydre|La tarasque|Il serait inspiré du calmar géant.
+mys|2|Dans quel État américain se trouve Roswell, célèbre pour ses ovnis ?|Le Nouveau-Mexique|Le Nevada|L'Arizona|Le Texas|La zone 51 se trouve, elle, dans le Nevada.
+mys|2|Quelle créature mi-aigle, mi-lion garde les trésors ?|Le griffon|La chimère|Le sphinx|Le basilic|On le voit sur de nombreux blasons.
+mys|2|Quel chien à trois têtes garde les Enfers grecs ?|Cerbère|Argos|Anubis|Fenrir|Fenrir est le loup géant des mythes nordiques.
+div|1|Quel est le plus grand mammifère terrestre ?|L'éléphant d'Afrique|La girafe|Le rhinocéros|L'hippopotame|Un mâle peut dépasser 6 tonnes.
+div|1|Quel livre recense les exploits les plus fous ?|Le Guinness des records|Le Petit Larousse|Le Bottin mondain|Le Guide Michelin|Il est né d'une question posée par le patron d'une brasserie.
+div|1|Quelle langue compte le plus de locuteurs de naissance ?|Le mandarin|L'anglais|L'espagnol|Le hindi|L'anglais est premier si l'on compte ceux qui l'ont appris ensuite.
+div|1|Combien de cœurs une pieuvre a-t-elle ?|3|1|2|8|Son sang est bleu.
+div|1|Quel jour fait-on des farces en France ?|Le 1er avril|Le 1er mai|Le 14 février|Le 31 octobre|On accroche des poissons en papier dans le dos.
+div|1|Quel aliment ne se périme presque jamais ?|Le miel|Le lait|Le pain|Le beurre|Sa faible teneur en eau empêche les microbes de s'y développer.
+div|1|Quel animal est le seul mammifère capable de vraiment voler ?|La chauve-souris|L'écureuil volant|Le poisson volant|L'autruche|L'écureuil volant se contente de planer.
+div|2|Quel métal compose presque entièrement une médaille d'or olympique ?|L'argent|L'or|Le cuivre|Le laiton|Elle est seulement recouverte d'au moins 6 g d'or.
+div|2|Quel animal ne peut pas sauter une fois adulte ?|L'éléphant|Le kangourou|La puce|Le lapin|Ses pattes sont trop raides pour cela.
+div|2|Quelle est la peur des araignées ?|L'arachnophobie|La claustrophobie|L'agoraphobie|L'acrophobie|L'acrophobie est la peur du vide.
+div|2|Quel animal a des excréments en forme de cube ?|Le wombat|Le koala|Le castor|Le lama|Cette forme les empêche de rouler.
+div|2|Quel pays a offert la statue de la Liberté aux États-Unis ?|La France|Le Royaume-Uni|L'Italie|L'Espagne|Elle est arrivée en 350 morceaux.
+div|2|Quel objet le Français Roland Moreno a-t-il inventé en 1974 ?|La carte à puce|Le stylo à bille|La clé USB|Le Minitel|Elle a d'abord servi dans les cabines téléphoniques et les banques.
+div|2|Quelle ville est à cheval sur deux continents ?|Istanbul|Le Caire|Moscou|Athènes|Le Bosphore sépare l'Europe et l'Asie.
+div|3|Quelle est la peur du nombre 13 ?|La triskaïdékaphobie|L'hexakosioïphobie|La coulrophobie|L'ophiophobie|La coulrophobie est la peur des clowns.
+div|3|Quel animal marin peut rajeunir en revenant au stade de polype ?|La méduse Turritopsis|L'étoile de mer|Le homard|L'oursin violet|On la surnomme la méduse immortelle.
+div|3|Quelle guerre de 1896 a duré environ 40 minutes ?|Celle de Zanzibar|Celle des Six Jours|Celle du Cochon|Celle des Boers|Elle opposait le sultanat au Royaume-Uni.
+div|3|Contre quels animaux l'armée australienne a-t-elle perdu une « guerre » en 1932 ?|Les émeus|Les kangourous|Les lapins|Les dingos|Les oiseaux ravageaient les champs de blé.
+div|3|Quel pays a changé de sens de circulation le 3 septembre 1967 ?|La Suède|L'Islande|Le Danemark|L'Irlande|Ce jour s'appelle le Dagen H.
+div|4|Quel nom porte le prix qui récompense les recherches « qui font rire puis réfléchir » ?|Ig Nobel|Darwin|Abel|Turing|Il est remis chaque année depuis 1991.
+div|4|Quel accident a noyé un quartier de Boston en 1919 ?|Une vague de mélasse|Une vague de bière|Un incendie de whisky|Une avalanche de sel|Une cuve de près de 9 millions de litres avait éclaté.
+div|4|Quel produit toxique les chapeliers utilisaient-ils pour travailler le feutre ?|Le mercure|Le plomb|L'arsenic|Le radium|On y rattache souvent l'expression anglaise « fou comme un chapelier ».
+foot|1|Quel pays a remporté le plus de Coupes du monde masculines ?|Le Brésil|L'Allemagne|L'Italie|L'Argentine|Cinq titres, de 1958 à 2002.
+foot|1|Contre quel pays la France gagne-t-elle la finale de la Coupe du monde 1998 ?|Le Brésil|La Croatie|L'Italie|L'Allemagne|3 à 0, avec deux buts de Zidane.
+foot|1|Dans quel pays la France est-elle championne du monde en 2018 ?|En Russie|Au Qatar|Au Brésil|En Allemagne|Elle bat la Croatie 4 à 2 à Moscou.
+foot|1|Quel joueur argentin a gagné la Coupe du monde 2022 ?|Lionel Messi|Diego Maradona|Gabriel Batistuta|Carlos Tévez|L'Argentine a battu la France aux tirs au but.
+foot|1|Combien de temps dure un match de football, sans prolongation ?|90 minutes|80 minutes|60 minutes|100 minutes|Deux mi-temps de 45 minutes, plus les arrêts de jeu.
+foot|1|Quelle nationalité a Cristiano Ronaldo ?|Portugaise|Brésilienne|Espagnole|Argentine|Il est né sur l'île de Madère.
+foot|1|Quel club joue au Parc des Princes ?|Le Paris Saint-Germain|L'Olympique de Marseille|Le Red Star|L'Olympique lyonnais|L'OM joue au Vélodrome.
+foot|1|Quel trophée récompense chaque année le meilleur joueur ?|Le Ballon d'or|Le Soulier de bronze|Le Gant d'argent|La Balle de match|« France Football » l'a créé en 1956.
+foot|1|Comment appelle-t-on trois buts d'un même joueur dans un match ?|Un coup du chapeau|Un petit pont|Un grand chelem|Un carton plein|On dit aussi un triplé, ou « hat-trick ».
+foot|1|Quel club français a gagné la Ligue des champions en 1993 ?|Marseille|Paris|Monaco|Saint-Étienne|But de Basile Boli contre l'AC Milan.
+foot|1|Quel joueur est surnommé « Zizou » ?|Zinédine Zidane|Youri Djorkaeff|Bixente Lizarazu|Zlatan Ibrahimović|Il a reçu le Ballon d'or en 1998.
+foot|1|Dans quel stade joue le FC Barcelone ?|Au Camp Nou|À Bernabéu|À San Siro|À Anfield|C'est l'un des plus grands stades d'Europe.
+foot|1|Quel numéro porte souvent le gardien titulaire ?|1|10|9|7|Le 10 est celui des meneurs de jeu.
+foot|1|Quel jeune attaquant français a marqué trois buts en finale de la Coupe du monde 2022 ?|Kylian Mbappé|Antoine Griezmann|Olivier Giroud|Randal Kolo Muani|Cela n'a pas suffi : la France a perdu aux tirs au but.
+foot|2|Qui a sélectionné et entraîné les Bleus champions du monde en 1998 ?|Aimé Jacquet|Roger Lemerre|Michel Hidalgo|Raymond Domenech|Roger Lemerre lui a succédé et a gagné l'Euro 2000.
+foot|2|Quel club a remporté le plus de Ligues des champions ?|Le Real Madrid|Le Milan AC|Liverpool|Le Bayern Munich|Il avait déjà gagné les cinq premières éditions.
+foot|2|Quel surnom porte l'équipe nationale d'Italie ?|La Squadra Azzurra|La Roja|La Mannschaft|La Seleção|La Roja est l'équipe d'Espagne.
+foot|2|Qui a marqué de la main contre l'Angleterre en 1986 ?|Diego Maradona|Pelé|Mario Kempes|Jorge Valdano|Il a parlé de « la main de Dieu ».
+foot|2|Quel gardien russe est le seul à avoir reçu le Ballon d'or ?|Lev Yachine|Rinat Dassaïev|Igor Akinfeev|Dino Zoff|On le surnommait l'Araignée noire.
+foot|3|Combien de buts Just Fontaine a-t-il marqués à la Coupe du monde 1958 ?|13|9|11|16|C'est toujours le record sur une seule édition.
+foot|3|Quel pays a gagné la première Coupe du monde, en 1930 ?|L'Uruguay|L'Argentine|Le Brésil|L'Italie|Il en était aussi l'organisateur.
+foot|4|Quel joueur a manqué le tir au but décisif de la finale 1994 pour l'Italie ?|Roberto Baggio|Franco Baresi|Paolo Maldini|Gianluca Vialli|Le Brésil a gagné son quatrième titre à Pasadena.
+ten|1|Comment appelle-t-on le tournoi parisien de tennis sur terre battue ?|Roland-Garros|Bercy|Wimbledon|Flushing Meadows|Il porte le nom d'un aviateur.
+ten|1|Sur quelle surface joue-t-on à Wimbledon ?|Sur gazon|Sur terre battue|Sur moquette|Sur parquet|C'est le plus ancien tournoi du monde.
+ten|1|Quel Espagnol a gagné 14 fois Roland-Garros ?|Rafael Nadal|Carlos Alcaraz|Carlos Moyà|David Ferrer|Sa première victoire date de 2005.
+ten|1|Combien de points faut-il marquer au minimum pour gagner un jeu ?|4|3|5|6|15, 30, 40, puis jeu.
+ten|1|Comment appelle-t-on un service gagnant que l'adversaire ne touche pas ?|Un ace|Un lob|Un let|Un smash|Le mot vient de l'as des jeux de cartes.
+ten|1|Quel score annonce-t-on quand les deux joueurs ont 40 ?|Égalité|Avantage|Balle de match|Tie-break|Il faut alors deux points d'écart.
+ten|1|De quel pays Novak Djokovic vient-il ?|De Serbie|De Croatie|De Russie|De Bulgarie|Il est né à Belgrade.
+ten|1|Quel coup envoie la balle haut par-dessus l'adversaire ?|Le lob|Le revers|L'amorti|Le passing|L'amorti, au contraire, tombe juste derrière le filet.
+ten|1|Combien de tournois composent le Grand Chelem ?|4|3|5|6|Australie, Roland-Garros, Wimbledon et US Open.
+ten|1|Quelle joueuse américaine a gagné 23 titres du Grand Chelem en simple ?|Serena Williams|Venus Williams|Chris Evert|Coco Gauff|Le record est de 24, par Margaret Court.
+ten|1|Comment s'appelle le jeu décisif à six jeux partout ?|Le tie-break|Le set point|Le deuce|Le super service|Il se gagne en 7 points avec deux d'écart.
+ten|1|Quelle joueuse française a gagné Wimbledon en 2013 ?|Marion Bartoli|Amélie Mauresmo|Mary Pierce|Caroline Garcia|Mauresmo l'avait gagné en 2006.
+ten|2|Dans quelle ville se joue l'Open d'Australie ?|Melbourne|Sydney|Brisbane|Perth|Il ouvre la saison en janvier.
+ten|2|Quelle coupe oppose des équipes nationales masculines ?|La Coupe Davis|La Ryder Cup|La Laver Cup|La Coupe Stanley|La Ryder Cup concerne le golf.
+ten|2|Quels Français étaient surnommés les Mousquetaires ?|Borotra, Brugnon, Cochet, Lacoste|Noah, Leconte, Forget, Pioline|Tsonga, Gasquet, Monfils, Simon|Petra, Bernard, Destremau, Abdesselam|Ils ont gagné la Coupe Davis six fois de suite dès 1927.
+ten|3|Quel match de Wimbledon 2010 a duré plus de 11 heures ?|Isner contre Mahut|Federer contre Nadal|Borg contre McEnroe|Djokovic contre Anderson|Score du dernier set : 70 à 68.
+jo|1|Dans quelle ville les Jeux d'été de 2024 ont-ils eu lieu ?|Paris|Tokyo|Los Angeles|Londres|La cérémonie d'ouverture s'est déroulée sur la Seine.
+jo|1|Tous les combien les Jeux d'été ont-ils lieu ?|4 ans|2 ans|3 ans|5 ans|Cette durée s'appelle une olympiade.
+jo|1|Combien d'anneaux le symbole olympique compte-t-il ?|5|4|6|7|Pierre de Coubertin les a dessinés en 1913.
+jo|1|Qui a relancé les Jeux olympiques modernes ?|Pierre de Coubertin|Jules Rimet|Henri Desgrange|Jules Verne|Jules Rimet a lancé la Coupe du monde de football.
+jo|1|Dans quel pays les Jeux antiques avaient-ils lieu ?|En Grèce|En Italie|En Égypte|En Turquie|Ils se tenaient à Olympie, en l'honneur de Zeus.
+jo|1|Quel nageur américain a gagné 23 médailles d'or ?|Michael Phelps|Mark Spitz|Ian Thorpe|Ryan Lochte|Spitz en avait gagné sept en 1972.
+jo|1|Quel nageur français a gagné quatre médailles d'or à Paris en 2024 ?|Léon Marchand|Florent Manaudou|Alain Bernard|Yannick Agnel|Il est entraîné aux États-Unis par l'ancien coach de Phelps.
+jo|1|Quel judoka français a été triple champion olympique individuel des poids lourds ?|Teddy Riner|David Douillet|Djamel Bouras|Thierry Rey|2012, 2016 et 2024. Douillet compte deux titres.
+jo|1|Que transporte-t-on en relais jusqu'à la ville des Jeux ?|La flamme olympique|La coupe|Le drapeau blanc|La médaille géante|Elle est allumée à Olympie.
+jo|1|Quelle médaille reçoit le troisième ?|Le bronze|L'argent|Le cuivre|L'or blanc|Aux Jeux de 1896, le vainqueur recevait l'argent.
+jo|1|Quelle ville française a accueilli les Jeux d'hiver de 1992 ?|Albertville|Grenoble|Chamonix|Annecy|Chamonix les a accueillis en 1924, Grenoble en 1968.
+jo|1|Dans quelle épreuve de dix disciplines Kevin Mayer s'est-il illustré ?|Le décathlon|L'heptathlon|Le pentathlon|Le biathlon|Il a été médaillé d'argent en 2016 et 2021.
+jo|2|Dans quelle ville les premiers Jeux modernes ont-ils eu lieu, en 1896 ?|Athènes|Paris|Londres|Rome|Paris a suivi en 1900.
+jo|2|Quelle devise olympique signifie « plus vite, plus haut, plus fort » ?|Citius, altius, fortius|Veni, vidi, vici|Carpe diem|Mens sana in corpore sano|Le mot « ensemble » a été ajouté en 2021.
+jo|2|Quel athlète noir américain a gagné quatre titres à Berlin en 1936 ?|Jesse Owens|Carl Lewis|Tommie Smith|Ralph Metcalfe|Carl Lewis a réussi la même chose en 1984.
+jo|2|Quelle athlète française a gagné le 200 m et le 400 m en 1996 ?|Marie-José Pérec|Christine Arron|Colette Besson|Muriel Hurtis|Elle avait déjà gagné le 400 m en 1992.
+jo|2|Quel biathlète français a remporté trois titres olympiques à Pyeongchang en 2018 ?|Martin Fourcade|Quentin Fillon Maillet|Raphaël Poirée|Vincent Defrasne|Dont celui du relais mixte.
+jo|2|Quel sport combine ski de fond et tir à la carabine ?|Le biathlon|Le combiné nordique|Le skeleton|Le triathlon|Le combiné nordique associe saut et ski de fond.
+jo|3|Quelle gymnaste a obtenu le premier 10 parfait, en 1976 ?|Nadia Comaneci|Olga Korbut|Larissa Latynina|Mary Lou Retton|Le tableau a affiché 1,00, faute de place pour 10,00.
+jo|3|Quel skieur français a gagné les trois épreuves alpines à Grenoble en 1968 ?|Jean-Claude Killy|Toni Sailer|Luc Alphand|Guy Périllat|Sailer l'avait fait en 1956.
+jo|3|Quel coureur éthiopien a gagné le marathon de Rome pieds nus, en 1960 ?|Abebe Bikila|Haile Gebrselassie|Mamo Wolde|Kenenisa Bekele|Il a gagné de nouveau en 1964, avec des chaussures.
+jo|4|Quelle épreuve a disparu des Jeux après 1920 ?|Le tir à la corde|Le tir à l'arc|L'escrime|L'aviron|C'était une épreuve officielle depuis 1900.
+boi|1|Quelle boisson obtient-on en pressant des pommes puis en les faisant fermenter ?|Le cidre|La bière|Le vin|Le porto|Il est typique de Normandie et de Bretagne.
+boi|1|Quelle plante donne de l'amertume à la bière ?|Le houblon|L'orge|Le trèfle|La sauge|L'orge apporte les sucres.
+boi|1|De quelle couleur est en général le raisin qui donne le vin rosé ?|Noir|Blanc|Rose|Vert|Les peaux restent peu de temps en contact avec le jus.
+boi|1|Quel cocktail cubain mélange rhum, menthe et citron vert ?|Le mojito|La margarita|Le spritz|Le bloody mary|On y ajoute du sucre et de l'eau gazeuse.
+boi|1|Quel pays est le berceau du thé ?|La Chine|L'Angleterre|Le Maroc|Le Brésil|La légende l'attribue à l'empereur Shennong.
+boi|1|Quel jus de fruit entre dans la tequila sunrise ?|L'orange|La pomme|La tomate|Le raisin|La grenadine lui donne ses couleurs de lever de soleil.
+boi|1|Quel spécialiste conseille les vins au restaurant ?|Le sommelier|Le barista|Le tonnelier|Le brasseur|Le tonnelier fabrique les tonneaux.
+boi|1|Quel pays produit le plus de café ?|Le Brésil|L'Italie|La France|L'Éthiopie|Le caféier est pourtant originaire d'Éthiopie.
+boi|1|Dans quelle région trouve-t-on Saint-Émilion et Pauillac ?|Le Bordelais|La Bourgogne|L'Alsace|La Champagne|Ce sont deux appellations de vins rouges.
+boi|1|Quelle boisson anisée est typique de Marseille ?|Le pastis|Le cidre|Le génépi|Le calvados|Elle se trouble quand on ajoute de l'eau.
+boi|1|Avec quel fruit fait-on le vin ?|Le raisin|La cerise|La prune|La figue|La fermentation transforme son sucre en alcool.
+boi|1|Quel pays est célèbre pour sa bière Guinness ?|L'Irlande|L'Allemagne|La Belgique|L'Écosse|Elle est brassée à Dublin depuis 1759.
+boi|1|Quelle molécule du café tient éveillé ?|La caféine|La nicotine|La taurine|La mélatonine|Dans le thé, on l'appelle parfois théine : c'est la même.
+boi|1|Quel spritz orangé est venu d'Italie ?|L'Aperol spritz|Le Kir royal|Le Cosmopolitan|Le Daiquiri|Il contient du prosecco et de l'eau gazeuse.
+boi|2|De quel pays vient le porto ?|Du Portugal|D'Espagne|D'Italie|De Grèce|Il est produit dans la vallée du Douro.
+boi|2|Quel alcool mexicain est tiré de l'agave ?|La tequila|Le rhum|La cachaça|Le pisco|La cachaça est l'alcool de la caïpirinha brésilienne.
+boi|2|Avec quoi mélange-t-on le vin blanc pour faire un kir ?|De la crème de cassis|Du sirop de menthe|Du jus de pomme|De la grenadine|Il porte le nom d'un maire de Dijon.

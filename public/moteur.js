@@ -1,20 +1,21 @@
 // Moteur du quiz : choix des questions, correction, révision espacée. Aucun accès à la page, donc réutilisable tel quel dans une app mobile.
 const Moteur = (() => {
-  const THEMES = { flag: 'Drapeaux', cap: 'Capitales', let: 'Lettre du jour' }; // complété par categories.json
+  const THEMES = { flag: 'Drapeaux', cap: 'Capitales', let: 'Lettre du jour', map: 'Sur la carte' }; // complété par categories.json
   const NIVEAUX = ['', 'Facile', 'Intermédiaire', 'Difficile', 'Expert'];
   const JALON = 20813; // 26 décembre 2026, début des rotations ci-dessous
   const GRANDS = ['hist', 'lit', 'sci', 'hist', 'art', 'geo', 'hist', 'corps', 'mon', 'cul'];
-  const AUTRES = ['gas', 'cin', 'ani', 'monde', 'mus', 'myt', 'spo', 'lang', 'nat', 'bd', 'fr', 'inf', 'ser', 'jeu', 'auto', 'cul', 'mode'];
+  const AUTRES = ['gas', 'cin', 'ani', 'foot', 'map', 'mus', 'esp', 'monde', 'myt', 'ten', 'enq', 'lang', 'jap', 'spo', 'div', 'nat', 'bd', 'pir', 'fr', 'boi', 'inf', 'mys', 'ser', 'jo', 'eni', 'jeu', 'auto', 'civ', 'cul', 'mode'];
   const LETTRES = 'MCAPSDRBVGTHLFNEOJI';
   const DELAIS = [0, 1, 3, 7, 21]; // jours avant de revoir une question ratée
   const JUMEAUX = [['TD', 'RO'], ['ID', 'MC'], ['NL', 'LU']]; // drapeaux trop proches pour être proposés ensemble
+  const AUTRES_NOMS = { CD: ['RDC', 'RD Congo', 'Congo-Kinshasa'], CG: ['Congo', 'Congo-Brazzaville'], CF: ['Centrafrique'], GB: ['Grande-Bretagne'], US: ['USA'], AE: ['Émirats'], MM: ['Myanmar'], CZ: ['Tchéquie', 'République tchèque'], BY: ['Belarus'], SZ: ['Swaziland'], TL: ['Timor-Leste', 'Timor'], ST: ['Sao Tomé'], BA: ['Bosnie'], AG: ['Antigua'], TT: ['Trinité'], VC: ['Saint-Vincent'], KN: ['Saint-Christophe', 'Saint-Kitts-et-Nevis'] };
   let tailles = {}, connues = new Set(), pays = [], quiz = [], lettres = [], parId = {};
 
   const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return (h ^ h >>> 13) >>> 0; };
   const melange = (a, g) => a.map(x => [hash(g + '/' + (x.id || x.k || x)), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const jour = (d = new Date()) => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   const date = j => { const d = new Date(j * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 12); };
-  const norm = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ').replace(/^\s*(les?|la|l|une?|des?|d)\s+/, '').replace(/[^a-z0-9]/g, '');
+  const norm = s => s.toLowerCase().replace(/œ/g, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ').replace(/^\s*(les?|la|l|une?|des?|du|d|en|aux?)\s+/, '').replace(/[^a-z0-9]/g, '');
 
   function charger(p, q, l, cats) {
     for (const c of cats) THEMES[c.k] = c.n;
@@ -28,9 +29,9 @@ const Moteur = (() => {
       add('lc' + c.k, c.c, `Capitale de ce pays : ${c.n}`);
     }
     lettres = [...l, ...auto];
-    connues = new Set(lettres.map(x => norm(x.a)));
+    connues = new Set([...lettres.map(x => x.a), ...p.flatMap(c => c.c ? [c.n, c.c] : [c.n])].map(norm));
     parId = {};
-    for (const c of p) { parId['f' + c.k] = { id: 'f' + c.k, t: 'flag', v: c.v, c }; if (c.c && c.c !== c.n && c.k !== 'VA') parId['c' + c.k] = { id: 'c' + c.k, t: 'cap', v: c.vc || c.v, c }; }
+    for (const c of p) { parId['f' + c.k] = { id: 'f' + c.k, t: 'flag', v: c.v, c }; if (c.c && c.c !== c.n && c.k !== 'VA') parId['c' + c.k] = { id: 'c' + c.k, t: 'cap', v: c.vc || c.v, c }; parId['g' + c.k] = { id: 'g' + c.k, t: 'map', v: c.v, c }; }
     for (const x of q) parId[x.id] = x;
     for (const x of lettres) parId[x.id] = { ...x, t: 'let' };
     tailles = {}; for (const id in parId) tailles[parId[id].t] = (tailles[parId[id].t] || 0) + 1;
@@ -41,25 +42,57 @@ const Moteur = (() => {
   const vuLe = (e, id) => e.q[id]?.[2] || 0;
 
   // Les questions jamais vues d'abord, puis les plus anciennes.
-  // Si le niveau demandé ne suffit pas, on complète avec les niveaux voisins.
+  const MELANGE = [0, .7, .6, .4, 1]; // part des questions du niveau choisi ; les autres viennent du niveau au-dessus
+  const candidates = (e, t, graine, lettre) => melange(duTheme(t).filter(x => !e.x?.[x.id] && (!lettre || x.l === lettre)), graine).sort((x, y) => vuLe(e, x.id) - vuLe(e, y.id));
   function choisir(e, t, n, graine, niv, lettre) {
-    let a = duTheme(t).filter(x => !e.x?.[x.id]); if (lettre) a = a.filter(x => x.l === lettre);
-    a = melange(a, graine).sort((x, y) => vuLe(e, x.id) - vuLe(e, y.id));
-    if (t !== 'let') return a.sort((x, y) => Math.abs(x.v - niv) - Math.abs(y.v - niv)).slice(0, n).map(x => x.id);
-    const au = a.filter(x => x.auto).slice(0, [0, 0, 2, 5, 8][niv]), ma = a.filter(x => !x.auto);
-    return melange([...ma.slice(0, n - au.length), ...au], graine + 'z').map(x => x.id);
+    const a = candidates(e, t, graine, lettre);
+    if (t === 'let') { const au = a.filter(x => x.auto).slice(0, [0, 2, 4, 6, 9][niv]), ma = a.filter(x => !x.auto); return melange([...ma.slice(0, n - au.length), ...au], graine + 'z').map(x => x.id); }
+    // un « remettre dans l'ordre » et un « relier » par quiz, sans revoir les mêmes d'un jour à l'autre
+    const j = jour(), r = ['ordre', 'paires'].flatMap(f => a.filter(x => x.f === f && Math.abs(x.v - niv - .3) < 1.5 && vuLe(e, x.id) < j - 3).slice(0, 1));
+    const m = a.filter(x => !x.f), reste = n - r.length, siens = Math.round(reste * MELANGE[niv]);
+    r.push(...m.filter(x => x.v === niv).slice(0, siens)); r.push(...m.filter(x => x.v === niv + 1).slice(0, n - r.length));
+    if (r.length < n) r.push(...m.filter(x => !r.includes(x)).sort((x, y) => Math.abs(x.v - niv - .1) - Math.abs(y.v - niv - .1)).slice(0, n - r.length));
+    return melange(r, graine + 'z').sort((x, y) => x.v - y.v).map(x => x.id); // de la plus facile à la plus dure
   }
+  // Une autre question pour remplacer celle-ci : même catégorie, niveau le plus proche
+  function remplacer(e, id, graine, vus, lettre) { const x = parId[id]; return candidates(e, x.t, graine, lettre).filter(y => !y.f && !vus.has(y.id)).sort((y, z) => Math.abs(y.v - x.v) - Math.abs(z.v - x.v))[0]?.id; }
   const duJour = j => [
     { cle: 'flag', t: 'flag', n: 10 }, { cle: 'cap', t: 'cap', n: 10 },
     { cle: 'theme', t: tour(GRANDS, j), n: 10 }, { cle: 'theme2', t: tour(AUTRES, j), n: 10 },
     { cle: 'let', t: 'let', n: 20, lettre: lettreDu(j) }];
 
+  // ---- Formats de question ----
+  // genre : choix, vf (vrai ou faux), saisie, annee, ordre, paires ou carte. Le format dépend de la question et de la partie, jamais du hasard : on le retrouve en rechargeant la page.
+  const LISTE = /\b(ces|cette liste|parmi|intrus|suivant|suivante|suivants|suivantes|ci-dessous|proposition|propositions)\b|n'(est|a|ont|était|en|y)\b.*\bpas\b|\bne\b.*\bpas\b/i;
+  const NOMMABLE = /^(qui (a |est l'auteur|fut |était |est le |est la |peint|réalise|écrit|chante|incarne)|(dans |de |à |en )?quel(le)?s? (est le (pays|nom|prénom|surnom)|est la (capitale|ville|monnaie)|pays|ville|capitale|fleuve|île|montagne|volcan|océan|mer|continent|peintre|écrivain|auteur|autrice|romancier|poète|philosophe|savant|inventeur|scientifique|physicien|roi|reine|empereur|pharaon|président|présidente|général|explorateur|navigateur|pirate|corsaire|réalisateur|cinéaste|chanteur|chanteuse|groupe|compositeur|acteur|actrice|sculpteur|architecte|planète|animal|oiseau|poisson|insecte|mammifère|fruit|légume|fromage|fleur|arbre|métal|organe|os|instrument|sport|dieu|déesse|héros|monstre|créature|joueur|joueuse|club|marque|langue|monnaie|alcool|boisson|cocktail|épice)\b)/i;
+  const estAnnee = x => /^\d{3,4}$/.test(x.o[0]) && /ann[ée]e|quand|date/i.test(x.q) && +x.o[0] > 200 && +x.o[0] < 2031;
+  const estNommable = x => { const b = x.o[0]; return NOMMABLE.test(x.q) && !LISTE.test(x.q) && !/\d|[(),:/&«"!?.]/.test(b) && b.length > 3 && b.length < 19 && b.split(' ').length < 3; };
+  const sansArticle = s => s.replace(/^(les?|la|une?|des?|du|en|aux?) |^l['’]/i, '');
+  const aEcrire = (r, bon, vars, niv, non = []) => ({ ...r, genre: 'saisie', saisie: 1, mot: sansArticle(bon), lettre: niv < 4 ? sansArticle(bon)[0].toUpperCase() : '', bon, var: vars, non });
+  const FENETRE = [[1900, 130], [1500, 200], [0, 400]], TOLERANCE = [0, 15, 10, 5, 2]; // en années, trois fois plus avant 1500
+  const PORTEE = [0, 1200, 900, 600, 450]; // en km, à quoi s'ajoute la taille du pays
+
   // Transforme un identifiant en question prête à afficher.
   function question(id, graine, niv = 2) {
     const x = parId[id]; if (!x) return null;
-    const g = id + graine, r = { id, t: x.t, s: x.s };
-    if (x.t === 'let') return { ...r, saisie: 1, lettre: x.l, q: x.q, bon: x.a, var: x.v };
-    if (x.t !== 'flag' && x.t !== 'cap') { const o = x.o.map((s, i) => ({ id: 'o' + i, s, ok: !i })); return { ...r, q: x.q, bon: x.o[0], x: x.x, o: melange(o, g) }; }
+    const g = id + graine, r = { id, t: x.t, s: x.s, genre: 'choix' }, tirage = hash(g + 'f') % 100;
+    if (x.t === 'let') return { ...r, genre: 'saisie', saisie: 1, lettre: x.l, q: x.q, mot: x.a, bon: x.a, var: x.v };
+    if (x.f) {
+      const garde = melange(x.o.map((o, i) => ({ id: 'e' + i, i, o })), g).slice(0, niv === 1 ? 3 : 4), rang = [...garde].sort((a, b) => a.i - b.i), b = { ...r, genre: x.f, q: x.q, x: x.x };
+      if (x.f === 'ordre') { const el = garde.map(z => { const [s, v] = z.o.split('='); return { s, v, rang: rang.indexOf(z) }; }); return { ...b, k: 'Remettez dans l\'ordre', el, bon: rang.map(z => z.o.split('=')[0]).join(', puis ') }; }
+      return { ...b, k: 'Reliez les paires', g: rang.map(z => z.o[0]), d: melange(rang.map((z, i) => ({ id: 'd' + i, s: z.o[1], i })), g + 'd'), bon: rang.map(z => z.o.join(' : ')).join(' ; ') };
+    }
+    if (x.t === 'map') { const c = x.c; return { ...r, genre: 'carte', k: 'Placez ce pays sur la carte', titre: c.n, q: c.n, la: c.la, lo: c.lo, ra: c.ra, tol: PORTEE[niv] + c.ra, bon: c.s, x: [c.s + (c.c ? `. Capitale : ${c.c}.` : '.')].join('') }; }
+    if (x.t !== 'flag' && x.t !== 'cap') {
+      const b = { ...r, q: x.q, bon: x.o[0], x: x.x };
+      if (estAnnee(x) && tirage < 60) {
+        const val = +x.o[0], large = FENETRE.find(f => val >= f[0])[1], fin = Math.min(2030, val + Math.round(large * (.15 + hash(g + 'a') % 71 / 100)));
+        return { ...b, genre: 'annee', k: 'Estimez l\'année', val, min: fin - large, max: fin, tol: TOLERANCE[niv] * (val < 1500 ? 3 : 1) };
+      }
+      if (estNommable(x) && tirage < [0, 25, 40, 60, 80][niv]) { const m = x.o[0].split(' '); return aEcrire(b, x.o[0], m.length === 2 && m[1].length > 3 && /^qui |peintre|écrivain|auteur|acteur|actrice|réalisateur|chanteu|composit|joueu|président|savant|inventeur|philosophe|physicien/i.test(x.q) ? [m[1]] : [], niv, x.o.slice(1)); }
+      if (!LISTE.test(x.q) && tirage >= 100 - [0, 18, 17, 12, 6][niv]) { const vrai = hash(g + 'v') % 2, s = x.o[vrai ? 0 : 1 + hash(g + 'w') % 3]; return { ...b, genre: 'vf', k: 'Vrai ou faux ?', propose: s, o: [{ s: 'Vrai', ok: !!vrai }, { s: 'Faux', ok: !vrai }] }; }
+      return { ...b, o: melange(x.o.map((s, i) => ({ id: 'o' + i, s, ok: !i })), g) };
+    }
     const c = x.c, cap = x.t === 'cap', inv = hash(g) % 5 < 2;
     const interdit = JUMEAUX.filter(p => p.includes(c.k)).flat();
     const ok = p => p.k !== c.k && !interdit.includes(p.k) && (!cap || parId['c' + p.k]);
@@ -67,9 +100,29 @@ const Moteur = (() => {
     const connus = melange(pays.filter(p => ok(p) && parId[(cap ? 'c' : 'f') + p.k].v <= Math.min(niv, 2)), g);
     const tri = [...(niv < 3 && x.v <= niv ? connus : niv === 4 ? pres : pres.slice(0, 2)), ...loin, ...pres, ...connus], faux = [];
     for (const p of tri) if (faux.length < 3 && !faux.includes(p) && !JUMEAUX.some(j => j.includes(p.k) && faux.some(f => j.includes(f.k)))) faux.push(p);
+    const libre = tirage < [0, 10, 20, 35, 50][niv], vf = tirage >= 100 - [0, 20, 15, 10, 0][niv], vrai = hash(g + 'v') % 2, autre = vrai ? c : faux[0];
+    const VF = { genre: 'vf', o: [{ s: 'Vrai', ok: !!vrai }, { s: 'Faux', ok: !vrai }] };
     const o = melange([c, ...faux], g + 'o').map(p => ({ k: p.k, ok: p === c, s: cap && !inv ? p.c : p.n, img: !cap && inv }));
-    if (cap) return { ...r, o, titre: inv ? c.c : c.n, k: inv ? 'De quel pays est-ce la capitale ?' : 'Quelle est la capitale ?', flag: inv ? 0 : c.k, bon: inv ? c.n : c.c, x: [`${c.n} : ${c.c}. ${c.s}.`, c.cn].filter(Boolean).join(' ') };
-    return { ...r, o, titre: inv ? c.n : 'Quel est ce pays ?', k: inv ? 'Quel est son drapeau ?' : '', flag: inv ? 0 : c.k, fk: c.k, bon: c.n, x: [c.s + (c.c ? `. Capitale : ${c.c}.` : '.'), c.fn].filter(Boolean).join(' ') };
+    if (cap) {
+      const b = { ...r, titre: c.n, k: 'Quelle est la capitale ?', flag: c.k, bon: c.c, x: [`${c.n} : ${c.c}. ${c.s}.`, c.cn].filter(Boolean).join(' ') };
+      if (libre && c.c.length < 20) return aEcrire(b, c.c, [], niv);
+      if (vf) return { ...b, ...VF, k: 'Vrai ou faux ? La capitale de ce pays est', propose: autre.c };
+      return inv ? { ...b, o, titre: c.c, k: 'De quel pays est-ce la capitale ?', flag: 0, bon: c.n } : { ...b, o };
+    }
+    const b = { ...r, titre: 'Quel est ce pays ?', k: '', flag: c.k, fk: c.k, bon: c.n, x: [c.s + (c.c ? `. Capitale : ${c.c}.` : '.'), c.fn].filter(Boolean).join(' ') };
+    if (libre && c.n.length < 25) return aEcrire(b, c.n, AUTRES_NOMS[c.k] || [], niv);
+    if (vf) return { ...b, ...VF, titre: 'Ce drapeau est celui de ce pays', k: 'Vrai ou faux ?', propose: autre.n };
+    return inv ? { ...b, o, titre: c.n, k: 'Quel est son drapeau ?', flag: 0 } : { ...b, o };
+  }
+  // Distance en km entre deux points du globe
+  function ecart(la1, lo1, la2, lo2) { const R = Math.PI / 180, h = Math.sin((la2 - la1) * R / 2) ** 2 + Math.cos(la1 * R) * Math.cos(la2 * R) * Math.sin((lo2 - lo1) * R / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); }
+  // Corrige les formats sans bouton de réponse. rep : texte, année, rangs dans l'ordre choisi, indices reliés à chaque gauche, ou [latitude, longitude]
+  function verifier(q, rep) {
+    if (q.genre === 'saisie') return juste(q, rep);
+    if (q.genre === 'annee') return Math.abs(rep - q.val) <= q.tol;
+    if (q.genre === 'ordre') return rep.length === q.el.length && rep.every((i, r) => q.el[i].rang === r);
+    if (q.genre === 'paires') return q.g.every((_, i) => q.d[rep[i]]?.i === i);
+    return ecart(rep[0], rep[1], q.la, q.lo) <= q.tol;
   }
 
   function distance(a, b) {
@@ -79,7 +132,7 @@ const Moteur = (() => {
   }
   // Accents, majuscules et articles ignorés ; une faute de frappe tolérée, deux dans les mots longs.
   function juste(q, s) {
-    const u = norm(s), b = [q.bon, ...q.var]; if (!u) return false;
+    const u = norm(s), b = [q.bon, ...q.var]; if (!u || q.non?.some(x => norm(x) === u)) return false;
     if (connues.has(u) && !b.some(x => norm(x) === u)) return false; // Franco n'est pas une faute de frappe pour France
     return b.some(x => { const n = norm(x), strict = /\d| [IVX]+(er)?$/.test(x); return distance(u, n) <= (strict || n.length < 5 ? 0 : n.length < 9 ? 1 : 2); });
   }
@@ -132,11 +185,11 @@ const Moteur = (() => {
   }
   // Badges de catégorie : un par catégorie, avec quatre paliers selon le nombre de questions acquises. e.g : palier obtenu ({ hist: 2 }), jamais repris.
   const PALIERS = [[0, 0, ''], [10, 100, 'Bronze'], [30, 200, 'Argent'], [60, 400, 'Or'], [100, 800, 'Diamant']]; // [questions, km, nom]
-  const BADGES = { flag: 'Porte-drapeau', cap: 'Passeport diplomatique', let: 'Cruciverbiste', hist: 'Machine à remonter le temps', geo: 'Boussole', monde: 'Valise bouclée', fr: 'Tour de France', mon: 'Clé de voûte', sci: 'Eurêka', corps: 'Stéthoscope', ani: 'Arche de Noé', nat: 'Main verte', gas: 'Fine bouche', art: 'Coup de pinceau', lit: 'Rat de bibliothèque', lang: 'Langue bien pendue', cin: 'Grand écran', ser: 'Marathon canapé', mus: 'Oreille absolue', spo: 'Tour d\'honneur', bd: 'Neuvième art', jeu: 'Dernier niveau', inf: 'Code source', auto: 'Pied au plancher', myt: 'Mont Olympe', mode: 'Haute couture', cul: 'Puits de science' };
-  const but = (t, p) => Math.min(PALIERS[p][0], Math.floor(tailles[t] * .8)); // les petites catégories restent faisables
+  const BADGES = { flag: 'Porte-drapeau', cap: 'Passeport diplomatique', let: 'Cruciverbiste', hist: 'Machine à remonter le temps', geo: 'Boussole', monde: 'Valise bouclée', fr: 'Tour de France', mon: 'Clé de voûte', sci: 'Eurêka', corps: 'Stéthoscope', ani: 'Arche de Noé', nat: 'Main verte', gas: 'Fine bouche', art: 'Coup de pinceau', lit: 'Rat de bibliothèque', lang: 'Langue bien pendue', cin: 'Grand écran', ser: 'Marathon canapé', mus: 'Oreille absolue', spo: 'Tour d\'honneur', bd: 'Neuvième art', jeu: 'Dernier niveau', inf: 'Code source', auto: 'Pied au plancher', myt: 'Mont Olympe', mode: 'Haute couture', cul: 'Puits de science', map: 'Rose des vents', foot: 'Ballon rond', ten: 'Balle de match', jo: 'Flamme olympique', civ: 'Pierre de Rosette', mys: 'Nuit de pleine lune', jap: 'Soleil levant', div: 'Cabinet de curiosités', eni: 'Casse-tête', boi: 'Fin palais', esp: 'Tête dans les étoiles', pir: 'Carte au trésor', enq: 'Fin limier' };
+  const but = (t, p) => Math.ceil(PALIERS[p][0] * Math.min(1, tailles[t] * .8 / 100)); // paliers réduits dans les petites catégories
   function acquisPar(e) { const r = {}; for (const id in e.q) { const x = parId[id]; if (x && e.q[id][0] && !e.q[id][3]) r[x.t] = (r[x.t] || 0) + 1; } return r; }
   const badge = (e, t, n = acquisPar(e)[t] || 0) => { const p = e.g?.[t] || 0; return { t, nom: BADGES[t], p, n, but: p < 4 ? but(t, p + 1) : 0 }; };
-  const nbBadges = e => Object.keys(e.g || {}).length;
+  const nbBadges = e => Object.keys(e.g || {}).length, nbThemes = () => Object.keys(THEMES).length;
   function decrocher(e) { // passe les paliers atteints et renvoie les nouveaux
     const r = [], a = acquisPar(e); for (const t in a) for (let p = (e.g[t] || 0) + 1; p <= 4 && a[t] >= but(t, p); p++) { e.g[t] = p; r.push({ t, p }); } return r;
   }
@@ -179,13 +232,13 @@ const Moteur = (() => {
   const bonnes = e => Object.values(e.q).reduce((s, x) => s + x[0], 0);
   // Trophées : [nom, description, valeur actuelle, but]
   const trophees = e => [
-    ['Premier timbre', 'Gagner un timbre', Object.keys(e.w).length, 1], ['Philatéliste', 'Réunir 15 timbres', Object.keys(e.w).length, 15], ['Album complet', 'Réunir les 108 timbres', Object.keys(e.w).length, 108],
-    ['Touche-à-tout', 'Obtenir 10 badges de catégorie', nbBadges(e), 10], ['Tableau complet', 'Obtenir les 27 badges', nbBadges(e), 27],
+    ['Premier timbre', 'Gagner un timbre', Object.keys(e.w).length, 1], ['Philatéliste', 'Réunir 15 timbres', Object.keys(e.w).length, 15], ['Album complet', `Réunir les ${nbThemes() * 4} timbres`, Object.keys(e.w).length, nbThemes() * 4],
+    ['Touche-à-tout', 'Obtenir 10 badges de catégorie', nbBadges(e), 10], ['Tableau complet', `Obtenir les ${nbThemes()} badges`, nbBadges(e), nbThemes()],
     ['Une semaine', '7 jours de suite', e.b.serie || 0, 7], ['Un mois', '30 jours de suite', e.b.serie || 0, 30], ['Imperturbable', '10 bonnes réponses à la suite', e.b.combo || 0, 10],
     ['Inarrêtable', '25 bonnes réponses à la suite', e.b.combo || 0, 25], ['Sans-faute', 'Réussir un quiz parfait', e.b.sf || 0, 1], ['Perfectionniste', '10 quiz parfaits', e.b.sf || 0, 10],
     ['Érudit', '500 bonnes réponses', bonnes(e), 500], ['Encyclopédie', '3 000 bonnes réponses', bonnes(e), 3000], ['Vexillologue', '100 drapeaux acquis', duTheme('flag').filter(x => e.q[x.id]?.[0] && !e.q[x.id][3]).length, 100]];
 
 
-  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, question, juste, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
+  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, remplacer, question, juste, verifier, ecart, nbThemes, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;

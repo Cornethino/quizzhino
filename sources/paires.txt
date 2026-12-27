@@ -1,0 +1,123 @@
+# À relier deux par deux : catégorie|niveau|consigne|quatre paires « gauche=droite » séparées par « ; »|explication. Ajouter toujours à la fin.
+hist|1|Reliez chaque personnage à son pays|Napoléon=France;Churchill=Royaume-Uni;Gandhi=Inde;Lincoln=États-Unis|
+hist|2|Reliez chaque roi à son surnom|Louis XIV=Le Roi-Soleil;Philippe IV=Le Bel;Louis IX=Saint Louis;Pépin=Le Bref|
+hist|3|Reliez chaque bataille à son vainqueur|Austerlitz=Napoléon;Waterloo=Wellington;Marignan=François Ier;Hastings=Guillaume le Conquérant|
+hist|4|Reliez chaque traité à l'événement qu'il conclut|Versailles, 1919=Première Guerre mondiale;Francfort, 1871=Guerre franco-prussienne;Paris, 1763=Guerre de Sept Ans;Évian, 1962=Guerre d'Algérie|
+geo|1|Reliez chaque fleuve à une ville qu'il traverse|La Tamise=Londres;La Seine=Paris;Le Nil=Le Caire;Le Tibre=Rome|
+geo|2|Reliez chaque montagne à son continent|L'Everest=Asie;Le Kilimandjaro=Afrique;L'Aconcagua=Amérique du Sud;Le mont Blanc=Europe|
+geo|3|Reliez chaque détroit à ce qu'il sépare|Gibraltar=Espagne et Maroc;Béring=Russie et Alaska;Le Bosphore=Europe et Asie;Ormuz=Iran et Oman|
+geo|4|Reliez chaque désert à son pays|Atacama=Chili;Gobi=Mongolie;Namib=Namibie;Simpson=Australie|
+fr|1|Reliez chaque spécialité à sa ville ou région|La choucroute=Alsace;La bouillabaisse=Marseille;Les galettes=Bretagne;La moutarde=Dijon|
+fr|2|Reliez chaque préfecture à son département|Ajaccio=Corse-du-Sud;Quimper=Finistère;Annecy=Haute-Savoie;Pau=Pyrénées-Atlantiques|
+fr|3|Reliez chaque ville à ses habitants|Saint-Étienne=Stéphanois;Besançon=Bisontins;Fontainebleau=Bellifontains;Saint-Denis=Dionysiens|
+fr|4|Reliez chaque numéro à son département|15=Cantal;46=Lot;52=Haute-Marne;79=Deux-Sèvres|
+monde|1|Reliez chaque ville à son pays|Barcelone=Espagne;Sydney=Australie;Marrakech=Maroc;Montréal=Canada|
+monde|2|Reliez chaque monnaie à son pays|Le yen=Japon;La roupie=Inde;Le real=Brésil;La livre sterling=Royaume-Uni|
+monde|3|Reliez chaque ville à son pays|Casablanca=Maroc;Cracovie=Pologne;Porto=Portugal;Göteborg=Suède|
+monde|4|Reliez chaque monnaie à son pays|Le zloty=Pologne;Le forint=Hongrie;Le baht=Thaïlande;Le dong=Vietnam|
+mon|1|Reliez chaque monument à sa ville|Le Colisée=Rome;Big Ben=Londres;La Sagrada Família=Barcelone;Le Parthénon=Athènes|
+mon|2|Reliez chaque monument à son pays|Le Taj Mahal=Inde;Pétra=Jordanie;Le Machu Picchu=Pérou;Angkor Vat=Cambodge|
+mon|3|Reliez chaque monument à son architecte|La pyramide du Louvre=Ieoh Ming Pei;La Sagrada Família=Antoni Gaudí;L'opéra de Sydney=Jørn Utzon;La Cité radieuse=Le Corbusier|
+sci|1|Reliez chaque mesure à son instrument|La température=Thermomètre;Le temps=Chronomètre;Le poids=Balance;La direction=Boussole|
+sci|2|Reliez chaque savant à sa découverte|Newton=La gravitation;Pasteur=Le vaccin contre la rage;Darwin=L'évolution;Marie Curie=Le radium|
+sci|3|Reliez chaque symbole à son élément|Fe=Fer;Au=Or;Ag=Argent;Na=Sodium|
+sci|4|Reliez chaque unité à ce qu'elle mesure|Le pascal=Pression;Le newton=Force;Le farad=Capacité électrique;Le lux=Éclairement|
+corps|1|Reliez chaque organe à son rôle|Le cœur=Pomper le sang;Les poumons=Respirer;L'estomac=Digérer;Le cerveau=Penser|
+corps|2|Reliez chaque spécialiste à ce qu'il soigne|Le dermatologue=La peau;Le cardiologue=Le cœur;L'ophtalmologue=Les yeux;Le pneumologue=Les poumons|
+corps|3|Reliez chaque os à sa place|Le fémur=La cuisse;L'humérus=Le bras;Le tibia=La jambe;L'omoplate=L'épaule|
+corps|4|Reliez chaque hormone à la glande qui la produit|L'insuline=Pancréas;L'adrénaline=Surrénales;La mélatonine=Glande pinéale;La thyroxine=Thyroïde|
+ani|1|Reliez chaque animal à son cri|Le cheval=Il hennit;Le lion=Il rugit;Le mouton=Il bêle;Le loup=Il hurle|
+ani|2|Reliez chaque petit à son parent|Le marcassin=Sanglier;Le faon=Cerf;Le levraut=Lièvre;Le girafon=Girafe|
+ani|3|Reliez chaque animal à son cri|Le cerf=Il brame;L'éléphant=Il barrit;La cigogne=Elle craquette;Le renard=Il glapit|
+ani|4|Reliez chaque animal à sa famille|Le dauphin=Cétacés;Le wombat=Marsupiaux;L'axolotl=Amphibiens;Le tatou=Xénarthres|
+nat|1|Reliez chaque fruit à son arbre|La châtaigne=Châtaignier;Le gland=Chêne;L'olive=Olivier;La datte=Palmier|
+nat|2|Reliez chaque fleur à ce qu'elle évoque|Le muguet=Le 1er mai;Le chrysanthème=La Toussaint;La rose rouge=L'amour;Le bleuet=Les anciens combattants|
+nat|3|Reliez chaque plante au produit qu'on en tire|Le lin=Tissu;L'hévéa=Caoutchouc;La canne=Sucre;Le crocus=Safran|
+gas|1|Reliez chaque plat à son pays|La paella=Espagne;Le sushi=Japon;Le couscous=Maroc;La fondue=Suisse|
+gas|2|Reliez chaque fromage à son lait ou son animal|Le roquefort=Brebis;Le crottin de Chavignol=Chèvre;Le comté=Vache;La mozzarella di bufala=Bufflonne|
+gas|3|Reliez chaque sauce à son ingrédient typique|Le pesto=Basilic;Le houmous=Pois chiche;Le tzatziki=Concombre;Le guacamole=Avocat|
+gas|4|Reliez chaque plat à son pays|La moussaka=Grèce;Le ceviche=Pérou;Le bortsch=Ukraine;Le pho=Vietnam|
+art|1|Reliez chaque artiste à son œuvre|Léonard de Vinci=« La Joconde »;Van Gogh=« La Nuit étoilée »;Munch=« Le Cri »;Picasso=« Guernica »|
+art|2|Reliez chaque peintre à son pays|Dalí=Espagne;Rembrandt=Pays-Bas;Klimt=Autriche;Magritte=Belgique|
+art|3|Reliez chaque sculpture à son auteur|« Le Penseur »=Rodin;« David »=Michel-Ange;« L'Homme qui marche I »=Giacometti;« La Petite Danseuse de 14 ans »=Degas|
+art|4|Reliez chaque peintre à son mouvement|Seurat=Pointillisme;Braque=Cubisme;Kandinsky=Abstraction;Lichtenstein=Pop art|
+lit|1|Reliez chaque héros à son auteur|Jean Valjean=Victor Hugo;D'Artagnan=Alexandre Dumas;Sherlock Holmes=Conan Doyle;Phileas Fogg=Jules Verne|
+lit|2|Reliez chaque roman à son auteur|« L'Étranger »=Albert Camus;« Germinal »=Émile Zola;« Madame Bovary »=Flaubert;« Le Père Goriot »=Balzac|
+lit|3|Reliez chaque poème ou recueil à son auteur|« Les Fleurs du mal »=Baudelaire;« Alcools »=Apollinaire;« Le Dormeur du val »=Rimbaud;« Paroles »=Prévert|
+lit|4|Reliez chaque roman étranger à son auteur|« Ulysse »=James Joyce;« Le Procès »=Kafka;« Crime et Châtiment »=Dostoïevski;« Beloved »=Toni Morrison|
+lang|1|Reliez chaque mot à son contraire|Généreux=Avare;Courageux=Lâche;Bavard=Taciturne;Rapide=Lent|
+lang|2|Reliez chaque expression à son sens|Poser un lapin=Ne pas venir;Avoir le cafard=Être triste;Tomber dans les pommes=S'évanouir;Donner un coup de main=Aider|
+lang|3|Reliez chaque mot à la langue d'où il vient|Algèbre=Arabe;Kayak=Inuit;Opéra=Italien;Bretzel=Allemand|
+lang|4|Reliez chaque figure de style à son exemple|Oxymore=Obscure clarté;Litote=Va, je ne te hais point;Pléonasme=Monter en haut;Comparaison=Fort comme un bœuf|
+cin|1|Reliez chaque réalisateur à son film|James Cameron=« Titanic »;Steven Spielberg=« E.T. »;George Lucas=« Star Wars »;Luc Besson=« Le Grand Bleu »|
+cin|2|Reliez chaque acteur à son rôle|Harrison Ford=Indiana Jones;Sylvester Stallone=Rocky;Johnny Depp=Jack Sparrow;Keanu Reeves=Neo|
+cin|3|Reliez chaque réalisateur à son film|Kubrick=« Shining »;Hitchcock=« Psychose »;Tarantino=« Pulp Fiction »;Coppola=« Le Parrain »|
+cin|4|Reliez chaque cinéaste français à son film|Truffaut=« Les 400 Coups »;Godard=« À bout de souffle »;Renoir=« La Grande Illusion »;Tati=« Mon oncle »|
+ser|1|Reliez chaque personnage à sa série|Homer=« Les Simpson »;Rachel=« Friends »;Walter White=« Breaking Bad »;Jon Snow=« Game of Thrones »|
+ser|2|Reliez chaque série au métier de ses héros|« Urgences »=Médecin;« Suits »=Avocat;« Les Experts »=Police scientifique;« The Bear »=Cuisinier|
+ser|3|Reliez chaque personnage à sa série|Tony=« Les Soprano »;Don Draper=« Mad Men »;Frank Underwood=« House of Cards »;Tommy Shelby=« Peaky Blinders »|
+mus|1|Reliez chaque chanteur à sa chanson|Édith Piaf=« La Vie en rose »;Stromae=« Alors on danse »;Michael Jackson=« Billie Jean »;Céline Dion=« My Heart Will Go On »|
+mus|2|Reliez chaque instrument à sa famille|Le violon=Cordes;La trompette=Cuivres;La clarinette=Bois;La timbale=Percussions|
+mus|3|Reliez chaque opéra à son compositeur|« Carmen »=Bizet;« La Traviata »=Verdi;« La Flûte enchantée »=Mozart;« Tosca »=Puccini|
+mus|4|Reliez chaque musicien à son instrument|Miles Davis=Trompette;John Coltrane=Saxophone;Django Reinhardt=Guitare;Stéphane Grappelli=Violon|
+spo|1|Reliez chaque sportif à son sport|Usain Bolt=Athlétisme;Tony Parker=Basket;Tiger Woods=Golf;Teddy Riner=Judo|
+spo|2|Reliez chaque objet à son sport|Le volant=Badminton;Le fleuret=Escrime;Le palet=Hockey sur glace;Le cochonnet=Pétanque|
+spo|3|Reliez chaque trophée à son sport|Le Bouclier de Brennus=Rugby;La Coupe Stanley=Hockey sur glace;La Ryder Cup=Golf;Le Vendée Globe=Voile|
+bd|1|Reliez chaque héros à son compagnon|Tintin=Milou;Astérix=Obélix;Batman=Robin;Woody=Buzz|
+bd|2|Reliez chaque super-héros à son identité|Batman=Bruce Wayne;Superman=Clark Kent;Spider-Man=Peter Parker;Iron Man=Tony Stark|
+bd|3|Reliez chaque BD à son auteur|« Gaston Lagaffe »=Franquin;« Lucky Luke »=Morris;« Les Schtroumpfs »=Peyo;« Persepolis »=Marjane Satrapi|
+jeu|1|Reliez chaque personnage à sa marque ou à son jeu|Mario=Nintendo;Sonic=Sega;Pikachu=« Pokémon »;Lara Croft=« Tomb Raider »|
+jeu|2|Reliez chaque jeu à son objet|Le Scrabble=Lettres;Le Monopoly=Billets;Le poker=Jetons;Les fléchettes=Cible|
+jeu|3|Reliez chaque jeu à son pays d'origine|Le go=Chine;Tetris=URSS;Les Colons de Catane=Allemagne;Pac-Man=Japon|
+inf|1|Reliez chaque entreprise à son produit|Apple=iPhone;Microsoft=Windows;Google=Android;Sony=PlayStation|
+inf|2|Reliez chaque fondateur à son entreprise|Bill Gates=Microsoft;Steve Jobs=Apple;Jeff Bezos=Amazon;Mark Zuckerberg=Facebook|
+inf|3|Reliez chaque extension à son type de fichier|.jpg=Image;.mp3=Son;.xlsx=Tableur;.zip=Archive|
+auto|1|Reliez chaque marque à son pays|Ferrari=Italie;Toyota=Japon;BMW=Allemagne;Peugeot=France|
+auto|2|Reliez chaque marque à son logo|Peugeot=Un lion;Ferrari=Un cheval;Audi=Des anneaux;Renault=Un losange|
+auto|3|Reliez chaque marque à son pays|Volvo=Suède;Seat=Espagne;Hyundai=Corée du Sud;Skoda=République tchèque|
+myt|1|Reliez chaque dieu grec à son domaine|Zeus=La foudre;Poséidon=La mer;Aphrodite=L'amour;Hadès=Les Enfers|
+myt|2|Reliez chaque dieu grec à son nom romain|Zeus=Jupiter;Arès=Mars;Aphrodite=Vénus;Hermès=Mercure|
+myt|3|Reliez chaque religion à son livre|L'islam=Le Coran;Le judaïsme=La Torah;Le christianisme=La Bible;L'hindouisme=Les Veda|
+myt|4|Reliez chaque dieu à sa mythologie|Odin=Nordique;Anubis=Égyptienne;Ganesh=Hindoue;Quetzalcoatl=Aztèque|
+mode|1|Reliez chaque vêtement à son pays|Le kilt=Écosse;Le kimono=Japon;Le sari=Inde;Le sombrero=Mexique|
+mode|2|Reliez chaque marque à son logo|Lacoste=Un crocodile;Puma=Un félin;Nike=Une virgule;Hermès=Une calèche|
+mode|3|Reliez chaque marque à son pays|Zara=Espagne;H&M=Suède;Gucci=Italie;Uniqlo=Japon|
+cul|1|Reliez chaque pays à son emblème|La France=Le coq;Le Canada=La feuille d'érable;L'Australie=Le kangourou;L'Irlande=Le trèfle|
+cul|2|Reliez chaque collectionneur à sa collection|Le philatéliste=Timbres;Le numismate=Pièces;Le bibliophile=Livres;L'œnophile=Vins|
+cul|3|Reliez chaque inventeur à son invention|Les frères Montgolfier=Montgolfière;Alfred Nobel=Dynamite;Louis Braille=Écriture en relief;Samuel Morse=Télégraphe et son code|
+foot|1|Reliez chaque club à son pays|Le Real Madrid=Espagne;La Juventus=Italie;Liverpool=Angleterre;Le Bayern=Allemagne|
+foot|2|Reliez chaque club à son stade|Marseille=Vélodrome;Saint-Étienne=Geoffroy-Guichard;Manchester United=Old Trafford;Barcelone=Camp Nou|
+foot|3|Reliez chaque surnom à son équipe|Les Gunners=Arsenal;Les Reds=Liverpool;Les Verts=Saint-Étienne;Les Colchoneros=Atlético de Madrid|
+ten|1|Reliez chaque joueur à son pays|Nadal=Espagne;Federer=Suisse;Djokovic=Serbie;Sinner=Italie|
+ten|2|Reliez chaque tournoi à sa ville|Roland-Garros=Paris;Wimbledon=Londres;L'US Open=New York;L'Open d'Australie=Melbourne|
+ten|3|Reliez chaque championne à son pays|Steffi Graf=Allemagne;Justine Henin=Belgique;Iga Swiatek=Pologne;Naomi Osaka=Japon|
+jo|1|Reliez chaque édition à son pays|Paris 2024=France;Pékin 2008=Chine;Rio 2016=Brésil;Londres 2012=Royaume-Uni|
+jo|2|Reliez chaque champion à son sport|Michael Phelps=Natation;Simone Biles=Gymnastique;Carl Lewis=Athlétisme;Tony Estanguet=Canoë|
+jo|3|Reliez chaque championne française à son sport|Laura Flessel=Escrime;Clarisse Agbégnénou=Judo;Pauline Ferrand-Prévot=VTT;Perrine Laffont=Ski de bosses|
+esp|1|Reliez chaque planète à sa particularité|Saturne=Ses anneaux;Mars=Sa couleur rouge;Jupiter=Sa Grande Tache;La Terre=Ses océans|
+esp|2|Reliez chaque personne à son exploit|Gagarine=Premier dans l'espace;Armstrong=Premier sur la Lune;Terechkova=Première femme dans l'espace;Leonov=Première sortie dans l'espace|
+esp|3|Reliez chaque satellite à sa planète|Titan=Saturne;Europe=Jupiter;Phobos=Mars;Triton=Neptune|
+pir|1|Reliez chaque capitaine à son œuvre|Nemo=« Vingt Mille Lieues sous les mers »;Crochet=« Peter Pan »;Achab=« Moby Dick »;Jack Sparrow=« Pirates des Caraïbes »|
+pir|2|Reliez chaque explorateur à sa destination|Jacques Cartier=Canada;Amundsen=Pôle Sud;Vasco de Gama=Inde;Livingstone=Afrique|
+pir|3|Reliez chaque partie du bateau à sa place|La proue=L'avant;La poupe=L'arrière;Bâbord=La gauche;Tribord=La droite|
+enq|1|Reliez chaque enquêteur à son créateur|Hercule Poirot=Agatha Christie;Sherlock Holmes=Conan Doyle;Maigret=Simenon;James Bond=Ian Fleming|
+enq|2|Reliez chaque service secret à son pays|Le Mossad=Israël;La CIA=États-Unis;Le MI6=Royaume-Uni;La DGSE=France|
+enq|3|Reliez chaque enquêteur à son auteur|Adamsberg=Fred Vargas;Pepe Carvalho=Vázquez Montalbán;Montalbano=Andrea Camilleri;Harry Bosch=Michael Connelly|
+eni|1|Reliez chaque calcul à son résultat|6 × 7=42;9 × 9=81;8 × 4=32;5 × 11=55|
+eni|2|Reliez chaque fraction à son pourcentage|1/4=25 %;1/5=20 %;3/4=75 %;1/2=50 %|
+eni|3|Reliez chaque préfixe à sa valeur|Kilo=Mille;Méga=Million;Giga=Milliard;Milli=Millième|
+jap|1|Reliez chaque mot à son sens|Le saké=Alcool de riz;L'origami=Pliage de papier;Le kimono=Vêtement;Le bonsaï=Arbre miniature|
+jap|2|Reliez chaque manga à son héros|« Naruto »=Un ninja;« One Piece »=Un pirate;« Dragon Ball »=Son Goku;« Pokémon »=Sacha|
+jap|3|Reliez chaque art à sa pratique|L'ikebana=Les fleurs;Le shodo=La calligraphie;Le bunraku=Les marionnettes;Le kendo=Le sabre|
+civ|1|Reliez chaque monument à sa civilisation|Les pyramides de Gizeh=Égyptiens;Le Colisée=Romains;Le Machu Picchu=Incas;Le Parthénon=Grecs|
+civ|2|Reliez chaque dieu égyptien à son apparence|Anubis=Tête de chacal;Horus=Tête de faucon;Bastet=Tête de chat;Sobek=Tête de crocodile|
+civ|3|Reliez chaque cité à son peuple|Pétra=Nabatéens;Tikal=Mayas;Tenochtitlan=Aztèques;Carthage=Puniques|
+mys|1|Reliez chaque créature à son point faible|Le vampire=L'ail;Le loup-garou=L'argent;Achille=Le talon;La sorcière d'Oz=L'eau|
+mys|2|Reliez chaque créature à son origine|Nessie=Écosse;Le yéti=Himalaya;Le Bigfoot=Amérique du Nord;Le golem=Prague|
+mys|3|Reliez chaque créature à sa description|Le centaure=Homme et cheval;La sirène=Femme et poisson;Le griffon=Aigle et lion;Le Minotaure=Homme et taureau|
+div|1|Reliez chaque peur à son objet|L'arachnophobie=Araignées;La claustrophobie=Lieux fermés;L'acrophobie=Le vide;La nyctophobie=L'obscurité|
+div|2|Reliez chaque record à son détenteur|Le plus haut animal=La girafe;Le plus gros œuf=L'autruche;Le plus petit oiseau=Le colibri;Le plus gros animal=La baleine bleue|
+div|3|Reliez chaque inventeur à son objet|Roland Moreno=Carte à puce;László Bíró=Stylo à bille;Levi Strauss=Jean à rivets;Percy Spencer=Four à micro-ondes|
+boi|1|Reliez chaque boisson à son pays|La vodka=Russie;Le saké=Japon;La tequila=Mexique;Le porto=Portugal|
+boi|2|Reliez chaque cocktail à son alcool|Le mojito=Rhum;La margarita=Tequila;Le gin tonic=Gin;L'Irish coffee=Whiskey|
+boi|3|Reliez chaque vin à sa région|Chablis=Bourgogne;Margaux=Bordelais;Riesling=Alsace;Châteauneuf-du-Pape=Vallée du Rhône|

@@ -1,0 +1,124 @@
+# À remettre dans l'ordre : catégorie|niveau|consigne|quatre éléments déjà dans le bon ordre, séparés par « ; » (« nom=valeur »)|explication. Ajouter toujours à la fin.
+hist|1|Du plus ancien au plus récent|Les pyramides de Gizeh=vers -2600;La naissance de Jules César=-100;La mort de Jeanne d'Arc=1431;La prise de la Bastille=1789|
+hist|1|Du plus ancien au plus récent|Le règne de Louis XIV=1643;La Révolution française=1789;La Première Guerre mondiale=1914;La chute du mur de Berlin=1989|
+hist|2|Du plus ancien au plus récent|Le baptême de Clovis=vers 500;Le sacre de Charlemagne=800;La bataille de Marignan=1515;L'édit de Nantes=1598|
+hist|2|Du plus ancien au plus récent|La bataille d'Austerlitz=1805;L'abolition de l'esclavage en France=1848;La Commune de Paris=1871;La séparation des Églises et de l'État=1905|
+hist|3|Du plus ancien au plus récent|La bataille d'Hastings=1066;La bataille de Bouvines=1214;La peste noire en France=1348;La chute de Constantinople=1453|
+hist|3|Du premier au dernier président|Vincent Auriol=1947;René Coty=1954;Charles de Gaulle=1959;Georges Pompidou=1969|
+hist|4|Du plus ancien au plus récent|Le traité de Verdun=843;Le concordat de Worms=1122;La paix d'Augsbourg=1555;Les traités de Westphalie=1648|
+geo|1|Du plus grand au plus petit continent|L'Asie=44 millions de km²;L'Afrique=30 millions de km²;L'Antarctique=14 millions de km²;L'Europe=10 millions de km²|
+geo|2|Du plus haut au plus bas|L'Everest=8 849 m;L'Aconcagua=6 961 m;Le Kilimandjaro=5 895 m;Le mont Blanc=4 806 m|
+geo|2|Du plus grand au plus petit océan|Le Pacifique;L'Atlantique;L'océan Indien;L'océan Arctique|
+geo|3|Du plus long au plus court fleuve|Le Nil=6 650 km;Le Danube=2 850 km;Le Rhin=1 230 km;La Seine=777 km|
+geo|3|De la plus grande à la plus petite île|Le Groenland;Madagascar;La Grande-Bretagne;L'Islande|
+geo|4|De la plus grande à la plus petite île|Bornéo;Sumatra;Cuba;La Sicile|
+fr|1|Du nord au sud|Lille;Paris;Lyon;Marseille|
+fr|2|Du nord au sud|Strasbourg;Dijon;Grenoble;Nice|
+fr|2|D'ouest en est|Brest;Rennes;Paris;Strasbourg|
+fr|3|Du plus long au plus court fleuve de France|La Loire;La Seine;La Garonne;La Charente|
+fr|4|Du plus haut au plus bas sommet|Le mont Blanc=4 806 m;Le Vignemale=3 298 m;Le puy de Sancy=1 885 m;Le Grand Ballon=1 424 m|
+monde|1|D'ouest en est|New York;Londres;Le Caire;Tokyo|
+monde|2|Du nord au sud|Oslo;Paris;Madrid;Dakar|
+monde|3|Du nord au sud|Stockholm;Varsovie;Vienne;Rome|
+monde|4|D'ouest en est|Honolulu;Mexico;Buenos Aires;Reykjavik|
+mon|1|Du plus ancien au plus récent|Les pyramides de Gizeh;Le Colisée;Notre-Dame de Paris;La tour Eiffel|
+mon|2|Du plus ancien au plus récent|Le Parthénon=vers -440;Le Taj Mahal=XVIIe siècle;L'Arc de triomphe de Paris=1836;L'opéra de Sydney=1973|
+mon|3|Du plus haut au plus bas|Le Burj Khalifa=828 m;La tour Eiffel=330 m;La grande pyramide=139 m;La statue de la Liberté, socle compris=93 m|
+sci|1|De la plus petite à la plus grande longueur|Le millimètre;Le centimètre;Le mètre;Le kilomètre|
+sci|2|De la plus petite à la plus grande taille|L'atome;La bactérie;La fourmi;La souris|
+sci|2|Du plus ancien au plus récent|L'imprimerie de Gutenberg=vers 1450;La machine à vapeur de Watt=1769;Le téléphone de Bell=1876;Le World Wide Web=1989|
+sci|3|Du plus léger au plus lourd élément|L'hydrogène=1;Le carbone=12;Le fer=56;L'or=197|
+sci|4|Du plus ancien au plus récent savant|Archimède;Copernic;Newton;Darwin|
+corps|1|Du haut vers le bas|Le crâne;La clavicule;Le fémur;Le tibia|
+corps|2|Dans l'ordre du trajet des aliments|La bouche;L'œsophage;L'estomac;L'intestin grêle|
+corps|3|Du plus grand au plus petit os|Le fémur;Le radius;La phalange;L'étrier=dans l'oreille, 3 mm|
+ani|1|Du plus lourd au plus léger|La baleine bleue;L'éléphant;Le cheval;Le chat|
+ani|2|Du plus rapide au plus lent|Le guépard;Le cheval de course;L'être humain;La tortue terrestre|
+ani|3|De la plus longue à la plus courte gestation|L'éléphante=22 mois;La jument=11 mois;La chienne=2 mois;La souris=3 semaines|
+nat|1|Dans l'ordre de la vie d'une plante|La graine;Le germe;La fleur;Le fruit|
+nat|2|Du plus gros au plus petit fruit|La pastèque;L'orange;La cerise;La groseille|
+nat|3|Du plus haut au plus petit|Le séquoia;Le chêne;Le tournesol;La pâquerette|
+gas|1|Dans l'ordre d'un repas français|L'entrée;Le plat;Le fromage;Le dessert|
+gas|2|Du plus doux au plus piquant|Le poivron;Le piment d'Espelette;Le piment de Cayenne;Le habanero|
+gas|3|De la viande la moins cuite à la plus cuite|Bleu;Saignant;À point;Bien cuit|
+art|1|Du plus ancien au plus récent artiste|Léonard de Vinci;Rembrandt;Claude Monet;Andy Warhol|
+art|2|Du plus ancien au plus récent mouvement|La Renaissance;Le baroque;L'impressionnisme;Le cubisme|
+art|3|Du plus ancien au plus récent tableau|« La Naissance de Vénus »=vers 1485;« Les Ménines »=1656;« Le Radeau de la Méduse »=1819;« Guernica »=1937|
+lit|1|Du plus ancien au plus récent auteur|Homère;Molière;Victor Hugo;Albert Camus|
+lit|2|Du plus ancien au plus récent livre|« Les Fables » de La Fontaine=1668;« Candide »=1759;« Les Misérables »=1862;« Le Petit Prince »=1943|
+lit|3|Du plus ancien au plus récent auteur|Rabelais;Racine;Voltaire;Balzac|
+lang|1|Dans l'ordre alphabétique|Abricot;Balcon;Ballon;Banane|
+lang|2|Du moins au plus fort|Tiède;Chaud;Brûlant;Incandescent|
+lang|3|Du plus court au plus long|Une décennie;Un siècle;Un millénaire;Une ère géologique|
+cin|1|Du plus ancien au plus récent film|« Les Temps modernes »=1936;« La Grande Vadrouille »=1966;« Titanic »=1997;« Avatar »=2009|
+cin|2|Du plus ancien au plus récent film|« Les Dents de la mer »=1975;« E.T. »=1982;« Jurassic Park »=1993;« Intouchables »=2011|
+cin|3|Du plus ancien au plus récent James Bond|Sean Connery;Roger Moore;Pierce Brosnan;Daniel Craig|
+ser|1|De la plus ancienne à la plus récente série|« Columbo »=1971;« Friends »=1994;« Lost »=2004;« Squid Game »=2021|
+ser|2|De la plus ancienne à la plus récente série|« Dallas »=1978;« X-Files »=1993;« Breaking Bad »=2008;« Stranger Things »=2016|
+ser|3|De la plus ancienne à la plus récente série|« Star Trek »=1966;« Magnum »=1980;« Urgences »=1994;« Mad Men »=2007|
+mus|1|Du plus ancien au plus récent artiste|Mozart;Édith Piaf;Les Beatles;Stromae|
+mus|2|De la note la plus courte à la plus longue|La croche;La noire;La blanche;La ronde|
+mus|3|Du plus ancien au plus récent compositeur|Vivaldi;Mozart;Chopin;Debussy|
+spo|1|De la plus grosse à la plus petite balle|Le basket;Le handball;Le tennis;Le ping-pong|
+spo|2|Du plus petit au plus grand nombre de joueurs sur le terrain|Le basket=5;Le volley=6;Le football=11;Le rugby à XV=15|
+spo|3|De la plus courte à la plus longue épreuve|Le 100 m;Le 1 500 m;Le marathon=42,195 km;L'Ironman=226 km|
+bd|1|Du plus ancien au plus récent héros|Tintin=1929;Astérix=1959;Harry Potter=1997;La Reine des neiges=2013|
+bd|2|Du plus ancien au plus récent dessin animé Disney|« Blanche-Neige »=1937;« Le Livre de la jungle »=1967;« Le Roi Lion »=1994;« Vaiana »=2016|
+bd|3|De la plus ancienne à la plus récente BD|« Spirou »=1938;« Les Schtroumpfs »=1958;« Thorgal »=1977;« Titeuf »=1992|
+jeu|1|De la plus faible à la plus forte main de poker|La paire;Le brelan;Le full;La quinte flush|
+jeu|2|De la plus ancienne à la plus récente console|La NES;La PlayStation;La Wii;La Nintendo Switch|
+jeu|3|Du plus ancien au plus récent jeu|« Pong »=1972;« Tetris »=1984;« Les Sims »=2000;« Fortnite »=2017|
+inf|1|Du plus petit au plus grand|L'octet;Le kilooctet;Le mégaoctet;Le gigaoctet|
+inf|2|Du plus ancien au plus récent service|Google=1998;Facebook=2004;Instagram=2010;ChatGPT=2022|
+inf|3|De la plus ancienne à la plus récente version|Windows 95;Windows XP=2001;Windows Vista=2007;Windows 10=2015|
+auto|1|Du plus lent au plus rapide|Le vélo;Le scooter 50 cm³;Le TGV;L'avion de ligne|
+auto|2|Du plus ancien au plus récent moyen de transport|La montgolfière=1783;La locomotive à vapeur=1804;L'avion=1903;La fusée spatiale=1957|
+myt|1|Dans l'ordre du calendrier|La Chandeleur;Pâques;La Toussaint;Noël|
+myt|2|De la plus ancienne à la plus récente religion|Le judaïsme;Le bouddhisme;Le christianisme;L'islam|
+myt|3|Dans l'ordre des générations grecques|Ouranos;Cronos;Zeus;Héraclès|
+mode|1|Du haut vers le bas|Le béret;L'écharpe;La ceinture;Les mocassins|
+mode|2|Du plus ancien au plus récent vêtement|La toge;La crinoline;Le bikini=1946;Le legging de sport|
+mode|3|De la plus ancienne à la plus récente marque|Hermès=1837;Chanel=1910;Dior=1946;Zara=1975|
+cul|1|Dans l'ordre de l'arc-en-ciel|Le rouge;Le jaune;Le vert;Le violet|
+cul|2|De la plus petite à la plus grande valeur romaine|V;X;L;C|
+cul|3|Dans l'ordre des noces|Coton=1 an;Bois=5 ans;Argent=25 ans;Diamant=60 ans|
+foot|1|De la plus ancienne à la plus récente Coupe du monde|Italie 1990=1990;France 1998=1998;Brésil 2014=2014;Qatar 2022=2022|
+foot|2|Du plus ancien au plus récent Ballon d'or français|Raymond Kopa=1958;Michel Platini=1983;Jean-Pierre Papin=1991;Zinédine Zidane=1998|
+foot|3|Du plus ancien au plus récent champion du monde|L'Uruguay=1930;L'Angleterre=1966;La France=1998;L'Espagne=2010|
+foot|4|De la plus ancienne à la plus récente finale|RFA - Hongrie=1954;Brésil - Italie, à Mexico=1970;Argentine - RFA, à Mexico=1986;Allemagne - Argentine, à Rio=2014|
+ten|1|Dans l'ordre des points|15;30;40;Jeu|
+ten|2|Dans l'ordre de la saison|L'Open d'Australie;Roland-Garros;Wimbledon;L'US Open|
+ten|3|Du plus ancien au plus récent champion|Rod Laver;Björn Borg;Pete Sampras;Carlos Alcaraz|
+jo|1|De la plus ancienne à la plus récente édition|Barcelone=1992;Pékin=2008;Tokyo=2021;Paris=2024|
+jo|2|De la plus ancienne à la plus récente édition|Berlin=1936;Mexico=1968;Moscou=1980;Atlanta=1996|
+jo|3|De la plus ancienne à la plus récente édition d'hiver|Chamonix=1924;Grenoble=1968;Albertville=1992;Turin=2006|
+esp|1|De la plus proche à la plus éloignée du Soleil|Mercure;La Terre;Jupiter;Neptune|
+esp|1|Du plus ancien au plus récent|Spoutnik=1957;Gagarine dans l'espace=1961;Les premiers pas sur la Lune=1969;La Station spatiale internationale=1998|
+esp|2|De la plus grosse à la plus petite|Jupiter;Saturne;La Terre;Mercure|
+esp|3|De la plus proche à la plus éloignée du Soleil|Vénus;Mars;Saturne;Uranus|
+esp|4|De la plus froide à la plus chaude étoile|Rouge=naine M;Jaune=type G;Blanche=type A;Bleue=type O|
+pir|1|Du plus ancien au plus récent voyageur|Marco Polo;Christophe Colomb;James Cook;Jacques-Yves Cousteau|
+pir|2|Du plus ancien au plus récent|Colomb en Amérique=1492;Magellan part vers l'ouest=1519;Amundsen au pôle Sud=1911;Hillary sur l'Everest=1953|
+pir|3|Du plus ancien au plus récent|Vasco de Gama en Inde=1498;Jacques Cartier au Canada=1534;Bougainville à Tahiti=1768;Livingstone et Stanley=1871|
+enq|1|Du plus ancien au plus récent héros|Le chevalier Dupin;Sherlock Holmes;Hercule Poirot;James Bond|
+enq|2|Du plus ancien au plus récent|L'affaire Dreyfus=1894;Le vol de la Joconde=1911;L'assassinat de Kennedy=1963;Le Watergate=1972|
+enq|3|Du plus ancien au plus récent|Vidocq chef de la Sûreté=1811;Jack l'Éventreur=1888;L'exécution de Mata Hari=1917;Le procès des Rosenberg=1951|
+eni|1|Du plus petit au plus grand|Un quart;Un tiers;La moitié;Trois quarts|
+eni|2|Du plus petit au plus grand|0,09;0,5;0,65;0,7|
+eni|2|Du plus petit au plus grand nombre de côtés|Le triangle=3;Le pentagone=5;L'octogone=8;Le dodécagone=12|
+eni|3|Du plus petit au plus grand|2³=8;3²=9;2⁴=16;5²=25|
+eni|4|Du plus petit au plus grand|Racine de 2=1,414;Le nombre d'or=1,618;Le nombre e=2,718;Pi=3,142|
+jap|1|Du nord au sud|Sapporo;Tokyo;Hiroshima;Okinawa|
+jap|2|De la plus ancienne à la plus récente époque|Nara;Heian;Edo;Meiji|
+jap|3|Du plus ancien au plus récent film de Miyazaki|« Mon voisin Totoro »=1988;« Princesse Mononoké »=1997;« Le Voyage de Chihiro »=2001;« Le vent se lève »=2013|
+civ|1|De la plus ancienne à la plus récente civilisation|L'Égypte des pyramides;La Grèce de Périclès;L'Empire romain;L'Empire inca|
+civ|2|Du plus ancien au plus récent souverain|Khéops;Toutânkhamon;Alexandre le Grand;Cléopâtre|
+civ|3|Du plus ancien au plus récent empereur romain|Auguste;Néron;Marc Aurèle;Constantin|
+mys|2|Du plus ancien au plus récent monstre de fiction|Méduse;Frankenstein=1818;Dracula=1897;E.T.=1982|
+div|1|Du plus lent au plus rapide|L'escargot;L'homme qui marche;Le guépard;Le son|
+div|2|De la plus ancienne à la plus récente invention|La boussole;L'ampoule électrique;Le four à micro-ondes;Le smartphone|
+div|3|Du plus court au plus long record de vie|La souris;Le chien;L'être humain;La tortue géante|
+boi|1|De la moins à la plus alcoolisée|La limonade;La bière;Le vin;Le whisky|
+boi|2|De la plus petite à la plus grande bouteille|La bouteille=75 cl;Le magnum=1,5 l;Le jéroboam=3 l;Le nabuchodonosor=15 l|
+boi|3|De la plus petite à la plus grande contenance|Le ristretto;L'expresso;Le café allongé;Le grand latte|
+auto|3|De la plus ancienne à la plus récente voiture|La Ford T=1908;La 2 CV=1948;La Renault 5=1972;La Twingo=1993|

@@ -1,0 +1,10 @@
+# Questions maison rangées dans une autre catégorie que celle d'origine : catégorie|identifiants
+esp|sci2 sci18 sci29 zsci5 zsci6 zsci17
+foot|loi26 loi27
+ten|loi34
+jo|loi29 loi30 loi31
+civ|hist15 hist16 hist101 hist109 hist111 hist118 zmon7
+pir|hist17 hist18
+jap|geo39 loi8 zmode25
+boi|zfr11
+mys|zmyt7 zmyt8

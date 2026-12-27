@@ -94,7 +94,7 @@ for c in json.load(open(sys.argv[1])):
     k=c['cca2']
     if not(c['unMember'] or k in('VA','PS')): continue
     cap=None if k in('IL','PS') else CAP.get(k,c['capital'][0])
-    out.append(dict(k=k,n=NAMES.get(k,c['translations']['fra']['common']),c=cap,r=c['region'],s=SUB[c['subregion']],cn=NOTE.get(k),fn=FN.get(k)))
+    out.append(dict(k=k,n=NAMES.get(k,c['translations']['fra']['common']),c=cap,la=round(c['latlng'][0],1),lo=round(c['latlng'][1],1),ra=round((max(c['area'],0)/3.1416)**.5),r=c['region'],s=SUB[c['subregion']],cn=NOTE.get(k),fn=FN.get(k)))
 assert len(out)==195,len(out)
 NV={};DEP={}
 def nums(t):
@@ -133,6 +133,21 @@ for l in (D/'faciles.txt').read_text().splitlines():
     if l[0]=='#':continue
     p=l.split('|');assert len(p)==7 and len(set(p[2:6]))==4,l
     nz[p[0]]+=1;Q.append(dict(id=f'z{p[0]}{nz[p[0]]}',t=p[0],v=1,q=p[1],o=p[2:6],x=p[6]))
+for l in (D/'nouvelles.txt').read_text().splitlines():
+    if l[0]=='#':continue
+    p=l.split('|');assert len(p)==8 and len(set(p[3:7]))==4,l
+    nz['n'+p[0]]+=1;Q.append(dict(id=f"n{p[0]}{nz['n'+p[0]]}",t=p[0],v=int(p[1]),q=p[2],o=p[3:7],x=p[7]))
+VERS={i:l.split('|')[0] for l in (D/'deplacees.txt').read_text().splitlines() if l[0]!='#' for i in l.split('|')[1].split()}
+TR=lis('triviales.txt');assert TR|set(VERS)<={q['id'] for q in Q},(TR|set(VERS))-{q['id'] for q in Q}
+Q=[q for q in Q if q['id'] not in TR]
+for q in Q:q['t']=VERS.get(q['id'],q['t'])
+# Autres formats : f = 'ordre' (o : éléments dans le bon ordre) ou 'paires' (o : [gauche, droite])
+for f,fic in(('ordre','ordres'),('paires','paires')):
+    for l in (D/f'{fic}.txt').read_text().splitlines():
+        if l[0]=='#':continue
+        t,v,q,o,x=l.split('|');o=o.split(';');assert len(o)==4,l
+        if f=='paires':o=[a.split('=') for a in o];assert all(len(a)==2 for a in o) and len({a[1] for a in o})==4,l
+        nz[f+t]+=1;Q.append({k:w for k,w in dict(id=f'{f[0]}_{t}{nz[f+t]}',t=t,v=int(v),f=f,q=q,o=o,x=x).items() if w})
 assert len({q['id'] for q in Q})==len(Q) and {q['t'] for q in Q}<={k for k,_ in CAT}
 norm=lambda t:unicodedata.normalize('NFD',t.replace('Œ','Oe').replace('œ','oe')).encode('ascii','ignore').decode().upper()
 L=[];cur=None
