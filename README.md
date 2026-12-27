@@ -11,6 +11,7 @@ Jeu de quiz de culture générale en français : sept quiz par jour, quarante et
 | `public/moteur.js`, `ligue.js`, `voyage.js` | Règles du jeu, sans accès à la page |
 | `public/lieux.js` | Étapes du tour du monde : position, histoire, dessin et souvenir |
 | `public/ballon.js` | Articles de la boutique et dessin de la montgolfière |
+| `public/direct.js` | Matchs en direct : salle d'attente, questions, résultat |
 | `public/serveur.js` | Échanges avec Supabase |
 | `supabase/schema.sql` | Base de données, droits et calcul des scores |
 | `sources/` | Questions au format texte et script qui produit les fichiers `.json` |

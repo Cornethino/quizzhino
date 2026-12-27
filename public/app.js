@@ -1,4 +1,3 @@
-{
 const M = Moteur, V = Voyage, L = Ligue, S = Serveur, $ = document.getElementById('app'), CLE = 'quiz-du-jour';
 const esc = s => String(s).replace(/« /g, '«\u00a0').replace(/ (?=[»:;?!])/g, '\u00a0').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 // Les drapeaux sont rangés dans l'ordre de pays.json sur 4 planches de 7 × 7 cases (408 × 306 px, dont une marge de 4 × 3 px).
@@ -179,13 +178,13 @@ function accueil() {
   const j = M.jour(), d = M.date(j), f = o => new Intl.DateTimeFormat('fr-FR', o).format(d), jr = e.d[j] || {}, L = M.duJour(j), n = M.faits(e, j);
   const du = M.aRevoir(e, j).length;
   const p = V.position(parcours()), fini = L.every(q => M.fini(jr[q.cle]));
-  $.innerHTML = `${scene(p.b.dessin, `<div class="cal"><div class="m">${cap1(f({ month: 'long' }))}</div><b>${d.getDate()}</b><div class="w">${cap1(f({ weekday: 'long' }))}</div></div>`)}<a class="carte" href="#voyage">${jaugeKm(p)}${jaugeGrade()}</a>
+  $.innerHTML = `${blocSalles()}${scene(p.b.dessin, `<div class="cal"><div class="m">${cap1(f({ month: 'long' }))}</div><b>${d.getDate()}</b><div class="w">${cap1(f({ weekday: 'long' }))}</div></div>`)}<a class="carte" href="#voyage">${jaugeKm(p)}${jaugeGrade()}</a>
   <div class="modes">${MODES.slice(0, 3).map(([h, n, t, ic]) => `<a href="#${h}" class="g${ic[1]}">${ICONES[ic[0]] || ic[0]}<strong>${n}</strong><small>${t}</small></a>`).join('')}</div>
   <div class="home"><section><h1>${fini ? 'Page complète, à demain' : 'Les quiz du jour'}</h1><ul class="list">${L.map(q => {
     const z = jr[q.cle], ok = M.fini(z), nom = q.lettre ? 'Tout en ' + q.lettre : M.THEMES[q.t];
     return `<li class="${ok ? 'done' : ''}"><button data-q="${q.cle}"><span class="tim g${groupeDe(q.t)}"><span class="ti">${q.lettre ? `<b>${q.lettre}</b>` : icone(q.t)}</span></span><span><strong>${nom}</strong><small>${q.lettre ? `20 mots en ${q.lettre}` : '10 questions'}${z ? ', ' + niv(z).toLowerCase() : ''}</small></span><span class="st">${ok ? `${M.points(z)}/${z.t ?? z.q.length}` : z?.a.length ? 'Reprendre' : 'Jouer'}</span></button></li>`; }).join('')}</ul><p class="note"><strong>Demain :</strong> ${M.duJour(j + 1).map(q => q.lettre ? 'tout en ' + q.lettre : M.THEMES[q.t]).map(cap1).join(' · ')}</p></section>
   <section>${sauverSerie(j)}${carteDevinette(j)}<h2>Missions du jour</h2>${missions(j)}${coffre(j)}${carteDefi(j)}<p class="bonus">${fini ? 'Les sept quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les sept quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
-  <a class="amis" href="#${attente ? 'duels' : 'ligue'}">${ballon}<span><strong>${attente ? `${attente} défi${attente > 1 ? 's vous attendent' : ' vous attend'}` : e.l?.l.length ? 'Votre ligue' : 'Défiez vos amis'}</strong>${e.l?.l.length ? 'Course de la semaine, défis et épreuve du jour' : 'Créez une ligue et comparez vos kilomètres'}</span></a>
+  <a class="amis" href="#${attente ? 'duels' : 'ligue'}">${ballon}<span><strong>${attente ? `${attente} défi${attente > 1 ? 's vous attendent' : ' vous attend'}` : e.l?.l.length ? 'Votre ligue' : 'Défiez vos amis'}</strong>${e.l?.l.length ? 'Matchs en direct, défis et course de la semaine' : 'Créez une ligue et comparez vos kilomètres'}</span></a>
   ${du ? `<div class="row"><button class="alt" data-rev>Réviser ${du} question${du > 1 ? 's' : ''} ratée${du > 1 ? 's' : ''}</button></div>` : ''}</section></div>`;
 }
 const vus = () => Math.min(V.N, V.rangAbsolu(parcours())); // étapes déjà atteintes, retour compris
@@ -275,11 +274,11 @@ async function majLigue() {
   fiches = F; const m = F.find(f => f.id === qui);
   if (m) { e.l = { p: m.p, b: m.b, l: m.l, maj: Date.now() }; local(); peindre(); }
   const c = parLigue(); if (!c) { page = null; attente = 0; return montrerAttente(); }
-  try { const P = await S.pageLigue(c, M.jour()); if (moi?.id !== qui) return; page = { ...P, code: c }; attente = await S.attente(); } catch (x) { if (!ancienneBase(x)) throw x; page = null; return; }
+  try { const P = await S.pageLigue(c, M.jour()); if (moi?.id !== qui) return; page = { ...P, code: c }; attente = await S.attente(); await majSalles(); } catch (x) { if (!ancienneBase(x)) throw x; page = null; return; }
   montrerAttente(); primes();
 }
-const montrerAttente = () => { const p = document.getElementById('attente'); p.hidden = !attente; p.textContent = attente; p.setAttribute('aria-label', `${attente} défi${attente > 1 ? 's' : ''} à jouer`); };
-const voirAttente = () => { if (moi && connecte && e.l?.l.length) S.attente().then(n => { attente = n; montrerAttente(); if (n && !partie && pret && ['', '#aujourdhui'].includes(location.hash)) accueil(); }, () => {}); };
+const montrerAttente = () => { const p = document.getElementById('attente'), n = attente + aRejoindre(); p.hidden = !n; p.textContent = n; p.setAttribute('aria-label', `${n} défi${n > 1 ? 's' : ''} à jouer`); };
+const voirAttente = () => { if (moi && connecte && e.l?.l.length) Promise.all([S.attente(), majSalles()]).then(([n]) => { attente = n; montrerAttente(); if (n + (salles?.ouverts.length || 0) && !partie && pret && ['', '#aujourdhui'].includes(location.hash)) accueil(); }, () => {}); };
 // Récompenses de la ligue, en kilomètres de voyage. Chacune n'est donnée qu'une fois.
 function primes() {
   const j = M.jour(), s = L.semaine(j), c = page.code, F = fiches, gagner = (t, km) => { M.gagner(e, j, km); nouvelles.push([t, km]); }, avant = nouvelles.length, ma = page.membres.find(m => m.id === moi.id);
@@ -357,7 +356,7 @@ function course(c, C, P, s, F) {
   const membre = id => P?.membres.find(m => m.id === id), auj = j - L.lundi(s), devant = C.slice(0, i).reverse().find(x => x.km > ma.km), derriere = C.slice(i + 1)[0];
   const rangee = (x, cl, rg, n, d, id) => `<li class="${cl}">${id ? `<button data-ami="${id}" aria-label="Voir la fiche de ${n}">` : '<div class="lig">'}<span class="rg">${rg}</span><span class="cor"><span class="l1"><strong>${n}</strong><b>${nb(x.km)} km</b></span><span class="piste"><span class="bal" style="${couleurs(x.b)};left:calc((100% - 34px) * ${Math.min(1, x.km / max)})">${Ballon.svg(x.a)}</span></span><small>${d}</small></span>${id ? '</button>' : '</div>'}</li>`;
   const ecart = C.length < 2 ? '' : devant ? `Encore ${nb(devant.km - ma.km + 1)} km pour doubler ${esc(devant.p)}, soit environ ${Math.ceil((devant.km - ma.km + 1) / 30)} bonnes réponses en intermédiaire.` : ma.km && derriere && derriere.km < ma.km ? `Vous êtes en tête, avec ${nb(ma.km - derriere.km)} km d'avance sur ${esc(derriere.p)}.` : 'La course est ouverte : la prochaine partie peut tout changer.';
-  return `${epreuve(P)}<h2>La course de la semaine</h2><p>Du ${f(L.lundi(s))} au ${f(L.lundi(s) + 6)}. ${r ? `Encore ${r + 1} jours de course.` : 'Dernier jour de course.'} ${ecart}</p>
+  return `${blocSalles()}${epreuve(P)}${blocDirect()}<h2>La course de la semaine</h2><p>Du ${f(L.lundi(s))} au ${f(L.lundi(s) + 6)}. ${r ? `Encore ${r + 1} jours de course.` : 'Dernier jour de course.'} ${ecart}</p>
   <ol class="course">${C.map(x => { const m = membre(x.id), k = m?.jours[auj]; return rangee(x, x.id === moi.id ? 'moi' : '', ordinal(x.rang), esc(x.p) + (x.id === moi.id ? ' (vous)' : ''), [x.a.g ? M.nomGrade(x.a.g) : `${x.n} badge${x.n > 1 ? 's' : ''}`, k ? `+${nb(k)} km aujourd'hui` : '', m?.v ? `${m.v} victoire${m.v > 1 ? 's' : ''}` : ''].filter(Boolean).join(', '), P && x.id); }).join('')}${avant ? rangee({ b: ma.b, a: ma.a, km: avant }, 'fant', '', 'Votre semaine dernière', 'À battre') : ''}</ol>
   ${C.length > 1 ? `<div class="encart"><div><strong>Objectif commun : ${nb(but)} km</strong><small>${tot >= but ? `Atteint, avec ${nb(tot)} km ! Chacun a gagné ${L.PRIMES.objectif} km.` : `${nb(tot)} km réunis cette semaine. Si la ligue y arrive, chacun gagne ${L.PRIMES.objectif} km.`}</small>${barre(Math.min(tot, but), but)}</div></div>` : inviter(c, true)}
   ${P && C.length > 1 ? fil(P) : ''}
@@ -383,15 +382,15 @@ function choixDefi(C, id) {
   return `<form class="defi" data-f="defi" ${id ? `data-qui="${id}"` : ''}>${id ? '' : `<label for="dq">Adversaire</label><select id="dq"><option value="">Toute la ligue</option>${C.filter(x => x.id !== moi.id).map(x => `<option value="${x.id}" ${nd.qui === x.id ? 'selected' : ''}>${esc(x.p)}</option>`).join('')}</select>`}<label for="dt${id || ''}">Thème</label><select id="dt${id || ''}"><option value="melange">Grand mélange</option>${T.map(([t, n]) => `<option value="${t}" ${nd.t === t ? 'selected' : ''}>${n}</option>`).join('')}</select>${segments('dn', 'Niveau', [1, 2, 3, 4].map(i => [i, M.NIVEAUX[i]]), nd.n)}<button class="go">Lancer et jouer</button></form>`;
 }
 function duels(c, C, P) {
-  if (!P) return '<p>Les défis ouvrent bientôt.</p>'; if (C.length < 2) return `<p>Il faut être au moins deux pour se défier.</p>${inviter(c, true)}`;
+  if (!P) return '<p>Les défis ouvrent bientôt.</p>'; if (C.length < 2) return `${blocSalles()}${blocDirect()}<p class="note">Il faut être au moins deux pour se défier.</p>${inviter(c, true)}`;
   const mien = d => d.r.find(r => r.j === moi.id), D = P.defis, aJouer = D.filter(d => d.ouvert && !mien(d)), enCours = D.filter(d => d.ouvert && mien(d) && !L.fini(d)), finis = D.filter(d => !aJouer.includes(d) && !enCours.includes(d)), M1 = matchs();
   const reste = d => { const h = Math.max(1, Math.round((d.cree + 6048e5 - Date.now()) / 36e5)); return h < 48 ? `encore ${h} h` : `encore ${Math.round(h / 24)} jours`; };
   const titre = d => `${nomTheme(d.t)}, ${M.NIVEAUX[d.n].toLowerCase()}`, autre = d => d.a === moi.id ? d.c : d.a, carte = (d, t, bas, cl = '') => `<li class="${cl}">${ballonDe(d.c ? autre(d) : d.a)}<div><strong>${t}</strong><small>${titre(d)}</small>${bas}</div></li>`;
-  return `<p>Dix questions chronométrées, les mêmes pour chacun, un seul essai. Une victoire à deux rapporte ${L.PRIMES.defi} km de voyage.</p>
+  return `${blocSalles()}${blocDirect()}<h2>Défis à distance</h2><p>Dix questions chronométrées, les mêmes pour chacun, un seul essai, quand vous voulez. Une victoire à deux rapporte ${L.PRIMES.defi} km de voyage.</p>
   ${aJouer.length ? `<h2>À vous de jouer</h2><ul class="dfs">${aJouer.map(d => carte(d, d.a === moi.id ? `Votre défi ${d.c ? `à ${pseudo(d.c)}` : 'à la ligue'}` : `${pseudo(d.a)} ${d.c ? 'vous défie' : 'défie toute la ligue'}`, `<small>${d.r.length ? `${d.r.map(r => pseudo(r.j)).join(', ')} : déjà joué, ` : ''}${reste(d)}</small><button class="go" data-defi="${d.id}">${M1[d.id]?.a.length ? 'Reprendre' : 'Jouer'}</button>`, 'pret')).join('')}</ul>` : ''}
   <h2>Lancer un défi</h2>${choixDefi(C)}
   ${enCours.length ? `<h2>En attente</h2><ul class="dfs">${enCours.map(d => carte(d, d.c ? `${pseudo(autre(d))} n'a pas encore joué` : 'Défi à toute la ligue', `${tableau(d.r)}<small>${reste(d)}</small>`)).join('')}</ul>` : ''}
-  ${finis.length ? `<h2>Terminés</h2><ul class="dfs">${finis.slice(0, 20).map(d => { const i = L.issue(d, moi.id); return carte(d, d.c ? i > 0 ? `Gagné contre ${pseudo(autre(d))}` : i < 0 ? `Perdu contre ${pseudo(autre(d))}` : i === 0 ? `Égalité avec ${pseudo(autre(d))}` : `Défi avec ${pseudo(autre(d))} expiré` : 'Défi à toute la ligue', `${tableau(d.r)}${d.c && fiche(autre(d)) ? `<button class="alt" data-revanche="${d.id}">Revanche</button>` : ''}`, i > 0 ? 'gagne' : ''); }).join('')}</ul>` : ''}`;
+  ${finis.length ? `<h2>Terminés</h2><ul class="dfs">${finis.slice(0, 20).map(d => { const i = L.issue(d, moi.id); return carte(d, d.c ? i > 0 ? `Gagné contre ${pseudo(autre(d))}` : i < 0 ? `Perdu contre ${pseudo(autre(d))}` : i === 0 ? `Égalité avec ${pseudo(autre(d))}` : `Défi avec ${pseudo(autre(d))} expiré` : 'Défi à toute la ligue', `${tableau(d.r)}${d.c && fiche(autre(d)) ? `<button class="alt" data-revanche="${d.id}">Revanche</button>` : ''}`, i > 0 ? 'gagne' : ''); }).join('')}</ul>` : ''}${derniersDirects(c)}`;
 }
 // ---- Palmarès ----
 function palmares(c, C, P, s, F) {
@@ -431,8 +430,9 @@ async function envoyerMot(b) {
   catch (x) { console.warn('Ligue', x); p.textContent = S.expliquer(x); }
 }
 async function agirLigue(action, ok) { try { await action(); await majLigue(); message = ok; } catch (x) { console.warn('Ligue', x); message = S.expliquer(x); } document.querySelector('dialog')?.close(); ligue(); }
-async function ouvrirLigue() { ligue(); nouvelles = []; if (!moi) return; try { await majLigue(); message = ''; } catch (x) { console.warn('Ligue', x); message = S.expliquer(x); } if (surLigue() && !partie && !document.activeElement?.matches('input,select') && !document.querySelector('dialog')) ligue(); }
+async function ouvrirLigue() { ligue(); nouvelles = []; if (!moi) return; try { await majLigue(); message = ''; } catch (x) { console.warn('Ligue', x); message = S.expliquer(x); } if (salleInvite && fiches && e.l?.l.includes(salleInvite.code) && !partie) { oublierInvitation(); return rejoindreSalle(salleInvite.id); } if (surLigue() && !partie && !document.activeElement?.matches('input,select') && !document.querySelector('dialog')) ligue(); }
 async function formLigue(f) {
+  if (f.dataset.f === 'salle') return creerSalle(f.querySelector('.go'), nd.t, nd.n, parLigue());
   if (f.dataset.f === 'defi') return creerDefi(f.querySelector('.go'), f.dataset.qui || nd.qui, nd.t, nd.n);
   if (f.dataset.f === 'renommer') return agirLigue(() => S.renommerLigue(parLigue(), f.querySelector('input').value), 'La ligue a changé de nom.');
   const p = L.texte(document.getElementById('pseudo').value, 20), b = +(document.querySelector('[name=bal]:checked')?.value || 0), quoi = f.dataset.f, v = quoi === 'creer' ? L.texte(f.querySelector('input').value, 30) : quoi === 'rejoindre' ? L.lireCode(f.querySelector('input').value) : 1;
@@ -445,7 +445,7 @@ async function formLigue(f) {
     if (quoi === 'rejoindre') { await S.rejoindreLigue(v); ligueVue = v; }
     await majLigue();
   } catch (x) { console.warn('Ligue', x); bouton.disabled = false; return dire(S.expliquer(x), quoi === 'rejoindre' ? 'cl' : 'pseudo'); }
-  oublierInvitation(); message = quoi === 'profil' ? 'Votre équipage est enregistré.' : ''; ajout = false; sauver(); document.activeElement?.blur(); ligue(); scrollTo(0, 0);
+  oublierInvitation(); message = quoi === 'profil' ? 'Votre équipage est enregistré.' : ''; ajout = false; sauver(); document.activeElement?.blur(); if (salleInvite && e.l.l.includes(salleInvite.code)) return rejoindreSalle(salleInvite.id); ligue(); scrollTo(0, 0);
 }
 const oublierInvitation = () => { invitation = null; ecrireLocal('quiz-invitation', null); };
 // ---- Compte ----
@@ -499,6 +499,9 @@ function depart(q) {
 function vue() {
   const inv = location.hash.match(/^#rejoindre=(\w+)/);
   if (inv) { invitation = L.lireCode(inv[1]); ecrireLocal('quiz-invitation', invitation); history.replaceState(null, '', '#ligue'); }
+  const sal = location.hash.match(/^#direct=(\w{6})\.([0-9a-f-]{36})$/i);
+  if (sal) { garderSalle({ code: L.lireCode(sal[1]), id: sal[2].toLowerCase(), t: Date.now() }); if (!e.l?.l.includes(salleInvite.code)) { invitation = salleInvite.code; ecrireLocal('quiz-invitation', invitation); } history.replaceState(null, '', '#ligue'); }
+  if (partie?.direct && !partie.fini) S.quitterDirect(partie.direct).catch(() => {});
   partie = null; essai = null; if (!surLigue()) { message = ''; ajout = false; } const h = location.hash.slice(1);
   ({ categories, reviser, sessions, chrono, devinettes, voyage, salle, boutique, bonus, progres, timbres, trophees, stats, compte, ligue: ouvrirLigue, duels: ouvrirLigue, palmares: ouvrirLigue, equipe: ouvrirLigue }[h] || accueil)(); entete();
   document.getElementById('nav').hidden = false;
@@ -668,7 +671,7 @@ function crediter(extra = 0) {
   M.gagner(e, partie.j, k); partie.z.k = (partie.z.k || 0) + k; M.compter(e, partie.j, 'bonnes', 1); M.compter(e, partie.j, 'combo', partie.suite, 1); e.b.combo = Math.max(e.b.combo || 0, partie.suite); return k;
 }
 function repondre(ok, i) {
-  const { c: q, z, j } = partie; if (partie.rep) return;
+  const { c: q, z, j } = partie; if (partie.rep) return; if (partie.direct) return repondreDirect(ok, i);
   const h = aides();
   if (!ok && !(i < 0) && h.c === 1) { // seconde chance : cette erreur ne compte pas
     h.c = 2; if (q.o) h.x.push(i); const plus = indication(q); sauver(); montrerAides(h); document.getElementById('fb').innerHTML = '<p class="note"><strong>Ce n\'est pas ça.</strong>' + plus + ' Votre seconde chance a servi, il vous reste un essai.</p>';
@@ -741,8 +744,8 @@ function bilan(neuf) {
   const { z, nom, g, cle, j } = partie, n = z.q.length, s = M.points(z), r = s / n, F = M.planifier(z.q, g, partie.n, partie.vite), err = z.q.map((id, i) => z.a[i] ? 0 : id).map((id, i) => id && M.question(id, g, partie.n, F[i])).filter(Boolean);
   let R = { gains: [], timbre: null }, arr = [], tro = [];
   if (neuf && !z.r) {
-    z.r = 1; R = M.recompenser(e, j, partie);
-    if (S.actif) file.push({ id: crypto.randomUUID(), jour: j, niveau: partie.n, vent: !!z.v, reponses: [...z.a] });
+    z.r = 1; R = M.recompenser(e, j, partie); if (partie.prime) { M.gagner(e, j, partie.prime[1]); R.gains.push(partie.prime); }
+    if (S.actif) file.push({ id: partie.direct || crypto.randomUUID(), jour: j, niveau: partie.n, vent: !!z.v, reponses: [...z.a] });
     const bru = e.a?.bru || 0, gagne = Math.round(((z.k || 0) + R.gains.reduce((a, x) => a + x[1], 0)) * .04 * bru); if (gagne) { M.gagner(e, j, gagne); R.gains.push([`Brûleur, niveau ${bru}`, gagne]); }
     const m = V.rangAbsolu(parcours()); for (let k = (e.b.rang || 0) + 1; k <= m; k++) arr.push(V.escale(k)); e.b.rang = Math.max(m, e.b.rang || 0); if (arr.length && e.a?.lon) { const n = arr.length * 40 * e.a.lon; M.gagner(e, j, n); R.gains.push([`Longue-vue, niveau ${e.a.lon}`, n]); }
     tro = M.trophees(e).filter(t => t[2] >= t[3] && !partie.troph.includes(t[0])); sauver(true);
@@ -760,7 +763,7 @@ function bilan(neuf) {
   ${L.length ? `<dl class="kms">${L.map(([a, k]) => `<div><dt>${a}</dt><dd>${signe(k)}</dd></div>`).join('')}<div class="tot"><dt>Total</dt><dd>${signe(tot)}</dd></div></dl>${jaugeKm(p)}` : ''}
   ${partie.t && !gagnesB.length && prochain.p < 4 ? `<div class="vers">${medaille(partie.t, prochain.p)}<div><strong>Badge ${prochain.nom}</strong>${barre(prochain.n, prochain.but)}<small>${etatBadge(prochain)}</small></div></div>` : ''}
   ${partie.match ? '<div id="match"><p>Envoi du résultat…</p></div>' : ''}
-  <div class="row">${suiv ? `<button class="go" data-q="${suiv.cle}">Quiz suivant : ${suiv.lettre ? 'tout en ' + suiv.lettre : M.THEMES[suiv.t].toLowerCase()}</button>` : ''}${partie.match ? '' : partie.mode ? '<button class="alt" data-encore>Rejouer</button>' : partie.t && cle !== 'dev' ? `<button class="alt" data-re="${mieux || partie.n}">${mieux ? 'Monter en ' + M.NIVEAUX[mieux].toLowerCase() : 'Rejouer cette catégorie'}</button>` : ''}<button class="${suiv || partie.match ? 'alt' : 'go'}" data-quit>Retour</button></div>
+  <div class="row">${suiv ? `<button class="go" data-q="${suiv.cle}">Quiz suivant : ${suiv.lettre ? 'tout en ' + suiv.lettre : M.THEMES[suiv.t].toLowerCase()}</button>` : ''}${partie.match || partie.direct ? '' : partie.mode ? '<button class="alt" data-encore>Rejouer</button>' : partie.t && cle !== 'dev' ? `<button class="alt" data-re="${mieux || partie.n}">${mieux ? 'Monter en ' + M.NIVEAUX[mieux].toLowerCase() : 'Rejouer cette catégorie'}</button>` : ''}<button class="${suiv || partie.match ? 'alt' : 'go'}" data-quit>Retour</button></div>
   ${err.length ? `<h2>À retenir</h2><p>Ces questions reviendront demain dans vos révisions.</p><ul class="err">${err.map(q => `<li>${q.t === 'flag' ? img(q.fk) : ''}<div>${q.t === 'flag' ? '' : esc(q.titre || q.q)}<b>${esc(q.bon)}</b><div data-q-texte="${esc(q.q || '')}">${bulles(q)}</div></div></li>`).join('')}</ul>` : ''}</div></div>`;
   if (partie.match) resultatMatch(partie);
   $.focus({ preventScroll: true }); scrollTo(0, 0);
@@ -768,7 +771,7 @@ function bilan(neuf) {
 
 // ---- Événements ----
 $.addEventListener('click', ev => {
-  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset;
+  const b = ev.target.closest('button'); if (!b) return; const d = b.dataset; if (clicDirect(b, d)) return;
   if (d.q) jouerDuJour(d.q); else if (d.cat) depart({ t: d.cat }); else if (d.re) entrainer(partie.t, +d.re);
   else if (d.niv) {
     const q = partie.choix, v = document.getElementById('vent').checked, p = M.prixVent(+d.niv, q.lettre || q.t === 'let' ? 20 : 10);
@@ -839,4 +842,3 @@ Promise.all(['pays', 'questions', 'lettres', 'categories'].map(f => fetch(f + '.
   .then(a => { M.charger(...a); rang = Object.fromEntries(a[0].map((c, i) => [c.k, i])); for (let i = 0; i < 4; i++) new Image().src = `drapeaux-${i}.webp`; preparer(); peindre(); pret = true; vue(); relier().catch(() => {}); })
   .catch(() => { $.innerHTML = '<h1>Les questions ne se chargent pas</h1><p>Vérifiez votre connexion, puis rechargez la page.</p>'; });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(x => console.warn('Hors connexion indisponible', x));
-}

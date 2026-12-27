@@ -365,6 +365,192 @@ begin
       from public.palmares q where q.code = c and q.rang <= 3 and q.semaine > sem - 30));
 end $$;
 
+-- ---- Matchs en direct ----
+-- Une salle passe par : etape -1 (attente), 0 à 9 (question en cours), 10 (fini). debut et clos bornent la question en cours.
+create table if not exists public.directs (
+  id uuid primary key default gen_random_uuid(),
+  code text not null references public.ligues (code) on delete cascade,
+  hote uuid not null references public.profils (id) on delete cascade,
+  theme text not null check (theme ~ '^[a-z]{2,10}$'),
+  niveau smallint not null check (niveau between 1 and 4),
+  graine text not null check (graine ~ '^[a-z0-9]{1,30}$'),
+  questions jsonb not null check (jsonb_typeof(questions) = 'array' and octet_length(questions::text) < 1000),
+  etape smallint not null default -1,
+  debut timestamptz, clos timestamptz,
+  suite uuid references public.directs (id) on delete set null, -- revanche
+  cree timestamptz not null default clock_timestamp()
+);
+create index if not exists directs_code on public.directs (code, cree);
+create index if not exists directs_hote on public.directs (hote);
+create index if not exists directs_suite on public.directs (suite);
+create table if not exists public.direct_joueurs (
+  direct uuid not null references public.directs (id) on delete cascade,
+  joueur uuid not null references public.profils (id) on delete cascade,
+  vu timestamptz not null default clock_timestamp(), -- dernier signe de vie : un absent ne bloque pas les autres
+  geste smallint, geste_le timestamptz,
+  entre timestamptz not null default clock_timestamp(),
+  primary key (direct, joueur)
+);
+create index if not exists direct_joueurs_joueur on public.direct_joueurs (joueur);
+create table if not exists public.direct_reponses (
+  direct uuid not null, etape smallint not null, joueur uuid not null,
+  ok boolean not null, ms int not null, points smallint not null,
+  primary key (direct, etape, joueur),
+  foreign key (direct, joueur) references public.direct_joueurs (direct, joueur) on delete cascade
+);
+create index if not exists direct_reponses_joueur on public.direct_reponses (direct, joueur);
+alter table public.directs enable row level security;
+alter table public.direct_joueurs enable row level security;
+alter table public.direct_reponses enable row level security;
+revoke all on public.directs, public.direct_joueurs, public.direct_reponses from public, anon, authenticated;
+
+-- Fait avancer la salle selon l'heure : 15 secondes par question (et une de marge pour le réseau), puis 5 secondes pour lire la réponse.
+create or replace function public.avancer_direct(d uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare x public.directs; t timestamptz;
+begin
+  select * into x from public.directs y where y.id = d for update;
+  if not found or x.etape not between 0 and 9 then return; end if;
+  t := clock_timestamp();
+  loop
+    if x.clos is null then
+      if t >= x.debut + interval '16 seconds' then x.clos := x.debut + interval '16 seconds';
+      elsif exists (select 1 from public.direct_reponses r where r.direct = d and r.etape = x.etape)
+        and not exists (select 1 from public.direct_joueurs j where j.direct = d and j.vu > t - interval '10 seconds'
+          and not exists (select 1 from public.direct_reponses r where r.direct = d and r.etape = x.etape and r.joueur = j.joueur)) then x.clos := t;
+      end if;
+    end if;
+    exit when x.clos is null or t < x.clos + interval '5 seconds';
+    x.etape := x.etape + 1; exit when x.etape > 9;
+    x.debut := x.clos + interval '5 seconds'; x.clos := null;
+  end loop;
+  update public.directs y set etape = x.etape, debut = x.debut, clos = x.clos where y.id = d and (y.etape, y.debut, y.clos) is distinct from (x.etape, x.debut, x.clos);
+end $$;
+
+-- Vérifie que le joueur est dans la salle et dans la ligue.
+create or replace function public.exiger_direct(d uuid) returns uuid language plpgsql stable security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin
+  if not exists (select 1 from public.direct_joueurs j join public.directs x on x.id = j.direct join public.membres m on m.code = x.code and m.joueur = moi
+    where j.direct = d and j.joueur = moi) then raise exception 'salle_fermee'; end if;
+  return moi;
+end $$;
+
+-- État de la salle, demandé chaque seconde. La réponse d'un adversaire reste cachée tant que la question n'est pas close.
+create or replace function public.suivre_direct(direct uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_direct(direct); d uuid := direct; x public.directs;
+begin
+  update public.direct_joueurs j set vu = clock_timestamp() where j.direct = d and j.joueur = moi;
+  perform public.avancer_direct(d);
+  select * into x from public.directs y where y.id = d;
+  return jsonb_build_object('id', x.id, 'code', x.code, 'hote', x.hote, 't', x.theme, 'n', x.niveau, 'g', x.graine, 'q', x.questions, 'etape', x.etape, 'suite', x.suite,
+    'now', floor(extract(epoch from clock_timestamp()) * 1000), 'debut', floor(extract(epoch from x.debut) * 1000), 'clos', floor(extract(epoch from x.clos) * 1000),
+    'mes', (select coalesce(jsonb_object_agg(r.etape, r.ok::int), '{}') from public.direct_reponses r where r.direct = d and r.joueur = moi),
+    'joueurs', (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'p', p.pseudo, 'b', p.ballon, 'a', p.deco, 'la', j.vu > clock_timestamp() - interval '10 seconds',
+        'geste', j.geste, 'gl', floor(extract(epoch from j.geste_le) * 1000), 'fait', r.joueur is not null,
+        'pts', s.pts, 'bonnes', s.bonnes, 'ms', s.ms) || case when x.clos is not null and r.joueur is not null then jsonb_build_object('ok', r.ok, 'gain', r.points) else '{}' end order by j.entre, j.joueur), '[]')
+      from public.direct_joueurs j join public.profils p on p.id = j.joueur
+      left join public.direct_reponses r on r.direct = d and r.joueur = j.joueur and r.etape = x.etape
+      cross join lateral (select coalesce(sum(v.points), 0) pts, count(*) filter (where v.ok) bonnes, coalesce(sum(v.ms), 0) ms from public.direct_reponses v
+        where v.direct = d and v.joueur = j.joueur and (v.etape < x.etape or x.clos is not null)) s
+      where j.direct = d));
+end $$;
+
+create or replace function public.rejoindre_direct(direct uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur(); d uuid := direct; x public.directs;
+begin
+  select * into x from public.directs y where y.id = d for update;
+  if not found or not exists (select 1 from public.membres m where m.code = x.code and m.joueur = moi) then raise exception 'salle_fermee'; end if;
+  if not exists (select 1 from public.direct_joueurs j where j.direct = d and j.joueur = moi) then
+    if x.etape <> -1 or x.cree < now() - interval '1 hour' then raise exception 'salle_fermee'; end if;
+    if (select count(*) from public.direct_joueurs j where j.direct = d and j.vu > clock_timestamp() - interval '5 minutes') >= 8 then raise exception 'salle_pleine'; end if;
+    insert into public.direct_joueurs (direct, joueur) values (d, moi);
+  end if;
+  return public.suivre_direct(d);
+end $$;
+
+-- avant : match dont celui-ci est la revanche. Le premier qui la demande crée la salle, les autres la rejoignent.
+create or replace function public.creer_direct(code text, theme text, niveau int, graine text, questions jsonb, avant uuid default null) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; r uuid; s uuid;
+begin
+  if jsonb_typeof(questions) is distinct from 'array' or jsonb_array_length(questions) <> 10
+    or exists (select 1 from jsonb_array_elements(questions) q where jsonb_typeof(q) <> 'string' or q #>> '{}' !~ '^[A-Za-z0-9_-]{1,40}$') then raise exception 'defi_invalide'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(moi::text, 3));
+  if avant is not null then
+    perform public.exiger_direct(avant);
+    select d.suite into s from public.directs d where d.id = avant and d.code = c and d.etape = 10 for update;
+    if not found then raise exception 'salle_fermee'; end if;
+    if exists (select 1 from public.directs d where d.id = s and d.etape = -1) then return public.rejoindre_direct(s); end if;
+  end if;
+  if (select count(*) from public.directs d where d.hote = moi and d.cree > now() - interval '1 day') >= 60 then raise exception 'trop_de_defis'; end if;
+  delete from public.directs d where d.hote = moi and d.etape = -1;
+  delete from public.directs d where d.code = c and (d.cree < now() - interval '60 days' or d.etape < 10 and d.cree < now() - interval '2 hours');
+  insert into public.directs (code, hote, theme, niveau, graine, questions) values (c, moi, theme, niveau, graine, questions) returning id into r;
+  if avant is not null then update public.directs d set suite = r where d.id = avant; end if;
+  return public.rejoindre_direct(r);
+end $$;
+
+-- L'hôte lance le match. S'il est parti, n'importe quel joueur présent peut le faire.
+create or replace function public.lancer_direct(direct uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_direct(direct); d uuid := direct; x public.directs; t timestamptz;
+begin
+  select * into x from public.directs y where y.id = d for update; t := clock_timestamp();
+  if x.etape = -1 then
+    if x.hote <> moi and exists (select 1 from public.direct_joueurs j where j.direct = d and j.joueur = x.hote and j.vu > t - interval '10 seconds') then raise exception 'reserve_a_l_hote'; end if;
+    delete from public.direct_joueurs j where j.direct = d and j.joueur <> moi and j.vu < t - interval '10 seconds';
+    if (select count(*) from public.direct_joueurs j where j.direct = d) < 2 then raise exception 'seul'; end if;
+    update public.directs y set etape = 0, debut = t + interval '4 seconds', clos = null where y.id = d;
+  end if;
+  return public.suivre_direct(d);
+end $$;
+
+-- Une bonne réponse vaut de 50 à 100 points selon la rapidité, mesurée par le serveur. La dernière question compte double.
+create or replace function public.repondre_direct(direct uuid, etape int, ok boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_direct(direct); d uuid := direct; n int := etape; juste boolean := coalesce(ok, false); x public.directs; m int;
+begin
+  perform public.avancer_direct(d);
+  select * into x from public.directs y where y.id = d;
+  if x.etape = n and x.clos is null and clock_timestamp() >= x.debut then
+    m := least(15000, floor(extract(epoch from clock_timestamp() - x.debut) * 1000))::int;
+    insert into public.direct_reponses (direct, etape, joueur, ok, ms, points)
+      values (d, n, moi, juste, m, case when juste then (100 - m / 300) * (case when n = 9 then 2 else 1 end) else 0 end) on conflict do nothing;
+  end if;
+  return public.suivre_direct(d);
+end $$;
+
+create or replace function public.quitter_direct(direct uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur(); d uuid := direct; x public.directs; k uuid;
+begin
+  select * into x from public.directs y where y.id = d for update; if not found then return; end if;
+  if x.etape = -1 then
+    delete from public.direct_joueurs j where j.direct = d and j.joueur = moi;
+    select j.joueur into k from public.direct_joueurs j where j.direct = d order by j.vu < clock_timestamp() - interval '10 seconds', j.entre limit 1;
+    if k is null then delete from public.directs y where y.id = d; elsif x.hote = moi then update public.directs y set hote = k where y.id = d; end if;
+  else update public.direct_joueurs j set vu = timestamptz '2000-01-01' where j.direct = d and j.joueur = moi; end if;
+end $$;
+
+-- Une petite réaction pendant le match : seul son numéro circule.
+create or replace function public.reagir_direct(direct uuid, geste int) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_direct(direct);
+begin
+  if geste not between 0 and 9 then return; end if;
+  update public.direct_joueurs j set geste = reagir_direct.geste, geste_le = clock_timestamp() where j.direct = reagir_direct.direct and j.joueur = moi;
+end $$;
+
+-- Les salles de mes ligues : celles qui attendent des joueurs ou que je peux reprendre, puis les derniers matchs finis.
+create or replace function public.mes_directs() returns jsonb language sql stable security definer set search_path = '' as $$
+  with s as (select d.*, exists (select 1 from public.direct_joueurs j where j.direct = d.id and j.joueur = auth.uid()) dedans
+    from public.directs d join public.membres m on m.code = d.code and m.joueur = auth.uid())
+  select jsonb_build_object(
+    'ouverts', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'code', s.code, 'hote', s.hote, 'p', p.pseudo, 't', s.theme, 'n', s.niveau, 'etape', s.etape, 'dedans', s.dedans,
+        'joueurs', (select count(*) from public.direct_joueurs j where j.direct = s.id and j.vu > now() - interval '5 minutes')) order by s.cree desc), '[]')
+      from s join public.profils p on p.id = s.hote
+      where s.etape = -1 and s.cree > now() - interval '1 hour' and exists (select 1 from public.direct_joueurs j where j.direct = s.id and j.vu > now() - interval '5 minutes')
+        or s.dedans and s.etape between 0 and 9 and s.debut > now() - interval '40 seconds'),
+    'finis', (select coalesce(jsonb_agg(f.o order by f.cree desc), '[]') from (select s.cree, jsonb_build_object('id', s.id, 'code', s.code, 't', s.theme, 'n', s.niveau, 'quand', floor(extract(epoch from s.debut) * 1000),
+        'r', (select jsonb_agg(jsonb_build_object('j', j.joueur, 'pts', coalesce(v.pts, 0), 'ms', coalesce(v.ms, 0))) from public.direct_joueurs j
+          left join lateral (select sum(r.points) pts, sum(r.ms) ms from public.direct_reponses r where r.direct = s.id and r.joueur = j.joueur) v on true where j.direct = s.id)) o
+      from s where s.etape = 10 order by s.cree desc limit 30) f)) $$;
+
 -- Efface le compte et, par cascade, toutes les données du joueur.
 create or replace function public.supprimer_compte() returns void language plpgsql security definer set search_path = '' as $$
 declare moi uuid := public.exiger_joueur();
@@ -375,11 +561,15 @@ revoke execute on function public.dater_progres(), public.fermer_ligue_vide(), p
   public.envoyer_parties(jsonb), public.enregistrer_profil(text, int, int), public.rejoindre_ligue(text), public.creer_ligue(text),
   public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte(), public.equiper(jsonb), public.renommer_ligue(text, text),
   public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
-  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int) from public, anon, authenticated;
+  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int),
+  public.avancer_direct(uuid), public.exiger_direct(uuid), public.creer_direct(text, text, int, text, jsonb, uuid), public.rejoindre_direct(uuid), public.lancer_direct(uuid), public.suivre_direct(uuid),
+  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs() from public, anon, authenticated;
 grant execute on function public.envoyer_parties(jsonb), public.enregistrer_profil(text, int, int), public.rejoindre_ligue(text),
   public.creer_ligue(text), public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte(), public.equiper(jsonb), public.renommer_ligue(text, text),
   public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
-  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int) to authenticated;
+  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int),
+  public.creer_direct(text, text, int, text, jsonb, uuid), public.rejoindre_direct(uuid), public.lancer_direct(uuid), public.suivre_direct(uuid),
+  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs() to authenticated;
 
 commit;
 notify pgrst, 'reload schema';

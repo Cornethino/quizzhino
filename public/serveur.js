@@ -12,6 +12,7 @@ const Serveur = (() => {
     trop_de_ligues: 'Vous participez déjà à 10 ligues. Quittez-en une pour continuer.', pseudo_vide: 'Choisissez d\'abord un pseudo.', exclu: 'Vous avez été retiré de cette ligue par son chef.',
     defi_ferme: 'Ce défi est terminé.', defi_invalide: 'Ce défi ne peut pas être lancé. Rechargez la page et réessayez.', trop_de_defis: 'Vous avez déjà lancé 20 défis aujourd\'hui. Revenez demain.',
     trop_de_mots: 'Vous avez envoyé beaucoup de mots aujourd\'hui. Revenez demain.', reserve_au_chef: 'Seul le chef de la ligue peut faire cela.', nom_vide: 'Donnez un nom à la ligue.',
+    salle_fermee: 'Cette salle est fermée : le match a commencé ou l\'hôte est parti.', salle_pleine: 'Cette salle est complète : huit joueurs y sont déjà.', seul: 'Il faut être au moins deux pour lancer le match.', reserve_a_l_hote: 'Seul l\'hôte de la salle peut lancer le match.',
     PGRST202: 'Cette nouveauté arrive bientôt. Réessayez dans quelques minutes.'
   };
   const lire = ({ data, error }) => { if (error) throw error; return data; };
@@ -35,6 +36,8 @@ const Serveur = (() => {
     mesLigues: semaine => rpc('mes_ligues', { semaine }),
     equiper: deco => rpc('equiper', { deco }), pageLigue: (code, jour) => rpc('page_ligue', { code, jour }), attente: () => rpc('defis_en_attente'),
     lancerDefi: d => rpc('lancer_defi', d), repondreDefi: (defi, reponses, duree) => rpc('repondre_defi', { defi, reponses, duree }), jouerEpreuve: (jour, reponses, duree) => rpc('jouer_epreuve', { jour, reponses, duree }),
+    mesDirects: () => rpc('mes_directs'), creerDirect: d => rpc('creer_direct', d), rejoindreDirect: direct => rpc('rejoindre_direct', { direct }), lancerDirect: direct => rpc('lancer_direct', { direct }), suivreDirect: direct => rpc('suivre_direct', { direct }),
+    repondreDirect: (direct, etape, ok) => rpc('repondre_direct', { direct, etape, ok }), quitterDirect: direct => rpc('quitter_direct', { direct }), reagirDirect: (direct, geste) => rpc('reagir_direct', { direct, geste }),
     envoyerMot: (code, cible, mot) => rpc('envoyer_mot', { code, cible, mot }), renommerLigue: (code, nom) => rpc('renommer_ligue', { code, nom }), exclure: (code, joueur) => rpc('exclure_membre', { code, joueur })
   };
 })();

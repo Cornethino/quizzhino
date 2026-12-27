@@ -27,7 +27,7 @@ const Ligue = (() => {
   }
   // Petits mots tout faits : seul leur numéro est envoyé. N'ajouter qu'à la fin.
   const MOTS = ['Bravo !', 'Bien joué !', 'Je te rattrape !', 'Revanche ?', 'Attention derrière toi !', 'Bon vent !', 'On ne lâche rien !', 'Chapeau bas !', 'Réveille-toi, la course continue !', 'Trop fort !', 'C\'était serré !', 'À demain !'];
-  const PRIMES = { rang: [0, 500, 300, 150], objectif: 300, defi: 100, epreuve: 100 }; // en km de voyage
+  const PRIMES = { rang: [0, 500, 300, 150], objectif: 300, defi: 100, direct: 100, epreuve: 100 }; // en km de voyage
   const objectif = n => 4000 * n; // km à réunir ensemble dans la semaine, selon le nombre de membres
   // Compare deux résultats { b: bonnes réponses, d: durée } : le plus de bonnes réponses, puis le plus rapide
   const comparer = (x, y) => y.b - x.b || x.d - y.d;
