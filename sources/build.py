@@ -94,7 +94,7 @@ for c in json.load(open(sys.argv[1])):
     k=c['cca2']
     if not(c['unMember'] or k in('VA','PS')): continue
     cap=None if k in('IL','PS') else CAP.get(k,c['capital'][0])
-    out.append(dict(k=k,n=NAMES.get(k,c['translations']['fra']['common']),c=cap,la=round(c['latlng'][0],1),lo=round(c['latlng'][1],1),ra=round((max(c['area'],0)/3.1416)**.5),r=c['region'],s=SUB[c['subregion']],cn=NOTE.get(k),fn=FN.get(k)))
+    out.append(dict(k=k,n=NAMES.get(k,c['translations']['fra']['common']),c=cap,la=round(c['latlng'][0],1),lo=round(c['latlng'][1],1),ra=round((max(c['area'],0)/3.1416)**.5),a=round(c['area']),b=c['borders'],r=c['region'],s=SUB[c['subregion']],cn=NOTE.get(k),fn=FN.get(k)))
 assert len(out)==195,len(out)
 NV={};DEP={}
 def nums(t):
@@ -148,13 +148,23 @@ for f,fic in(('ordre','ordres'),('paires','paires')):
         t,v,q,o,x=l.split('|');o=o.split(';');assert len(o)==4,l
         if f=='paires':o=[a.split('=') for a in o];assert all(len(a)==2 for a in o) and len({a[1] for a in o})==4,l
         nz[f+t]+=1;Q.append({k:w for k,w in dict(id=f'{f[0]}_{t}{nz[f+t]}',t=t,v=int(v),f=f,q=q,o=o,x=x).items() if w})
-assert len({q['id'] for q in Q})==len(Q) and {q['t'] for q in Q}<={k for k,_ in CAT}
+for l in (D/'familles.txt').read_text().splitlines():
+    if l[0]=='#':continue
+    t,v,q,o,w,x=l.split('|');o=o.split(';');w=w.split(';');assert len(o)>3 and len(w)>3 and len(set(o+w))==len(o+w),l
+    nz['i'+t]+=1;Q.append({k:z for k,z in dict(id=f"i_{t}{nz['i'+t]}",t=t,v=int(v),f='famille',q=q,o=o,w=w,x=x).items() if z})
+for l in (D/'devinettes.txt').read_text().splitlines():
+    if l[0]=='#':continue
+    g,v,q,o,var,ind,x=l.split('|');assert g in('enigme','charade','emoji','qui'),l
+    nz['v'+g]+=1;Q.append({k:z for k,z in dict(id=f"v_{g}{nz['v'+g]}",t='dev',g=g,v=int(v),f='devine',q='' if g=='qui' else q,i=q.split(';') if g=='qui' else [ind],o=[o],w=[y for y in var.split(';') if y],x=x).items() if z})
+assert len({q['id'] for q in Q})==len(Q) and {q['t'] for q in Q}<={k for k,_ in CAT}|{'dev'}
 norm=lambda t:unicodedata.normalize('NFD',t.replace('Œ','Oe').replace('œ','oe')).encode('ascii','ignore').decode().upper()
 L=[];cur=None
 for l in (D/'lettres.txt').read_text().splitlines():
     if l[0]=='#': cur=l[1];i=0;continue
     i+=1;p=l.split('|');assert norm(p[1])[0]==cur and len(p)<=3,l
     L.append(dict(id=f'l{cur}{i}',l=cur,q=p[0],a=p[1],v=p[2].split(';') if len(p)>2 else []))
+_c={c['cca3']:c['cca2'] for c in json.load(open(sys.argv[1]))};_k={c['k'] for c in out}
+for c in out:c['b']=[_c[x] for x in c['b'] if _c.get(x) in _k]
 row=lambda a:'[\n'+',\n'.join(json.dumps(x,ensure_ascii=False,separators=(',',':')) for x in a)+'\n]'
 S=D.parent/'public';S.mkdir(exist_ok=True)
 for n,a in(('pays',out),('questions',Q),('lettres',L)):(S/f'{n}.json').write_text(row(a))

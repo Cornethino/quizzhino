@@ -5,7 +5,7 @@ const esc = s => String(s).replace(/« /g, '«\u00a0').replace(/ (?=[»:;?!])/g,
 let rang = {};
 const img = (k, c = '') => { const i = rang[k], n = i % 49; return `<span class="fl ${c}" role="img" aria-label="${c === 'big' ? 'Drapeau à reconnaître' : 'Drapeau'}" style="background-image:url(drapeaux-${Math.floor(i / 49)}.webp);background-position:${(n % 7 * 408 + 4) / 24.56}% ${(Math.floor(n / 7) * 306 + 3) / 18.42}%"></span>`; };
 const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const GROUPES = { 'Monde': ['geo', 'flag', 'cap', 'map', 'geo', 'monde', 'fr', 'mon'], 'Histoire et société': ['hist', 'hist', 'civ', 'myt', 'cul', 'auto', 'mode'], 'Arts et lettres': ['art', 'art', 'lit', 'lang', 'let'], 'Sciences et nature': ['sci', 'sci', 'corps', 'ani', 'nat', 'inf'], 'Loisirs': ['loi', 'cin', 'ser', 'mus', 'bd', 'jeu', 'gas', 'boi'], 'Sport': ['spo', 'spo', 'foot', 'ten', 'jo'], 'Divers et dépaysement': ['div', 'div', 'esp', 'pir', 'enq', 'mys', 'jap', 'eni'] }; // le premier élément est l'icône
+const GROUPES = { 'Monde': ['geo', 'flag', 'cap', 'map', 'geo', 'monde', 'fr', 'mon'], 'Histoire et société': ['hist', 'hist', 'civ', 'myt', 'cul', 'auto', 'mode'], 'Arts et lettres': ['art', 'art', 'lit', 'lang', 'let'], 'Sciences et nature': ['sci', 'sci', 'corps', 'ani', 'nat', 'inf'], 'Loisirs': ['loi', 'cin', 'ser', 'mus', 'bd', 'jeu', 'gas', 'boi'], 'Sport': ['spo', 'spo', 'foot', 'ten', 'jo'], 'Divers et dépaysement': ['div', 'div', 'esp', 'pir', 'enq', 'mys', 'jap', 'eni', 'dev'] }; // le premier élément est l'icône
 const icone = t => ICONES[t] || ICONES[Object.values(GROUPES).find(g => g.indexOf(t, 1) > 0)[0]];
 const groupeDe = t => Object.values(GROUPES).findIndex(g => g.indexOf(t, 1) > 0);
 const nb = n => Math.round(n).toLocaleString('fr-FR');
@@ -50,6 +50,7 @@ const ICONES = {
   sci: svg('<path d="M9 3h6M10 3v7L4 20c0 1 1 1 1 1h14s1 0 1-1l-6-10V3M7 16h10"/>'),
   art: svg('<path d="M12 3a9 9 0 0 0 0 18c2 0 2-2 1.5-3s0-2.5 2-2.500H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><path d="M7.5 12h.1M9.5 7.500h.1M14.5 7.500h.1"/>'),
   geo: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'),
+  dev: svg('<path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-1 1-1 2-1 4H9c0-2 0-3-1-4z"/>'),
   map: svg('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'),
   civ: svg('<path d="M2 20L12 4l10 16zM12 4l3 16M7 12l6-1M5 16l9-1"/>'),
   boi: svg('<path d="M7 3h10c1 6-1 10-5 10S6 9 7 3zM12 13v7M8 21h8M7 7h10"/>'),
@@ -144,15 +145,47 @@ function bonus() {
   <p class="note">Chaque utilisation est payante. Sauf indication contraire, les bonus se trouvent sous la question, pendant le quiz.</p>`;
 }
 
+const MODES = [['sessions', 'Sessions', '10 à 20 questions, plein de thèmes', ['cul', 4]], ['chrono', 'Chrono', 'Répondez avant la fin du temps', [svg('<circle cx="12" cy="13" r="8"/><path d="M12 13V8M10 2h4M18 6l1.500 1.500"/>'), 1]], ['devinettes', 'Devinettes', 'Énigmes, charades et emojis', ['dev', 6]], ['reviser', 'Réviser', '', ['cul', 0]]];
+const jaugeGrade = () => { const g = M.grade(e); return `<div class="etape grade"><p><strong>Grade ${g.n} : ${g.nom}</strong><span>${g.suivant ? `encore ${nb(g.reste)} km` : 'grade maximal'}</span></p><div class="barre"><i style="width:${Math.max(2, g.part * 100)}%"></i></div></div>`; };
+const carteDevinette = j => { const z = e.d[j]?.dev, ok = M.fini(z), q = M.question(M.devinetteDu(j), 'd' + j, 2); return `<div class="encart dv"><p class="k">La devinette du jour</p><p class="txt ${q.type === 'emoji' ? 'emo' : ''}">${esc(q.q)}${q.type === 'qui' ? '…' : ''}</p>${ok ? `<p><strong>${M.points(z) ? 'Trouvé' : 'La réponse'} : ${esc(q.bon)}</strong></p>` : '<button class="go" data-dvj>Répondre</button>'}</div>`; };
+function coffre(j) { const n = M.missionsFaites(e, j), g = e.c[j]?.coffre; return `<div class="encart cf ${n === 3 && !g ? 'pret' : ''}">${svg('<path d="M3 11V9a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v2M3 11h18v9H3zM10 11v3h4v-3"/>')}<div><strong>Coffre du jour</strong><small>${g ? `Ouvert : ${g} km gagnés. Un nouveau coffre demain.` : n === 3 ? 'Il est à vous !' : `Faites les 3 missions pour l'ouvrir (${n} sur 3).`}</small></div>${n === 3 && !g ? '<button class="go" data-coffre>Ouvrir</button>' : ''}</div>`; }
+const carteDefi = j => { const d = M.defi(e, j); return `<div class="encart"><div><strong>Défi de la semaine</strong><small>${d.nom}${d.ok ? '. Réussi !' : `, ${d.v} sur ${d.but}`}</small>${barre(d.v, d.but)}</div><b class="prix">+${M.GAINS.semaine} km</b></div>`; };
+// ---- Modes de jeu ----
+const prefs = { n: 1, q: 10, ...lireLocal('quiz-prefs') };
+const segments = (nom, titre, L, v) => `<fieldset class="seg"><legend>${titre}</legend><div>${L.map(([k, n]) => `<label><input type="radio" name="${nom}" value="${k}" ${k === v ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
+const choixNiveau = () => segments('pn', 'Niveau', [1, 2, 3, 4].map(i => [i, M.NIVEAUX[i]]), prefs.n);
+const teteModes = h => `<h1>Modes de jeu</h1>${onglets(MODES.map(m => [m[0], m[1]]), h)}`;
+const tuile = (attr, g, ic, nom, texte, bas = '') => `<button ${attr}><span class="tim g${g}"><span class="ti">${ic}</span></span><span><strong>${nom}</strong><small>${texte}</small>${bas ? `<small class="rec">${bas}</small>` : ''}</span></button>`;
+function sessions() {
+  $.innerHTML = `${teteModes('sessions')}<p>Une partie, plusieurs thèmes. Choisissez la longueur et le niveau, puis touchez une session.</p>${segments('pq', 'Nombre de questions', [[10, '10'], [15, '15'], [20, '20']], prefs.q)}${choixNiveau()}
+  <div class="cats deuxcol">${M.SESSIONS.map(([k, n, t, T]) => tuile(`data-session="${k}"`, T ? groupeDe(T[0]) : 4, icone(T ? T[0] : 'cul'), n, t)).join('')}</div>`;
+}
+const CHRONOS = [['chrono', 'Question chrono', n => `10 questions, ${DELAI[n]} secondes pour chacune. Une réponse rapide rapporte 5 km de plus.`, 'record : # sur 10'], ['sprint', 'Sprint', () => '90 secondes pour donner le plus de bonnes réponses, 20 questions au maximum.', 'record : # bonnes réponses'], ['survie', 'Trois vies', n => `20 questions, ${DELAI[n]} secondes pour chacune. Trois erreurs et la partie s'arrête.`, 'record : # bonnes réponses']];
+const DELAI = [0, 20, 17, 14, 12];
+function chrono() {
+  $.innerHTML = `${teteModes('chrono')}<p>Le temps est compté, et les thèmes sont mélangés. Les bonus ne sont pas disponibles ici.</p>${choixNiveau()}<div class="cats">${CHRONOS.map(([k, n, t, b], i) => tuile(`data-chrono="${k}"`, [1, 4, 3][i], MODES[1][3][0], n, t(prefs.n), e.b[k] ? cap1(b.replace('#', e.b[k])) : '')).join('')}</div>`;
+}
+const TYPES = [['', 'Un peu de tout', 'Tous les types mélangés', 'dev'], ['enigme', 'Énigmes', 'Logique et questions pièges', 'eni'], ['charade', 'Charades', 'Mon premier, mon second, mon tout', 'lang'], ['emoji', 'Emojis', 'Films, contes, pays et expressions', 'cin'], ['qui', 'Qui suis-je ?', 'Des indices, un personnage ou une chose', 'enq']];
+function devinettes() {
+  $.innerHTML = `${teteModes('devinettes')}${carteDevinette(M.jour())}<h2>Séries de 10</h2><p>Les indices sont gratuits. Trouver sans indice rapporte 10 km de plus.</p>${choixNiveau()}<div class="cats">${TYPES.map(([k, n, t, ic], i) => tuile(`data-dev="${k}"`, [6, 5, 2, 4, 1][i], icone(ic), n, t)).join('')}</div>`;
+}
+function lancerMode(mode, cle) {
+  const n = prefs.n, g = mode[0] + Date.now(), rejouer = () => lancerMode(mode, cle), plus = { mode, rejouer };
+  if (mode === 'session') { const s = M.SESSIONS.find(x => x[0] === cle); return jouerLibre(s[1], M.melanger(e, s[3], prefs.q, g, n), n, undefined, 0, 0, plus); }
+  if (mode === 'dev') return jouerLibre('Devinettes', M.choisir(e, 'dev', 10, g, n, 0, cle), n, 'dev', 0, 0, plus);
+  jouerLibre(CHRONOS.find(x => x[0] === mode)[1], M.melanger(e, null, mode === 'chrono' ? 10 : 20, g, n, 1), n, undefined, 0, 0, { ...plus, vite: 1, ...(mode === 'sprint' ? { fin: Date.now() + 9e4, duree: 9e4 } : { delai: DELAI[n] * 1e3 }), ...(mode === 'survie' ? { vies: 3 } : {}) });
+}
+function jouerDevinette() { const j = M.jour(), jr = e.d[j] ||= {}, z = jr.dev ||= { q: [M.devinetteDu(j)], a: [], n: 2 }; partie = { suite: 0, troph: gagnes(), nom: 'La devinette du jour', cle: 'dev', t: 'dev', j, g: 'd' + j, n: 2, z }; M.fini(z) ? vue() : poser(); }
 function accueil() {
   const j = M.jour(), d = M.date(j), f = o => new Intl.DateTimeFormat('fr-FR', o).format(d), jr = e.d[j] || {}, L = M.duJour(j), n = M.faits(e, j);
   const du = M.aRevoir(e, j).length;
-  const p = V.position(M.km(e)), fini = n >= L.length;
-  $.innerHTML = `${scene(p.b.dessin, `<div class="cal"><div class="m">${cap1(f({ month: 'long' }))}</div><b>${d.getDate()}</b><div class="w">${cap1(f({ weekday: 'long' }))}</div></div>`)}<a class="carte" href="#voyage">${jaugeKm(p)}</a>
+  const p = V.position(M.km(e)), fini = L.every(q => M.fini(jr[q.cle]));
+  $.innerHTML = `${scene(p.b.dessin, `<div class="cal"><div class="m">${cap1(f({ month: 'long' }))}</div><b>${d.getDate()}</b><div class="w">${cap1(f({ weekday: 'long' }))}</div></div>`)}<a class="carte" href="#voyage">${jaugeKm(p)}${jaugeGrade()}</a>
+  <div class="modes">${MODES.slice(0, 3).map(([h, n, t, ic]) => `<a href="#${h}" class="g${ic[1]}">${ICONES[ic[0]] || ic[0]}<strong>${n}</strong><small>${t}</small></a>`).join('')}</div>
   <div class="home"><section><h1>${fini ? 'Page complète, à demain' : 'Les quiz du jour'}</h1><ul class="list">${L.map(q => {
     const z = jr[q.cle], ok = M.fini(z), nom = q.lettre ? 'Tout en ' + q.lettre : M.THEMES[q.t];
     return `<li class="${ok ? 'done' : ''}"><button data-q="${q.cle}"><span class="tim g${groupeDe(q.t)}"><span class="ti">${q.lettre ? `<b>${q.lettre}</b>` : icone(q.t)}</span></span><span><strong>${nom}</strong><small>${q.lettre ? `20 mots en ${q.lettre}` : '10 questions'}${z ? ', ' + niv(z).toLowerCase() : ''}</small></span><span class="st">${ok ? `${M.points(z)}/${z.t ?? z.q.length}` : z?.a.length ? 'Reprendre' : 'Jouer'}</span></button></li>`; }).join('')}</ul></section>
-  <section>${sauverSerie(j)}<h2>Missions du jour</h2>${missions(j)}<p class="bonus">${fini ? 'Les sept quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les sept quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
+  <section>${sauverSerie(j)}${carteDevinette(j)}<h2>Missions du jour</h2>${missions(j)}${coffre(j)}${carteDefi(j)}<p class="bonus">${fini ? 'Les sept quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les sept quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
   <a class="amis" href="#ligue">${ballon}<span><strong>${e.l?.l.length ? 'Votre course de la semaine' : 'Défiez vos amis'}</strong>${e.l?.l.length ? 'Voyez où en sont vos amis' : 'Créez une ligue et comparez vos kilomètres'}</span></a>
   ${du ? `<div class="row"><button class="alt" data-rev>Réviser ${du} question${du > 1 ? 's' : ''} ratée${du > 1 ? 's' : ''}</button></div>` : ''}</section></div>`;
 }
@@ -164,7 +197,8 @@ function voyage() {
   <h2>Vos cartes postales</h2><div class="cps">${V.ESCALES.slice(1).map((x, i) => { const vu = rg > i; return `<div class="cp ${vu ? '' : 'loin'}"><div class="vue">${lieu(x.dessin)}</div><p><strong>${x.nom}${i === 17 ? ', le retour' : ''}</strong>${vu ? x.fait : `À ${nb(x.km - k % V.TOUR)} km d'ici`}</p></div>`; }).join('')}</div>`;
   const m = document.querySelector('.monde'); m.scrollLeft = bx / 1000 * m.scrollWidth - m.clientWidth / 2;
 }
-function reviser() {
+function reviser() { pageRevision(); $.insertAdjacentHTML('afterbegin', teteModes('reviser')); const h = $.querySelector('.quiz h1'); if (h) h.outerHTML = `<h2>${h.innerHTML}</h2>`; }
+function pageRevision() {
   const j = M.jour(), du = M.aRevoir(e, j).length, tot = M.enCours(e).length;
   $.innerHTML = `<div class="quiz"><h1>${du ? `${du} question${du > 1 ? 's' : ''} à revoir` : 'Rien à revoir aujourd\'hui'}</h1>
   <p>Chaque question ratée revient le lendemain, puis 3, 7 et 21 jours plus tard. Quand vous l'avez réussie à chaque fois, elle est acquise.</p>
@@ -297,7 +331,7 @@ function categories() {
 function depart(q) {
   partie = { choix: q };
   const f = M.THEMES[q.t], n = q.lettre || q.t === 'let' ? 20 : 10;
-  const D = { flag: ['Les drapeaux les plus célèbres', 'Des pays connus', 'Des pays moins connus', 'Des pays rares, face à leurs voisins'], map: ['Les pays les plus connus, à 1 200 km près', 'Des pays connus, à 900 km près', 'Des pays moins connus, à 600 km près', 'Des pays rares, à 450 km près'], cap: ['Les grandes capitales', 'Des pays connus', 'Des pays moins connus et des capitales pièges', 'Des pays rares, face à leurs voisins'], let: ['Un tiers des lettres est affiché', 'Le début du mot est affiché', 'Un indice si vous le demandez', 'Aucun indice'] }[q.t] || ['Des classiques, et quelques questions un peu plus dures', 'De la culture générale, avec quelques pièges', 'Pour ceux qui connaissent le sujet', 'Des questions pointues, souvent sans proposition'];
+  const D = { flag: ['Les drapeaux les plus célèbres', 'Des pays connus', 'Des pays moins connus', 'Des pays rares, face à leurs voisins'], dev: ['Des devinettes pour s\'échauffer', 'Un peu de logique et des jeux de mots', 'Il faut se creuser la tête', 'Des énigmes coriaces'], map: ['Les pays les plus connus, à 1 200 km près', 'Des pays connus, à 900 km près', 'Des pays moins connus, à 600 km près', 'Des pays rares, à 450 km près'], cap: ['Les grandes capitales', 'Des pays connus', 'Des pays moins connus et des capitales pièges', 'Des pays rares, face à leurs voisins'], let: ['Un tiers des lettres est affiché', 'Le début du mot est affiché', 'Un indice si vous le demandez', 'Aucun indice'] }[q.t] || ['Des classiques, et quelques questions un peu plus dures', 'De la culture générale, avec quelques pièges', 'Pour ceux qui connaissent le sujet', 'Des questions pointues, souvent sans proposition'];
   document.getElementById('nav').hidden = false;
   $.innerHTML = `<div class="quiz"><div class="top"><button data-quit>← Retour</button></div><div class="sheet"><p class="k">${n} questions</p><h1>${q.lettre ? 'Tout en ' + q.lettre : q.t === 'let' ? nomDe('let') : f}</h1><p>Choisissez votre niveau. ${n === 20 ? '16 bonnes réponses sur 20' : '8 bonnes réponses sur 10'} rapportent le timbre.</p>${(b => `<div class="vers">${medaille(b.t, b.p)}<div><strong>Badge ${b.nom}</strong>${b.p < 4 ? barre(b.n, b.but) : ''}<small>${etatBadge(b)}</small></div></div>`)(M.badge(e, q.t))}<label class="vent"><input type="checkbox" id="vent"><span><strong>Vent favorable</strong><small>Double les km de chaque bonne réponse. ${nb(M.prixVent(1, n))} km en facile, ${nb(M.prixVent(4, n))} km en expert. Vous avez ${nb(M.solde(e))} km.</small></span></label><p class="msg" role="status" id="mv"></p><div class="niv">${[1, 2, 3, 4].map(i => `<button data-niv="${i}"><span class="jauge" aria-hidden="true">${[1, 2, 3, 4].map(k => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><span><strong>${M.NIVEAUX[i]}</strong><small>${D[i - 1]}. ${M.GAINS.niveau[i]} km par bonne réponse.</small><small class="pv">Avec le vent : ${M.GAINS.niveau[i] * 2} km, pour ${nb(M.prixVent(i, n))} km au départ</small></span>${timbre(q.t, i, !e.w[q.t + i], 'mini')}</button>`).join('')}</div></div></div>`;
   $.focus({ preventScroll: true }); scrollTo(0, 0);
@@ -306,9 +340,9 @@ function vue() {
   const inv = location.hash.match(/^#rejoindre=(\w+)/);
   if (inv) { invitation = L.lireCode(inv[1]); ecrireLocal('quiz-invitation', invitation); history.replaceState(null, '', '#ligue'); }
   partie = null; if (location.hash !== '#ligue') { message = ''; ajout = false; } const h = location.hash.slice(1);
-  ({ categories, reviser, voyage, bonus, progres, timbres, trophees, stats, compte, ligue: ouvrirLigue }[h] || accueil)(); entete();
+  ({ categories, reviser, sessions, chrono, devinettes, voyage, bonus, progres, timbres, trophees, stats, compte, ligue: ouvrirLigue }[h] || accueil)(); entete();
   document.getElementById('nav').hidden = false;
-  const o = { ligue: 'voyage', bonus: 'voyage', timbres: 'progres', trophees: 'progres', stats: 'progres' }[h] || (['categories', 'reviser', 'voyage', 'progres', 'compte'].includes(h) ? h : 'aujourdhui');
+  const o = { ligue: 'voyage', bonus: 'voyage', timbres: 'progres', trophees: 'progres', stats: 'progres', chrono: 'sessions', devinettes: 'sessions', reviser: 'sessions' }[h] || (['categories', 'sessions', 'voyage', 'progres', 'compte'].includes(h) ? h : 'aujourdhui');
   for (const a of document.querySelectorAll('nav a, #compte-lien')) a.hash.slice(1) === o ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
 }
 
@@ -324,7 +358,7 @@ function jouerDuJour(cle, n, vent) {
 }
 const payer = n => { if (!M.depenser(e, partie.j, n)) return false; partie.z.dep = (partie.z.dep || 0) + n; entete(); sauver(); return true; };
 const gonfler = () => { if (payer(M.prixVent(partie.n, partie.z.q.length))) partie.z.v = 1; };
-function jouerLibre(nom, ids, n = 2, t, vent, lettre) { if (!ids.length) return; partie = { suite: 0, troph: gagnes(), libre: 1, nom, t, n, lettre, j: M.jour(), g: 'l' + Date.now(), z: { q: ids, a: [] } }; if (vent) gonfler(); poser(); }
+function jouerLibre(nom, ids, n = 2, t, vent, lettre, plus) { if (!ids.length) return; partie = { suite: 0, troph: gagnes(), libre: 1, nom, t, n, lettre, j: M.jour(), g: 'l' + Date.now(), z: { q: ids, a: [] }, ...plus }; if (vent) gonfler(); poser(); }
 const lancerRevision = tout => jouerLibre('Révision', (tout ? M.melange(M.enCours(e), 'r' + Date.now()) : M.aRevoir(e, M.jour())).slice(0, 20));
 function entrainer(t, n, vent) {
   const g = 'e' + Date.now();
@@ -334,7 +368,7 @@ function entrainer(t, n, vent) {
 
 const haut = () => {
   const { z, nom, suite: c } = partie, i = z.a.length, n = z.q.length;
-  return `<div class="top"><button data-quit>← Quitter</button><span>${esc(nom)}${partie.t ? `, ${M.NIVEAUX[partie.n].toLowerCase()}` : ''}</span><span class="${c > 2 ? 'feu' : ''}">${c > 2 ? `${c} d'affilée` : `${Math.min(i + 1, n)} / ${n}`}</span></div><div class="bar" aria-hidden="true">${z.q.map((_, k) => `<i class="${k < i ? z.a[k] ? 'y' : 'x' : ''}"></i>`).join('')}<span style="left:calc((100% - 26px) * ${i / n})">${ballon}</span></div>`;
+  return `<div class="top"><button data-quit>← Quitter</button><span>${esc(nom)}${partie.t && partie.cle !== 'dev' && !partie.mode ? `, ${M.NIVEAUX[partie.n].toLowerCase()}` : ''}</span>${boutonSon()}${partie.vies !== undefined ? `<span class="vies" role="img" aria-label="${partie.vies} vies">${'♥'.repeat(partie.vies)}<i>${'♥'.repeat(3 - partie.vies)}</i></span>` : ''}<span class="${c > 2 ? 'feu' : ''}">${c > 2 ? `${c} d'affilée` : `${Math.min(i + 1, n)} / ${n}`}</span></div><div class="bar" aria-hidden="true">${z.q.map((_, k) => `<i class="${k < i ? z.a[k] ? 'y' : 'x' : ''}"></i>`).join('')}<span style="left:calc((100% - 26px) * ${i / n})">${ballon}</span></div>`;
 };
 // Lettres cachées d'un mot : la deuxième lettre est donnée, une sur trois en facile, plus celles achetées
 const cachees = (m, facile) => [...m].map((c, i) => i < 2 || facile && i % 3 === 0 || /[^\p{L}\d]/u.test(c) ? -1 : i).filter(i => i > 0);
@@ -343,19 +377,20 @@ const motif = (m, facile, plus = 0) => { const h = cachees(m, facile).slice(plus
 // z.h : bonus déjà payés pour la question en cours, gardés si la page est rechargée. x : réponses retirées, a : avis, c : seconde chance (1 prête, 2 utilisée), l : lettres
 const aides = () => { const { z } = partie, i = z.a.length; return z.h?.i === i ? z.h : (z.h = { i, x: [] }); };
 const lettresVues = h => h.l ? h.l - (partie.n === 4 ? 1 : 0) : 0; // en expert, le premier achat affiche la longueur et le début
-const indice = h => partie.n < 3 || h.l || h.g ? motif(partie.c.mot, partie.n === 1, lettresVues(h)) : '';
+const indice = h => partie.c.genre === 'devine' ? h.l ? motif(partie.c.mot, false, h.l - 1) : '' : partie.n < 3 || h.l || h.g ? motif(partie.c.mot, partie.n === 1, lettresVues(h)) : '';
 function peutServir(k, h) {
   if (k === 'moitie') return !h.m && partie.c.o.filter((o, i) => !o.ok && !h.x.includes(i)).length > 1;
   if (k === 'equipage') return !h.a; if (k === 'chance') return !h.c;
+  if (k === 'lettre' && partie.c.genre === 'devine') return cachees(partie.c.mot, false).length - (h.l || 1) > 0;
   if (k === 'lettre') return cachees(partie.c.mot, partie.n === 1).length - lettresVues(h) > (h.l || partie.n < 4 ? 1 : 0);
   return true;
 }
 function panneau(h) {
-  const L = [...({ saisie: ['lettre'], choix: ['moitie', 'equipage'] }[partie.c.genre] || []), ...(partie.c.genre === 'vf' ? [] : ['chance']), ...(partie.t ? ['autre'] : [])], k = M.solde(e);
+  const L = [...({ saisie: ['lettre'], devine: ['lettre'], choix: ['moitie', 'equipage'], intrus: ['moitie', 'equipage'] }[partie.c.genre] || []), ...(['vf', 'duel'].includes(partie.c.genre) ? [] : ['chance']), ...((partie.t || partie.mode) && partie.cle !== 'dev' ? ['autre'] : [])], k = M.solde(e);
   return `<p>Bonus<span>${nb(k)} km disponibles</span></p><div>${L.map(c => { const [p, nom, t] = M.BONUS[c], ok = peutServir(c, h); return `<button data-bo="${c}" ${ok && k >= p ? '' : 'disabled'} class="${c === 'chance' && h.c === 1 ? 'pret' : ''}"><span><strong>${nom}</strong><small>${c === 'chance' && h.c ? h.c === 1 ? 'Prête' : 'Utilisée' : t}</small></span><b>${p} km</b></button>`; }).join('')}</div>`;
 }
 function montrerAides(h) {
-  const bo = document.getElementById('bo'); if (bo) bo.innerHTML = panneau(h);
+  const bo = document.getElementById('bo'); if (bo && partie.vite) bo.remove(); else if (bo) bo.innerHTML = panneau(h);
   if (partie.c.saisie) document.getElementById('ind').innerHTML = indice(h);
   else if (partie.c.o) document.querySelectorAll('.opts button').forEach((b, i) => { const x = h.x.includes(i); b.disabled = x; b.classList.toggle('hors', x); b.querySelector('.avis')?.remove(); if (h.a && !x) b.insertAdjacentHTML('beforeend', `<span class="avis"><i style="width:${h.a[i]}%"></i>${h.a[i]} %</span>`); });
 }
@@ -375,19 +410,26 @@ function utiliser(k) {
 // ---- Les formats de question ----
 // Chaque format dessine sa zone de réponse. partie.sel garde la réponse en cours de composition.
 const valider = (dis = true) => `<div class="row"><button class="go" data-valider ${dis ? 'disabled' : ''}>Valider</button></div>`;
-const choix = q => `<div class="opts ${q.o[0].img ? 'imgs' : q.genre === 'vf' ? 'vf' : ''}">${q.o.map((o, i) => `<button data-o="${i}" ${o.img ? `aria-label="Drapeau ${i + 1}"` : ''}>${o.img ? img(o.k) : esc(o.s)}</button>`).join('')}</div>`;
+const choix = q => `<div class="opts ${q.o[0].img ? 'imgs' : q.genre === 'vf' || q.genre === 'duel' ? 'vf ' + q.genre : ''}">${q.o.map((o, i) => `<button data-o="${i}" ${o.img ? `aria-label="Drapeau ${i + 1}"` : ''}>${o.img ? img(o.k) : esc(o.s)}</button>`).join('')}</div>`;
 const FORMATS = {
-  choix, vf: q => `<p class="propose">${esc(q.propose)}</p>${choix(q)}`,
+  choix, intrus: choix, duel: choix,
+  multi: q => `<p class="note">${partie.n < 3 ? `Il y en a ${q.n}.` : 'À vous de trouver combien.'}</p><div class="opts multi">${q.cases.map((x, i) => `<button data-mu="${i}" aria-pressed="false"><i></i><span>${esc(x.s)}</span></button>`).join('')}</div>${valider()}`,
+  lettres: q => `<div class="mots" id="mots" aria-live="polite"></div><div class="tuiles">${q.tuiles.map((s, i) => `<button data-tu="${i}">${s}</button>`).join('')}</div><div class="row"><button class="go" data-valider disabled>Valider</button><button class="alt" data-efface>Effacer</button><button class="alt" data-pass>Je ne sais pas</button></div>`,
+  devine: (q, h) => `<div id="indices"></div><form id="f"><input id="rep" aria-label="Votre réponse" placeholder="Votre réponse" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="go">Valider</button></form><div id="ind">${indice(h)}</div><div class="row" id="aide"><button class="alt" data-devind>Un indice</button><button class="alt" data-pass>Je ne sais pas</button></div>`,
+  vf: q => `<p class="propose">${esc(q.propose)}</p>${choix(q)}`,
   saisie: (q, h) => `<form id="f"><input id="rep" aria-label="Votre réponse" placeholder="${q.lettre}…" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="go"><button class="go">Valider</button></form><div id="ind">${indice(h)}</div><div class="row" id="aide">${partie.n === 3 ? '<button class="alt" data-ind>Indice</button>' : ''}<button class="alt" data-pass>Je ne sais pas</button></div>`,
   annee: q => `<output class="annee" id="an" for="cur">${Math.round((q.min + q.max) / 2)}</output><div class="curseur"><button class="alt" data-pas="-1" aria-label="Un an plus tôt">−</button><input type="range" id="cur" aria-label="Année" min="${q.min}" max="${q.max}" value="${Math.round((q.min + q.max) / 2)}"><button class="alt" data-pas="1" aria-label="Un an plus tard">+</button></div><p class="bornes"><span>${q.min}</span><span>${q.tol} ans d'écart acceptés</span><span>${q.max}</span></p>${valider(false)}`,
   ordre: q => `<p class="note">Touchez les réponses de la première à la dernière. Touchez à nouveau pour corriger.</p><div class="opts ordre">${q.el.map((x, i) => `<button data-or="${i}"><i></i><span>${esc(x.s)}</span></button>`).join('')}</div>${valider()}`,
-  paires: q => `<p class="note">Touchez un élément à gauche, puis celui qui lui correspond à droite.</p><div class="paires"><div>${q.g.map((x, i) => `<button data-pg="${i}"><i></i><span>${esc(x)}</span></button>`).join('')}</div><div>${q.d.map((x, i) => `<button data-pd="${i}"><i></i><span>${esc(x.s)}</span></button>`).join('')}</div></div>${valider()}`,
+  paires: q => `<p class="note">Touchez un élément à gauche, puis celui qui lui correspond à droite.</p><div class="paires"><div>${q.g.map((x, i) => `<button data-pg="${i}"><i></i>${x.img ? img(x.img, 'pt') : `<span>${esc(x)}</span>`}</button>`).join('')}</div><div>${q.d.map((x, i) => `<button data-pd="${i}"><i></i><span>${esc(x.s)}</span></button>`).join('')}</div></div>${valider()}`,
   carte: q => `<div class="monde pose-ici" id="carte" tabindex="0" role="application" aria-label="Carte du monde. Flèches pour déplacer le repère, Entrée pour valider."><svg viewBox="0 0 1000 392"><path d="${V.TERRES}" class="terres"/><g id="rp"></g></svg></div><p class="note">Touchez la carte pour poser le repère, à ${nb(q.tol)} km près. Faites-la glisser pour voir le reste du monde.</p><div class="row"><button class="go" data-valider disabled>Valider</button><button class="alt" data-loupe>Agrandir la carte</button></div>`
 };
 const zone = () => document.querySelector('.ordre, .paires');
 const premier = () => document.querySelector('.opts button:enabled, .paires button:enabled, #cur, #carte');
 const repere = (la, lo, c) => `<circle cx="${V.X(lo)}" cy="${V.Y(la)}" r="5" class="${c}"/>`;
+function montrerIndices(q, h) { const n = (q.type === 'qui' ? 1 : 0) + (h.d || 0), L = q.type === 'qui' ? q.indices.slice(1, n) : q.indices.slice(0, n); document.getElementById('indices').innerHTML = L.map(x => `<p class="idx">${esc(x)}</p>`).join(''); const b = document.querySelector('[data-devind]'); if (b) b.disabled = n >= q.indices.length; }
 function preparerFormat(q) {
+  if (q.genre === 'devine') montrerIndices(q, aides());
+  if (q.genre === 'lettres') { partie.sel = []; montrerSel(); return; }
   partie.sel = q.genre === 'annee' ? Math.round((q.min + q.max) / 2) : q.genre === 'carte' ? null : [];
   if (q.genre === 'carte') { const m = document.getElementById('carte'); m.scrollLeft = (m.scrollWidth - m.clientWidth) * .52; }
 }
@@ -396,6 +438,8 @@ function montrerSel() {
   const { c: q, sel } = partie, v = document.querySelector('[data-valider]');
   if (q.genre === 'annee') { document.getElementById('an').textContent = sel; document.getElementById('cur').value = sel; return; }
   if (q.genre === 'carte') { document.getElementById('rp').innerHTML = sel ? repere(...sel, 'moi-ici') : ''; v.disabled = !sel; return; }
+  if (q.genre === 'multi') { document.querySelectorAll('[data-mu]').forEach((b, i) => { const p = sel.includes(i); b.classList.toggle('pris', p); b.setAttribute('aria-pressed', p); b.querySelector('i').textContent = p ? '✓' : ''; }); v.disabled = !sel.length; return; }
+  if (q.genre === 'lettres') { document.getElementById('mots').innerHTML = [...q.mot].map((_, i) => `<span>${sel[i] == null ? '' : q.tuiles[sel[i]]}</span>`).join(''); document.querySelectorAll('[data-tu]').forEach((b, i) => b.disabled = sel.includes(i) || sel.length >= q.mot.length); v.disabled = sel.length < q.mot.length; return; }
   if (q.genre === 'ordre') { document.querySelectorAll('[data-or]').forEach((b, i) => { const n = sel.indexOf(i); b.querySelector('i').textContent = n < 0 ? '' : n + 1; b.classList.toggle('pris', n >= 0); }); v.disabled = sel.length < q.el.length; return; }
   const n = partie.actif;
   document.querySelectorAll('[data-pg]').forEach((b, i) => { const ok = sel[i] != null; b.querySelector('i').textContent = ok ? i + 1 : ''; b.className = `${ok ? 'pris p' + i : ''} ${n?.[0] === 'g' && n[1] === i ? 'actif' : ''}`; });
@@ -416,9 +460,14 @@ const ans = n => `${nb(n)} an${n > 1 ? 's' : ''}`;
 function reveler(q, ok, i) {
   const { sel } = partie;
   if (q.o) document.querySelectorAll('.opts button').forEach((b, k) => { const o = q.o[k]; b.disabled = true; if (o.img) b.insertAdjacentHTML('beforeend', `<span>${esc(o.s)}</span>`); if (o.ok || k === i) { b.classList.add(o.ok ? 'y' : 'x'); b.insertAdjacentHTML('beforeend', `<em>${o.ok ? 'Bonne réponse' : 'Votre choix'}</em>`); } });
+  else if (q.genre === 'multi') document.querySelectorAll('[data-mu]').forEach((b, k) => { const c = q.cases[k], p = sel.includes(k); b.disabled = true; b.classList.remove('pris'); if (c.ok || p) { b.classList.add(c.ok ? 'y' : 'x'); if (c.ok !== p && !!c.ok !== p) b.insertAdjacentHTML('beforeend', `<em>${c.ok ? 'Oublié' : 'En trop'}</em>`); } });
+  else if (q.genre === 'lettres') { document.querySelector('.tuiles').remove(); document.getElementById('mots').innerHTML = [...q.mot].map(l => `<span class="${ok ? 'y' : 'x'}">${l}</span>`).join(''); }
   else if (q.saisie) { document.getElementById('rep').disabled = true; document.querySelector('#f button').remove(); document.getElementById('aide').remove(); document.getElementById('ind').innerHTML = ''; }
-  else document.querySelector('[data-valider]').closest('.row').remove();
-  if (['ordre', 'paires', 'carte'].includes(q.genre)) document.querySelector('.sheet > .note')?.remove();
+  if (!q.o && !q.saisie) document.querySelector('[data-valider]')?.closest('.row').remove();
+  if (q.genre === 'duel') document.querySelectorAll('.opts button').forEach((b, k) => { if (q.o[k].v) b.insertAdjacentHTML('beforeend', `<small>${esc(q.o[k].v)}</small>`); });
+  if (['ordre', 'paires', 'carte', 'multi'].includes(q.genre)) document.querySelector('.sheet > .note')?.remove();
+  if (i === -2) return `Temps écoulé. La réponse : ${q.bon}`;
+  if (q.genre === 'multi') return ok ? 'Exact, tout y est' : `Pas tout à fait : ${q.bon}`;
   if (q.genre === 'vf') return `${ok ? 'Exact' : 'Raté'}. La réponse est : ${q.bon}`;
   if (q.genre === 'annee') {
     const e = Math.abs(sel - q.val); document.querySelectorAll('.curseur button, .curseur input').forEach(b => b.disabled = true);
@@ -426,7 +475,7 @@ function reveler(q, ok, i) {
     return !e ? `Pile la bonne année, ${q.val}` : ok ? `Bien vu : ${q.val}, à ${ans(e)} près` : `C'était en ${q.val}, vous aviez dit ${sel}`;
   }
   if (q.genre === 'ordre') { zone().innerHTML = [...q.el].sort((a, b) => a.rang - b.rang).map((x, r) => { const k = sel.findIndex(s => q.el[s] === x); return `<button disabled class="${k === r ? 'y' : 'x'}"><i>${r + 1}</i><span>${esc(x.s)}${x.v ? `<small>${esc(x.v)}</small>` : ''}</span>${k === r ? '' : `<em>Vous : ${k + 1}</em>`}</button>`; }).join(''); return ok ? 'Exact, tout est dans l\'ordre' : 'Voici le bon ordre'; }
-  if (q.genre === 'paires') { const n = q.g.filter((_, k) => q.d[sel[k]]?.i === k).length; zone().outerHTML = `<div class="opts">${q.g.map((x, k) => { const bon = q.d[sel[k]]?.i === k; return `<button disabled class="${bon ? 'y' : 'x'}"><span>${esc(x)}<small>${esc(q.d.find(d => d.i === k).s)}</small></span>${bon ? '' : `<em>Raté</em>`}</button>`; }).join('')}</div>`; return ok ? 'Exact, toutes les paires sont bonnes' : `${n} paire${n > 1 ? 's' : ''} sur ${q.g.length}, voici les bonnes`; }
+  if (q.genre === 'paires') { const n = q.g.filter((_, k) => q.d[sel[k]]?.i === k).length; zone().outerHTML = `<div class="opts">${q.g.map((x, k) => { const bon = q.d[sel[k]]?.i === k; return `<button disabled class="${bon ? 'y' : 'x'}">${x.img ? img(x.img, 'pt') : ''}<span>${x.img ? '' : esc(x)}<small>${esc(q.d.find(d => d.i === k).s)}</small></span>${bon ? '' : `<em>Raté</em>`}</button>`; }).join('')}</div>`; return ok ? 'Exact, toutes les paires sont bonnes' : `${n} paire${n > 1 ? 's' : ''} sur ${q.g.length}, voici les bonnes`; }
   if (q.genre === 'carte') {
     const e = M.ecart(...sel, q.la, q.lo), X = V.X(q.lo), Y = V.Y(q.la), d = X > 800;
     document.getElementById('rp').innerHTML = `<circle cx="${X}" cy="${Y}" r="${Math.max(6, q.ra / 111 / 360 * 1000)}" class="cible"/><path d="M${V.X(sel[1])} ${V.Y(sel[0])}L${X} ${Y}" class="ecart"/>${repere(...sel, 'moi-ici')}${repere(q.la, q.lo, 'ici')}<text x="${X + (d ? -10 : 10)}" y="${Y - 10}" ${d ? 'text-anchor="end"' : ''}>${esc(q.titre)}</text>`;
@@ -437,43 +486,95 @@ function reveler(q, ok, i) {
 }
 // Après une première erreur, la seconde chance donne une petite indication
 const indication = q => q.genre === 'annee' ? ` C'était plus ${partie.sel > q.val ? 'tôt' : 'tard'}.` : q.genre === 'carte' ? ` Vous êtes à ${nb(M.ecart(...partie.sel, q.la, q.lo))} km du centre du pays.` : q.genre === 'paires' ? ` Paires justes : ${q.g.filter((_, k) => q.d[partie.sel[k]]?.i === k).length} sur ${q.g.length}.` : q.genre === 'ordre' ? ` Bien placées : ${partie.sel.filter((s, r) => q.el[s].rang === r).length} sur ${q.el.length}.` : '';
+const format = i => M.planifier(partie.z.q, partie.g, partie.n, partie.vite)[i] || undefined;
 function poser() {
-  const { z, g } = partie, q = partie.c = M.question(z.q[z.a.length], g, partie.n);
+  const { z, g } = partie, q = partie.c = M.question(z.q[z.a.length], g, partie.n, format(z.a.length));
   if (!q) { z.a.push(1); return z.a.length >= z.q.length ? bilan(true) : poser(); }
   partie.rep = null; partie.actif = null; const h = aides(); document.getElementById('nav').hidden = true;
   const k = q.k || (q.saisie ? q.lettre ? `La réponse commence par ${q.lettre}` : 'Écrivez la réponse' : q.s);
-  const c = `${k ? `<p class="k">${esc(k)}</p>` : ''}<h1>${esc(q.titre || q.q)}</h1>${q.flag && q.t === 'flag' ? img(q.flag, 'big') : ''}${q.k && q.saisie && q.lettre ? `<p class="k">Commence par ${q.lettre}</p>` : ''}${FORMATS[q.genre](q, h)}`;
-  $.innerHTML = `<div class="quiz">${haut()}<div class="sheet g${q.t ? groupeDe(q.t) : 0}">${c}<div id="fb" aria-live="polite"></div><div class="bo" id="bo"></div></div></div>`;
-  montrerAides(h); preparerFormat(q);
+  const c = `${k ? `<p class="k">${esc(k)}</p>` : ''}<h1 class="${q.type === 'emoji' ? 'emo' : ''}">${esc(q.titre || q.q)}</h1>${q.flag && q.t === 'flag' ? img(q.flag, 'big') : ''}${q.k && q.saisie && q.lettre ? `<p class="k">Commence par ${q.lettre}</p>` : ''}${FORMATS[q.genre](q, h)}`;
+  $.innerHTML = `<div class="quiz">${haut()}${partie.fin || partie.delai ? '<div class="temps" role="timer"><i id="tps"></i><b id="sec"></b></div>' : ''}<div class="sheet g${q.t ? groupeDe(q.t) : 0}">${c}<div id="fb" aria-live="polite"></div><div class="bo" id="bo"></div></div></div>`;
+  montrerAides(h); preparerFormat(q); lancerTemps();
   if (q.saisie) document.getElementById('rep').focus({ preventScroll: true });
   scrollTo(0, 0);
 }
-const preparer = () => { M.initialiser(e, M.jour()); e.b.rang ??= V.rangAbsolu(M.km(e)); };
+const preparer = () => { M.initialiser(e, M.jour()); e.b.rang ??= V.rangAbsolu(M.km(e)); e.b.grade ??= M.grade(e).n; };
 // Kilomètres gagnés pour une bonne réponse
-function crediter() {
-  e.b.depart = 1; partie.suite++; const k = M.gainReponse(partie.n, partie.suite, partie.z.v);
+function crediter(extra = 0) {
+  e.b.depart = 1; partie.suite++; const k = M.gainReponse(partie.n, partie.suite, partie.z.v) + extra;
   M.gagner(e, partie.j, k); partie.z.k = (partie.z.k || 0) + k; M.compter(e, partie.j, 'bonnes', 1); M.compter(e, partie.j, 'combo', partie.suite, 1); e.b.combo = Math.max(e.b.combo || 0, partie.suite); return k;
 }
 function repondre(ok, i) {
   const { c: q, z, j } = partie; if (partie.rep) return;
   const h = aides();
-  if (!ok && i !== -1 && h.c === 1) { // seconde chance : cette erreur ne compte pas
+  if (!ok && !(i < 0) && h.c === 1) { // seconde chance : cette erreur ne compte pas
     h.c = 2; if (q.o) h.x.push(i); const plus = indication(q); sauver(); montrerAides(h); document.getElementById('fb').innerHTML = '<p class="note"><strong>Ce n\'est pas ça.</strong>' + plus + ' Votre seconde chance a servi, il vous reste un essai.</p>';
     const r = document.getElementById('rep'); if (r) { r.value = ''; r.focus(); } else premier()?.focus({ preventScroll: true }); return;
   }
+  const reste = partie.delai && partie.limite - Date.now(); clearInterval(tic);
   partie.rep = { avant: e.q[q.id] && [...e.q[q.id]], ok, suite: partie.suite }; z.a.push(ok ? 1 : 0); M.noter(e, q.id, ok, j);
-  const km = ok ? crediter() : (partie.suite = 0, 0); sauver();
+  const extra = ok ? (reste > partie.delai / 2 ? M.GAINS.vite : 0) + (q.genre === 'devine' && !h.d && !h.l ? 10 : 0) : 0, km = ok ? crediter(extra) : (partie.suite = 0, 0); sauver();
+  if (!ok && partie.vies) partie.vies--; son(ok ? 'oui' : 'non', partie.suite); if (navigator.vibrate) navigator.vibrate(ok ? 20 : [40, 40, 40]);
   const titre = reveler(q, ok, i);
-  const fin = z.a.length >= z.q.length;
-  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'y' : ''}">${ok ? `<span class="gain">+${km} km</span>` : ''}<strong>${esc(titre)}</strong>${q.x ? `<p>${esc(q.x)}</p>` : ''}</div><div class="next">${q.saisie && !ok && i !== -1 ? '<button class="alt" data-bon>J\'avais bon</button>' : ''}<button class="go" data-suite>${fin ? 'Voir le résultat' : 'Question suivante'}</button></div><button class="lien" data-sig>Signaler une erreur dans cette question</button>`;
+  const fin = termine();
+  document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'y' : ''}">${ok ? `<span class="gain">+${km} km</span>` : ''}${ok && partie.suite >= 5 && partie.suite % 5 === 0 ? `<p class="serie">${partie.suite} d'affilée !</p>` : ''}<strong>${esc(titre)}</strong>${q.x ? `<p>${esc(q.x)}</p>` : ''}${bulles(q)}</div><div class="next">${q.saisie && !ok && !(i < 0) ? '<button class="alt" data-bon>J\'avais bon</button>' : ''}<button class="go" data-suite>${fin ? 'Voir le résultat' : 'Question suivante'}</button></div><button class="lien" data-sig>Signaler une erreur dans cette question</button>`;
   document.querySelector('.bar').outerHTML = haut().slice(haut().indexOf('<div class="bar"')); // met la barre à jour
   document.querySelector('.top').outerHTML = haut().split('<div class="bar"')[0]; entete(); document.getElementById('bo')?.remove();
+  if (ok && partie.suite >= 5 && partie.suite % 5 === 0) fete(16); if (partie.fin) { const p = partie; setTimeout(() => { if (partie === p && p.rep && p.c === q && !document.querySelector('.info')) suite(); }, ok ? 700 : 1600); }
   const n = document.querySelector('[data-suite]'); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' });
 }
 function corriger() { const { c: q, z, j, rep } = partie; if (rep.avant) e.q[q.id] = rep.avant; else delete e.q[q.id]; M.noter(e, q.id, true, j); z.a[z.a.length - 1] = 1; partie.suite = rep.suite; crediter(); sauver(); suite(); }
-const suite = () => partie.z.a.length >= partie.z.q.length ? bilan(true) : poser();
+const termine = () => { const { z, fin, vies } = partie; return z.a.length >= z.q.length || fin && Date.now() >= fin || vies === 0; };
+const suite = () => termine() ? arreter() : poser();
+function arreter() { clearInterval(tic); const { z } = partie; if (!z.a.length) return vue(); if (partie.mode) z.q.length = z.a.length; bilan(true); }
+// ---- Le temps ----
+let tic = 0;
+function lancerTemps() {
+  clearInterval(tic); const p = partie; if (!p.fin && !p.delai) return; if (p.delai) p.limite = Date.now() + p.delai;
+  const total = p.delai || p.duree, voir = () => {
+    if (partie !== p || !document.getElementById('tps')) return clearInterval(tic);
+    const r = Math.max(0, (p.delai ? p.limite : p.fin) - Date.now()); document.getElementById('tps').style.transform = `scaleX(${r / total})`; document.getElementById('sec').textContent = Math.ceil(r / 1000);
+    document.querySelector('.temps').classList.toggle('presse', r < 5000);
+    if (!r) { clearInterval(tic); if (p.delai) { if (!p.rep) repondre(false, -2); } else if (!p.rep) arreter(); }
+  };
+  voir(); tic = setInterval(voir, 100);
+}
+// ---- Sons et animations ----
+let audio = null, muet = !!lireLocal('quiz-muet');
+const boutonSon = () => `<button class="sonb" data-son aria-label="Sons" aria-pressed="${!muet}">${svg(`<path d="M4 9v6h4l5 4V5L8 9z"/>${muet ? '<path d="M17 9l5 6M22 9l-5 6"/>' : '<path d="M16 9c1.500 1.500 1.500 4.500 0 6M19 6c3 3 3 9 0 12"/>'}`)}</button>`;
+function son(quoi, k = 1) {
+  if (muet) return; try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.();
+    const base = 520 * 2 ** (Math.min(k, 12) / 12), N = { oui: [[base, 0, .09], [base * 1.5, .08, .16]], non: [[210, 0, .12], [160, .1, .2]], fete: [[523, 0, .12], [659, .1, .12], [784, .2, .12], [1047, .3, .3]] }[quoi];
+    for (const [f, t, d] of N) { const o = audio.createOscillator(), g = audio.createGain(), a = audio.currentTime + t; o.type = quoi === 'non' ? 'sawtooth' : 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.12, a); g.gain.exponentialRampToValueAtTime(.001, a + d); o.connect(g).connect(audio.destination); o.start(a); o.stop(a + d); }
+  } catch {}
+}
+function fete(n = 50) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const d = document.createElement('div'); d.className = 'confettis'; d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = Array.from({ length: n }, (_, i) => `<i style="left:${12 + Math.random() * 74}%;background:${['#ffc933', '#d8391f', '#1f7a54', '#1b6e9c', '#7b3a78'][i % 5]};animation-delay:${Math.random() * .5}s;--x:${Math.random() * 60 - 30}px"></i>`).join('');
+  document.body.append(d); setTimeout(() => d.remove(), 3200);
+}
+// ---- Bulles d'information : le résumé de Wikipédia, demandé seulement quand on touche la bulle ----
+function sujets(q) {
+  const pays = ['flag', 'cap', 'map'].includes(q.t);
+  if (q.genre === 'ordre') return [...q.el].sort((a, b) => a.rang - b.rang).map(x => x.s);
+  if (q.genre === 'paires') return q.t === 'flag' ? q.d.map(x => x.s) : q.g;
+  if (q.genre === 'multi') return pays ? [q.titre, ...q.cases.filter(c => c.ok).map(c => c.s)] : q.cases.filter(c => c.ok).map(c => c.s);
+  if (q.genre === 'duel') return q.o.map(o => o.s);
+  if (q.t === 'map') return [q.titre]; if (q.t === 'cap') return [q.bon]; if (q.genre === 'intrus') return q.o.map(o => o.s);
+  return [q.bon];
+}
+const bulles = q => q.genre === 'devine' && ['enigme', 'charade'].includes(q.type) || q.t === 'eni' && /\d/.test(q.bon) ? '' : `<div class="bulles"><span>En savoir plus</span>${sujets(q).slice(0, 6).map(s => `<button data-info="${esc(s)}" aria-expanded="false"><i aria-hidden="true">i</i>${esc(s)}</button>`).join('')}</div>`;
+async function informer(b) {
+  const zone = b.closest('.bulles'), ouvert = b.getAttribute('aria-expanded') === 'true'; zone.querySelector('.info')?.remove(); zone.querySelectorAll('button').forEach(x => x.setAttribute('aria-expanded', 'false')); if (ouvert) return;
+  b.setAttribute('aria-expanded', 'true'); const s = b.dataset.info, d = document.createElement('div'); d.className = 'info'; d.setAttribute('role', 'status'); d.textContent = 'Recherche…'; zone.append(d);
+  const secours = t => `<p>${t}</p><a href="https://fr.wikipedia.org/w/index.php?search=${encodeURIComponent(s)}" target="_blank" rel="noopener">Chercher sur Wikipédia</a>`;
+  try { const r = await Infos.chercher(s, b.closest('[data-q-texte]')?.dataset.qTexte || partie?.c?.q || ''); d.innerHTML = r ? `<strong>${esc(r.titre)}</strong><p>${esc(r.texte)}</p><a href="${esc(r.lien)}" target="_blank" rel="noopener">Lire la suite sur Wikipédia</a>` : secours('Aucun résumé trouvé sur ce sujet.'); }
+  catch { d.innerHTML = secours('Le résumé n\'est pas disponible pour le moment.'); }
+}
 function bilan(neuf) {
-  const { z, nom, g, cle, j } = partie, n = z.q.length, s = M.points(z), r = s / n, err = z.q.filter((_, i) => !z.a[i]).map(id => M.question(id, g, partie.n)).filter(Boolean);
+  const { z, nom, g, cle, j } = partie, n = z.q.length, s = M.points(z), r = s / n, F = M.planifier(z.q, g, partie.n, partie.vite), err = z.q.map((id, i) => z.a[i] ? 0 : id).map((id, i) => id && M.question(id, g, partie.n, F[i])).filter(Boolean);
   let R = { gains: [], timbre: null }, arr = [], tro = [];
   if (neuf && !z.r) {
     z.r = 1; R = M.recompenser(e, j, partie);
@@ -481,18 +582,20 @@ function bilan(neuf) {
     const m = V.rangAbsolu(M.km(e)); for (let k = (e.b.rang || 0) + 1; k <= m; k++) arr.push(V.escale(k)); e.b.rang = Math.max(m, e.b.rang || 0);
     tro = M.trophees(e).filter(t => t[2] >= t[3] && !partie.troph.includes(t[0])); sauver(true);
   }
+  const gr = M.grade(e), monte = e.b.grade && gr.n > e.b.grade; e.b.grade = Math.max(gr.n, e.b.grade || 0); if (monte) sauver(true); if (neuf) { son(r >= .5 ? 'fete' : 'non'); if (r >= .8 || monte || R.badges?.length) fete(); }
   partie.rep = null; entete(); document.getElementById('nav').hidden = false;
-  const mieux = partie.t && r >= .8 && partie.n < 4 ? partie.n + 1 : 0, suiv = cle && M.duJour(j).find(q => !M.fini(e.d[j]?.[q.cle])), p = V.position(M.km(e));
+  const mieux = partie.t && !partie.mode && r >= .8 && partie.n < 4 ? partie.n + 1 : 0, suiv = cle && cle !== 'dev' && M.duJour(j).find(q => !M.fini(e.d[j]?.[q.cle])), p = V.position(M.km(e));
   const gagnesB = Object.values(Object.fromEntries((R.badges || []).map(b => [b.t, b]))), prochain = partie.t && M.badge(e, partie.t); // un seul par catégorie, le plus haut
   const L = [...(z.k ? [['Bonnes réponses', z.k]] : []), ...R.gains, ...(z.dep && neuf ? [['Bonus utilisés', -z.dep]] : [])], signe = k => `${k < 0 ? '−' : '+'}${nb(Math.abs(k))} km`, tot = L.reduce((a, x) => a + x[1], 0);
   $.innerHTML = `<div class="quiz">${arr.slice(-1).map(x => `<div class="arrivee"><p>${arr.length > 1 ? `Après ${arr.slice(0, -1).map(y => y.nom).join(', ')}, votre ballon se pose ici` : 'Votre ballon se pose ici'}</p><div class="vue">${lieu(x.dessin)}${ballon}</div><h1>${x.nom}</h1><p>${x.fait}</p></div>`).join('')}<div class="sheet res"><div class="haut"><div><p class="k">${esc(nom)}${partie.t ? `, niveau ${M.NIVEAUX[partie.n].toLowerCase()}` : ''}</p><div class="score">${s}/${n}</div></div>${R.timbre ? timbre(R.timbre.t, R.timbre.n, false, 'grand pose') : ''}</div><h1>${r === 1 ? 'Sans faute !' : r >= .8 ? 'Excellent' : r >= .5 ? 'Bien joué' : 'À retravailler, et c\'est le but'}</h1>
-  ${R.timbre ? `<p>Vous gagnez le timbre « ${nomDe(R.timbre.t)} », niveau ${M.NIVEAUX[R.timbre.n].toLowerCase()}.</p>` : partie.t && r < .8 && !e.w[partie.t + partie.n] ? `<p>Il vous manquait ${Math.ceil(n * .8) - s} bonne${Math.ceil(n * .8) - s > 1 ? 's' : ''} réponse${Math.ceil(n * .8) - s > 1 ? 's' : ''} pour gagner le timbre.</p>` : ''}
+  ${monte ? `<p class="trophee">${COUPE}<span><strong>Nouveau grade : ${gr.nom}</strong> Grade ${gr.n} sur 12</span></p>` : ''}
+  ${R.timbre ? `<p>Vous gagnez le timbre « ${nomDe(R.timbre.t)} », niveau ${M.NIVEAUX[R.timbre.n].toLowerCase()}.</p>` : partie.t && r < .8 && !e.w[partie.t + partie.n] && n >= 10 ? `<p>Il vous manquait ${Math.ceil(n * .8) - s} bonne${Math.ceil(n * .8) - s > 1 ? 's' : ''} réponse${Math.ceil(n * .8) - s > 1 ? 's' : ''} pour gagner le timbre.</p>` : ''}
   ${gagnesB.map(({ t, p }) => `<div class="debloque m${p}">${medaille(t, p, 'pose')}<div><p>Badge débloqué</p><strong>${M.BADGES[t]}</strong><p>${nomDe(t)}, ${M.PALIERS[p][2].toLowerCase()}</p></div></div>`).join('')}
   ${tro.map(t => `<p class="trophee">${COUPE}<span><strong>Trophée : ${t[0]}</strong> ${t[1]}</span></p>`).join('')}
   ${L.length ? `<dl class="kms">${L.map(([a, k]) => `<div><dt>${a}</dt><dd>${signe(k)}</dd></div>`).join('')}<div class="tot"><dt>Total</dt><dd>${signe(tot)}</dd></div></dl>${jaugeKm(p)}` : ''}
   ${partie.t && !gagnesB.length && prochain.p < 4 ? `<div class="vers">${medaille(partie.t, prochain.p)}<div><strong>Badge ${prochain.nom}</strong>${barre(prochain.n, prochain.but)}<small>${etatBadge(prochain)}</small></div></div>` : ''}
-  <div class="row">${suiv ? `<button class="go" data-q="${suiv.cle}">Quiz suivant : ${suiv.lettre ? 'tout en ' + suiv.lettre : M.THEMES[suiv.t].toLowerCase()}</button>` : ''}${partie.t ? `<button class="alt" data-re="${mieux || partie.n}">${mieux ? 'Monter en ' + M.NIVEAUX[mieux].toLowerCase() : 'Rejouer cette catégorie'}</button>` : ''}<button class="${suiv ? 'alt' : 'go'}" data-quit>Retour</button></div>
-  ${err.length ? `<h2>À retenir</h2><p>Ces questions reviendront demain dans vos révisions.</p><ul class="err">${err.map(q => `<li>${q.t === 'flag' ? img(q.fk) : ''}<div>${q.t === 'flag' ? '' : esc(q.titre || q.q)}<b>${esc(q.bon)}</b></div></li>`).join('')}</ul>` : ''}</div></div>`;
+  <div class="row">${suiv ? `<button class="go" data-q="${suiv.cle}">Quiz suivant : ${suiv.lettre ? 'tout en ' + suiv.lettre : M.THEMES[suiv.t].toLowerCase()}</button>` : ''}${partie.mode ? '<button class="alt" data-encore>Rejouer</button>' : partie.t && cle !== 'dev' ? `<button class="alt" data-re="${mieux || partie.n}">${mieux ? 'Monter en ' + M.NIVEAUX[mieux].toLowerCase() : 'Rejouer cette catégorie'}</button>` : ''}<button class="${suiv ? 'alt' : 'go'}" data-quit>Retour</button></div>
+  ${err.length ? `<h2>À retenir</h2><p>Ces questions reviendront demain dans vos révisions.</p><ul class="err">${err.map(q => `<li>${q.t === 'flag' ? img(q.fk) : ''}<div>${q.t === 'flag' ? '' : esc(q.titre || q.q)}<b>${esc(q.bon)}</b><div data-q-texte="${esc(q.q || '')}">${bulles(q)}</div></div></li>`).join('')}</ul>` : ''}</div></div>`;
   $.focus({ preventScroll: true }); scrollTo(0, 0);
 }
 
@@ -507,6 +610,13 @@ $.addEventListener('click', ev => {
   }
   else if (d.bo) utiliser(d.bo);
   else if ('serie' in d) { const j = M.jour(); if (M.sauvable(e, j) && M.depenser(e, j, M.BONUS.serie[0])) { e.r[j - 1] = 1; e.b.serie = Math.max(e.b.serie || 0, M.serie(e, j)); sauver(true); vue(); } }
+  else if (d.session) lancerMode('session', d.session); else if (d.chrono) lancerMode(d.chrono); else if ('dev' in d) lancerMode('dev', d.dev); else if ('encore' in d) partie.rejouer();
+  else if ('dvj' in d) jouerDevinette(); else if (d.info) informer(b);
+  else if ('coffre' in d) { const n = M.ouvrirCoffre(e, M.jour()); if (n) { sauver(true); vue(); son('fete'); fete(); } }
+  else if ('son' in d) { muet = !muet; ecrireLocal('quiz-muet', muet || null); b.outerHTML = boutonSon(); son('oui'); }
+  else if (d.mu) { const { sel } = partie, k = sel.indexOf(+d.mu); k < 0 ? sel.push(+d.mu) : sel.splice(k, 1); montrerSel(); }
+  else if (d.tu) { partie.sel.push(+d.tu); montrerSel(); } else if ('efface' in d) { partie.sel.pop(); montrerSel(); }
+  else if ('devind' in d) { const h = aides(); h.d = (h.d || 0) + 1; sauver(); montrerIndices(partie.c, h); }
   else if ('sig' in d) { (e.x ||= {})[partie.c.id] = 1; sauver(); b.outerHTML = '<p class="note">C\'est noté, cette question ne reviendra plus.</p>'; }
   else if (d.o) repondre(partie.c.o[d.o].ok, +d.o);
   else if (d.or) partie.rep || toucherOrdre(+d.or); else if (d.pg) toucherPaire('g', +d.pg); else if (d.pd) toucherPaire('d', +d.pd);
@@ -535,6 +645,7 @@ $.addEventListener('click', ev => {
   const s = ev.target.closest('#carte svg'); if (!s || partie?.rep) return;
   const r = s.getBoundingClientRect(), k = 1000 / r.width; deplacer(82 - (ev.clientY - r.top) * k * .36, (ev.clientX - r.left) * k * .36 - 180);
 });
+$.addEventListener('change', ev => { const { name, value } = ev.target; if (name === 'pn' || name === 'pq') { prefs[name === 'pn' ? 'n' : 'q'] = +value; ecrireLocal('quiz-prefs', prefs); if (location.hash === '#chrono') { chrono(); document.querySelector('[name=pn]:checked').focus(); } } });
 $.addEventListener('input', ev => { if (ev.target.id === 'cur') { partie.sel = +ev.target.value; montrerSel(); } });
 $.addEventListener('keydown', ev => {
   if (ev.target.id !== 'carte' || partie.rep) return; const f = { ArrowUp: [2, 0], ArrowDown: [-2, 0], ArrowLeft: [0, -2], ArrowRight: [0, 2] }[ev.key];

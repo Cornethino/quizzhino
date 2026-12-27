@@ -1,0 +1,169 @@
+# type|niveau|texte (ou indices séparés par ; pour « qui »)|réponse|autres réponses acceptées;…|indice|explication. Types : enigme, charade, emoji, qui. Toujours ajouter à la fin.
+enigme|1|Plus je sèche, plus je suis mouillée. Qui suis-je ?|La serviette|une serviette de bain;serviette de toilette|On me trouve dans la salle de bains|
+enigme|1|J'ai des dents, mais je ne mords jamais. Que suis-je ?|Le peigne|une scie;la scie;la fourchette;le râteau|Je passe dans vos cheveux|
+enigme|1|Qu'est-ce qui a un cou, mais pas de tête ?|La bouteille|une chemise;la chemise|On la débouche|
+enigme|1|Je monte et je descends sans jamais bouger. Que suis-je ?|L'escalier|la route;une côte|Je relie les étages|
+enigme|1|Qu'est-ce qui vous appartient, mais que les autres utilisent plus que vous ?|Le prénom|votre nom;nom;mon nom;mon prénom;votre prénom;ton nom;ton prénom|Vos parents l'ont choisi|
+enigme|1|J'ai quatre pieds, mais je ne marche pas. Que suis-je ?|La table|la chaise;le lit;un tabouret|On y mange|
+enigme|1|On me casse avant de m'utiliser. Que suis-je ?|L'œuf|une noix;les œufs|Je finis en omelette|
+enigme|1|Plus il y en a, moins on y voit. Qu'est-ce que c'est ?|Le brouillard|l'obscurité;le noir;la nuit;la brume|C'est de l'eau en suspension|
+enigme|1|J'ai un chapeau, mais pas de tête, et un pied, mais pas de chaussure. Que suis-je ?|Le champignon||On me cueille en automne|
+enigme|1|Qu'est-ce qui se trouve une fois dans la minute, deux fois dans le moment, mais jamais dans l'heure ?|La lettre M|m|Regardez l'orthographe des mots|
+enigme|1|J'ai des feuilles, mais je ne suis pas un arbre. Que suis-je ?|Le livre|un cahier;le cahier|On me lit|
+enigme|1|Qu'est-ce qui fait le tour de la maison sans bouger ?|Le mur|la clôture;la haie;les murs;la barrière;une palissade|Il la protège|
+enigme|1|Je n'ai qu'un œil, mais je ne vois rien. Que suis-je ?|L'aiguille|le cyclone;une aiguille à coudre|On m'enfile|
+enigme|1|Plus on m'en enlève, plus je deviens grand. Que suis-je ?|Le trou|un fossé|On me creuse|
+enigme|1|Qu'est-ce qui est plein de trous, mais retient l'eau ?|L'éponge|une éponge|Elle fait la vaisselle|
+enigme|2|Je parle toutes les langues sans jamais avoir appris. Que suis-je ?|L'écho||On me rencontre en montagne|
+enigme|2|Plus on en fait, plus on en laisse derrière soi. Qu'est-ce que c'est ?|Les pas|un pas;des traces;les empreintes;traces de pas|Ils se voient dans la neige|
+enigme|2|J'ai des villes sans maisons, des forêts sans arbres et des rivières sans eau. Que suis-je ?|La carte|une carte géographique;un plan;le plan;carte routière|On me déplie en voyage|
+enigme|2|Je commence la nuit et je termine le matin. Que suis-je ?|La lettre N|n|Regardez les mots, pas l'heure|
+enigme|2|On me donne, mais on doit me tenir. Que suis-je ?|La parole|une promesse;la promesse;ma parole|C'est un engagement|
+enigme|2|Si vous me nommez, vous me brisez. Que suis-je ?|Le silence||Chut|
+enigme|2|Je voyage dans le monde entier en restant dans mon coin. Que suis-je ?|Le timbre|un timbre-poste|Vous en gagnez dans ce jeu|
+enigme|2|Je suis léger comme une plume, mais personne ne peut me tenir plus de quelques minutes. Que suis-je ?|Le souffle|la respiration;ma respiration;la respiration;une haleine|Les plongeurs s'entraînent à me garder|
+enigme|2|Un train électrique roule vers le sud, le vent souffle vers le nord. Où va la fumée ?|Nulle part|il n'y en a pas;pas de fumée;aucune fumée;il n'y a pas de fumée|Relisez les premiers mots|Un train électrique ne fait pas de fumée.
+enigme|2|Le père de Marie a cinq filles : Lala, Lele, Lili, Lolo et… Comment s'appelle la cinquième ?|Marie||La réponse est dans la phrase|
+enigme|2|Qu'est-ce qui passe sous la porte sans l'ouvrir et à travers la vitre sans la casser ?|La lumière|un rayon de lumière;le soleil|Elle va très vite|
+enigme|2|J'ai deux aiguilles, mais je ne couds pas. Que suis-je ?|L'horloge|la montre;la pendule;le réveil;une montre|Je tourne toute la journée|
+enigme|2|Je suis toujours devant vous, mais vous ne pouvez pas me voir. Que suis-je ?|L'avenir|le futur;demain|Les voyantes prétendent me connaître|
+enigme|2|Je suis pris avant de vous être donné, et on me demande de sourire. Que suis-je ?|La photo|une photographie;la photographie;un selfie|Clic|
+enigme|3|Je vole sans ailes, je pleure sans yeux. Que suis-je ?|Le nuage|un nuage;les nuages|Je suis dans le ciel|
+enigme|3|Celui qui le fabrique n'en a pas besoin, celui qui l'achète ne l'utilise pas, celui qui l'utilise ne le sait pas. Qu'est-ce que c'est ?|Le cercueil|une tombe|Il est en bois|
+enigme|3|Je mange tout, je grandis en mangeant, mais je meurs si je bois. Que suis-je ?|Le feu|un incendie;une flamme|Je brûle|
+enigme|3|Deux pères et deux fils se partagent trois pommes. Chacun en a une entière. Combien sont-ils ?|Trois|3;ils sont trois;3 personnes|Pensez à trois générations|Un grand-père, son fils et son petit-fils.
+enigme|3|Le matin à quatre pattes, le midi sur deux, le soir sur trois. Qui est-ce ?|L'homme|l'être humain;un humain;l'humain|C'est l'énigme du Sphinx|Bébé à quatre pattes, puis debout, puis avec une canne.
+enigme|3|Je suis une sœur et j'ai une sœur. Elle me donne la vie, et je la lui donne à mon tour. Qui sommes-nous ?|Le jour et la nuit|la nuit et le jour|Elles se succèdent sans fin|C'est la seconde énigme du Sphinx. En grec, les deux mots sont féminins.
+enigme|3|Je suis né deux fois et je ne meurs qu'une fois. Je porte des plumes. Qui suis-je ?|L'oiseau|le poussin;la poule;un coq|L'œuf, puis…|
+enigme|3|Un nénuphar double de surface chaque jour et couvre l'étang en 30 jours. Quel jour en couvrait-il la moitié ?|29|le 29e jour;29e;vingt-neuf;29e jour;le 29e;jour 29|Pensez à la veille|
+enigme|3|Une brique pèse un kilo plus une demi-brique. Combien de kilos pèse la brique ?|2|deux;2 kilos;2 kg;deux kilos|La demi-brique pèse donc un kilo|
+enigme|4|Vous doublez le deuxième de la course. À quelle place êtes-vous ?|Deuxième|2e;second;2;seconde;la deuxième|Pas la première !|Vous prenez la place du deuxième.
+enigme|4|Une batte et une balle coûtent 1,10 €. La batte coûte 1 € de plus que la balle. Combien de centimes coûte la balle ?|5|5 centimes;cinq;0,05;cinq centimes|Ce n'est pas 10|1,05 € + 0,05 € = 1,10 €.
+enigme|4|Un escargot grimpe un mur de 10 m. Il monte de 3 m le jour et glisse de 2 m la nuit. En combien de jours atteint-il le sommet ?|8|huit;8 jours;huit jours|Le dernier jour, il ne glisse pas|Après 7 jours il est à 7 m, et il monte les 3 derniers mètres le huitième.
+enigme|4|Quel est le prochain nombre : 1, 11, 21, 1211, 111221… ?|312211||Lisez chaque nombre à voix haute|« Trois 1, deux 2, un 1 ». C'est la suite de Conway.
+enigme|4|Combien de fois peut-on soustraire 5 de 25 ?|Une fois|1;une;1 fois|Après, ce n'est plus 25|
+enigme|4|Un avion s'écrase pile sur la frontière de deux pays. Où enterre-t-on les survivants ?|Nulle part|on ne les enterre pas;on enterre pas les survivants|Relisez le dernier mot|On n'enterre pas les survivants.
+enigme|4|Une échelle de bateau a dix barreaux espacés de 30 cm. La marée monte de 60 cm. Combien de barreaux l'eau recouvre-t-elle ?|Aucun|zéro;0;aucun barreau|Où l'échelle est-elle accrochée ?|Le bateau monte avec la marée.
+enigme|4|Certains mois ont 31 jours, d'autres 30. Combien en ont 28 ?|12|tous;douze;tous les mois;les douze;les 12|Lisez bien : « en ont 28 »|Tous les mois ont au moins 28 jours.
+enigme|4|Un homme regarde un portrait : « Je n'ai ni frère ni sœur, mais le père de cet homme est le fils de mon père. » Qui est sur le portrait ?|Son fils|fils;le fils;mon fils|« Le fils de mon père », c'est lui-même|
+charade|1|Mon premier miaule. Mon second reçoit des fleurs ou du yaourt. Mon tout se porte sur la tête.|Le chapeau||Chat…|Chat, pot.
+charade|1|Mon premier est un petit légume vert et rond. Mon second s'entend. Mon tout vit dans l'eau.|Le poisson||Pois…|Pois, son.
+charade|1|Mon premier est un métal précieux. Mon second a des ailes et une auréole. Mon tout est un fruit.|L'orange||Or…|Or, ange.
+charade|1|Mon premier sert à cuire le pain. Mon second est la note entre ré et fa. Mon tout est un insecte travailleur.|La fourmi||Four…|Four, mi.
+charade|1|Mon premier est le contraire de dur. Mon second n'est ni « mon » ni « son ». Mon tout donne de la laine.|Le mouton||Mou…|Mou, ton.
+charade|1|Mon premier est un bus de voyage. Mon second est un meuble où l'on mange. Mon tout va à l'école.|Le cartable||Car…|Car, table.
+charade|1|Mon premier a une tête, deux bras et deux jambes. Mon second est le contraire de laid. Mon tout est un oiseau noir.|Le corbeau||Corps…|Corps, beau.
+charade|1|Mon premier est une céréale blanche. Mon second porte le sac à dos. Mon tout cache la fenêtre.|Le rideau||Riz…|Riz, dos.
+charade|1|Mon premier est le bruit d'un coup de feu. Mon second est l'arrière du pied. Mon tout couvre les jambes.|Le pantalon||Pan…|Pan, talon.
+charade|1|Mon premier est un légume qui pousse en tête. Mon second est la partie dure du pain. Mon tout est un plat alsacien.|La choucroute||Chou…|Chou, croûte.
+charade|2|Mon premier vit dans la terre. Mon second porte la fleur. Mon tout se ressent en haut d'une falaise.|Le vertige||Ver…|Ver, tige.
+charade|2|Mon premier est un cube à six faces. Mon second glisse sur la neige. Mon tout est une pluie énorme.|Le déluge||Dé…|Dé, luge.
+charade|2|Mon premier est une fête où l'on danse. Mon second vient du mouton. Mon tout est un géant des mers.|La baleine||Bal…|Bal, laine.
+charade|2|Mon premier est un endroit où pousse le blé. Mon second est une petite graine que l'on met dans le pesto. Mon tout pousse en automne dans les bois.|Le champignon||Champ…|Champ, pignon.
+charade|2|Mon premier est fait de raisin. Mon second est le contraire de doux, au goût. Mon tout assaisonne la salade.|Le vinaigre||Vin…|Vin, aigre.
+charade|2|Mon premier est célèbre quand elle est Eiffel. Mon deuxième est au milieu du visage. Mon troisième suit la note fa. Mon tout regarde le soleil.|Le tournesol||Tour…|Tour, nez, sol.
+charade|2|Mon premier est une petite étendue d'eau. Mon second est le contraire de tard. Mon tout enfonce les clous.|Le marteau||Mare…|Mare, tôt.
+charade|2|Mon premier se creuse. Mon second recouvre tout le corps. Mon tout est gardé par un berger.|Le troupeau||Trou…|Trou, peau.
+charade|2|Mon premier est le contraire de « sur ». Mon second se mange avec des baguettes. Mon tout aime le fromage.|La souris||Sous…|Sous, riz.
+charade|2|Mon premier est un rongeur. Mon second veut dire « parle » : il … Mon tout se croque avec du sel.|Le radis||Rat…|Rat, dit.
+charade|2|Mon premier est au bout de la jambe. Mon second n'est ni « mon » ni « son ». Mon tout marche sur le trottoir.|Le piéton||Pied…|Pied, ton.
+charade|3|Mon premier coule dans les veines. Mon second veut dire « attacher ». Mon tout fouille la forêt.|Le sanglier||Sang…|Sang, lier.
+charade|3|Mon premier vaut dix fois dix. Mon second est une pierre plate au sol. Mon tout se porte en été.|La sandale||Cent…|Cent, dalle.
+charade|3|Mon premier est un oiseau réputé voleur. Mon second se mange souvent en boîte. Mon tout est un serpent.|Le python||Pie…|Pie, thon.
+charade|3|Mon premier est un oiseau noir et blanc. Mon second est un organe près de l'estomac. Mon tout attaque les navires.|Le pirate||Pie…|Pie, rate.
+charade|3|Mon premier est un admirateur passionné. Mon second est un volume d'une série de livres. Mon tout hante les châteaux.|Le fantôme||Fan…|Fan, tome.
+charade|3|Mon premier coupe le bois. Mon second est une grande peur, familièrement. Mon tout sourit à Halloween.|La citrouille||Scie…|Scie, trouille.
+charade|3|Mon premier est un délit. Mon second demande le moment. Mon tout crache de la lave.|Le volcan||Vol…|Vol, quand.
+charade|3|Mon premier est une interjection pour appeler. Mon deuxième est une céréale. Mon troisième s'entend. Mon tout pique.|Le hérisson||Hé…|Hé, riz, son.
+charade|4|Mon premier est le contraire de la mort. Mon deuxième se boit au robinet. Mon troisième est le contraire de court. Mon tout se joue avec un archet.|Le violon||Vie…|Vie, eau, long.
+charade|4|Mon premier est la peinture ou la sculpture. Mon second sépare deux pièces. Mon tout protège le chevalier.|L'armure||Art…|Art, mur.
+charade|4|Mon premier s'interprète avec la voix. Mon second est la pièce la plus nombreuse aux échecs. Mon tout monte sur la première marche.|Le champion||Chant…|Chant, pion.
+charade|4|Mon premier est un félin. Mon second est un grand bassin où mouillent les navires. Mon tout, vous êtes en train d'en résoudre une.|La charade||Chat…|Chat, rade.
+charade|4|Mon premier est une note. Mon deuxième est la note qui suit ré. Mon troisième est un refus en anglais. Mon tout se joue avec des points.|Le domino|les dominos|Do…|Do, mi, no.
+charade|4|Mon premier a des bois sur la tête. Mon second tourne entre les mains du conducteur. Mon tout danse dans le vent.|Le cerf-volant||Cerf…|Cerf, volant.
+charade|4|Mon premier est le contraire de dur. Mon second veut dire « se fait attendre » : il … Mon tout monte au nez.|La moutarde||Mou…|Mou, tarde.
+emoji|1|🦁👑|Le Roi lion||Un dessin animé de Disney|
+emoji|1|❄️👸|La Reine des neiges|reine des neiges;Frozen|Libérée, délivrée|
+emoji|1|🕷️👨|Spider-Man|spiderman;l'homme-araignée|Un super-héros|
+emoji|1|🐟🔍|Le Monde de Nemo|Nemo;le monde de némo|Un film Pixar|
+emoji|1|🍎👸 7️⃣|Blanche-Neige|blanche neige et les sept nains;blanche neige|Un conte|
+emoji|1|🐷🐷🐷🐺|Les Trois Petits Cochons|les 3 petits cochons|Un conte|
+emoji|1|🐺👧🧺|Le Petit Chaperon rouge|le chaperon rouge;chaperon rouge|Un conte|
+emoji|1|🍒🎂|La cerise sur le gâteau|cerise sur le gâteau|Une expression|
+emoji|1|🦘🪃|L'Australie||Un pays|
+emoji|1|🍁🏒|Le Canada||Un pays|
+emoji|1|🗻🍣🎎|Le Japon||Un pays|
+emoji|2|🚢🧊💔|Titanic|le titanic|Un film de 1997|
+emoji|2|👽🚲🌕|E.T.|et;et l'extraterrestre|Un film de Spielberg|
+emoji|2|🐀👨‍🍳|Ratatouille||Un film Pixar à Paris|
+emoji|2|⚡👓🧙|Harry Potter||Un sorcier|
+emoji|2|🦖🏝️|Jurassic Park|jurassic world|Un film de Spielberg|
+emoji|2|👠🕛🎃|Cendrillon||Un conte|
+emoji|2|🥋🐼|Kung Fu Panda||Un film d'animation|
+emoji|2|🤥👃|Pinocchio||Un pantin|
+emoji|2|🦷🌊🦈|Les Dents de la mer|jaws|Un film de 1975|
+emoji|2|🐢🏁🐇|Le Lièvre et la Tortue|la tortue et le lièvre|Une fable|
+emoji|2|🍫⌚🏔️|La Suisse||Un pays|
+emoji|2|🌮🌵💀|Le Mexique||Un pays|
+emoji|2|🥕🥕🔥|Les carottes sont cuites||Une expression|
+emoji|3|👻🚫|SOS Fantômes|ghostbusters;s.o.s. fantômes|Un film de 1984|
+emoji|3|🏴‍☠️🌴|Pirates des Caraïbes||Une saga de cinéma|
+emoji|3|💍🌋|Le Seigneur des anneaux|seigneur des anneaux|Une trilogie|
+emoji|3|💊🔴🔵🕶️|Matrix|the matrix|Un film de 1999|
+emoji|3|🦍🏙️|King Kong||Un film de 1933, souvent refait|
+emoji|3|🐦‍⬛🧀🦊|Le Corbeau et le Renard|le renard et le corbeau|Une fable|
+emoji|3|🐜❄️🎶|La Cigale et la Fourmi|la fourmi et la cigale|Une fable|
+emoji|3|🧈💰🧈|Le beurre et l'argent du beurre|vouloir le beurre et l'argent du beurre|Une expression|
+emoji|3|🐘🏪🍽️|Un éléphant dans un magasin de porcelaine|éléphant dans un magasin de porcelaine|Une expression sur la maladresse|
+emoji|3|🪡🌾|Une aiguille dans une botte de foin|chercher une aiguille dans une botte de foin;aiguille dans une botte de foin|Une expression|
+emoji|3|⏰💰|Le temps, c'est de l'argent|le temps c est de l argent|Un proverbe|
+emoji|4|🐑🔇|Le Silence des agneaux|silence des agneaux|Un thriller de 1991|
+emoji|4|🐔🦷📅|Quand les poules auront des dents|les poules auront des dents|Autrement dit, jamais|
+emoji|4|🐱👅|Donner sa langue au chat|donner ma langue au chat;langue au chat|Pour les devinettes trop dures|
+emoji|4|🌍📅8️⃣0️⃣|Le Tour du monde en quatre-vingts jours|le tour du monde en 80 jours;tour du monde en 80 jours|Un roman de Jules Verne|
+emoji|4|🌊2️⃣0️⃣0️⃣0️⃣0️⃣|Vingt Mille Lieues sous les mers|20000 lieues sous les mers;20 000 lieues sous les mers|Un roman de Jules Verne|
+emoji|4|👴🌊🐟|Le Vieil Homme et la Mer||Un roman d'Hemingway|
+emoji|4|🚀🐕👦🌕|On a marché sur la Lune|objectif lune;tintin on a marché sur la lune|Une bande dessinée|
+emoji|4|🥚🥚🥚🧺|Mettre tous ses œufs dans le même panier|tous ses œufs dans le même panier;ne pas mettre tous ses œufs dans le même panier|Une expression sur la prudence|
+emoji|4|👑♟️📺|Le Jeu de la dame|the queen's gambit|Une série de 2020|
+emoji|4|🏠🃏|House of Cards|château de cartes;un château de cartes|Une série politique|
+qui|1|Je suis née en France;J'ai été montée pour une exposition en 1889;Je suis en fer;Je mesure 330 mètres et je brille à Paris|La tour Eiffel|tour eiffel||
+qui|1|Je vis en Chine;Je passe ma journée à manger;Je suis noir et blanc;J'adore le bambou|Le panda|panda géant||
+qui|1|Je suis un empereur français;Je suis né en Corse;J'ai gagné à Austerlitz;J'ai perdu à Waterloo|Napoléon|napoléon bonaparte;napoléon ier;bonaparte||
+qui|1|Je suis un petit garçon venu d'une autre planète;J'aime une rose;J'ai rencontré un renard;J'ai demandé qu'on me dessine un mouton|Le Petit Prince|petit prince||
+qui|1|J'ai été peinte en Italie;J'habite au Louvre;On m'a volée en 1911;Mon sourire est célèbre|La Joconde|mona lisa;joconde||
+qui|1|Je suis un reporter;J'ai une houppette;Je voyage avec un capitaine;Mon chien s'appelle Milou|Tintin|||
+qui|1|Je suis le plus grand de mon espèce sur terre;Je vis en Afrique;J'ai une langue bleu-noir;J'ai un très long cou|La girafe|||
+qui|1|J'ai été capitaine des Bleus;Je suis né à Marseille;J'ai marqué deux buts en finale en 1998;On m'appelle Zizou|Zinédine Zidane|zidane;zizou||
+qui|1|Je suis fait de lait;Je viens de Normandie;Je suis rond;Je suis vendu dans une boîte en bois|Le camembert|camembert||
+qui|1|Je suis une saison;Les jours raccourcissent avec moi;Je viens après l'été;Je fais tomber les feuilles|L'automne|automne||
+qui|2|Je suis une ville;Je suis bâtie sur plus de cent îles;J'ai un célèbre carnaval;On m'y promène en gondole|Venise|||
+qui|2|Je suis une scientifique;Je suis née à Varsovie;J'ai reçu deux prix Nobel;J'ai découvert le radium|Marie Curie|curie||
+qui|2|Je suis un peintre néerlandais;J'ai vécu à Arles;Je me suis blessé à l'oreille;J'ai peint des tournesols|Vincent van Gogh|van gogh||
+qui|2|Je suis un métal;Je suis liquide à température ambiante;Une planète porte mon nom;J'étais dans les thermomètres|Le mercure|mercure||
+qui|2|Je suis une reine;J'ai régné en Égypte;J'ai séduit César;On parle encore de mon nez|Cléopâtre|cléopâtre vii||
+qui|2|Je suis un pays;J'ai la forme d'une botte;Ma capitale est Rome;J'ai inventé la pizza|L'Italie|italie||
+qui|2|Je suis un détective;Un docteur raconte mes enquêtes;Je joue du violon;J'habite au 221B Baker Street|Sherlock Holmes|holmes||
+qui|2|Je suis un animal marin;J'ai trois cœurs;Je crache de l'encre;J'ai huit bras|La pieuvre|le poulpe;poulpe;pieuvre||
+qui|2|Je suis un jeu;On dit que je viens d'Inde;Je me joue à deux sur 64 cases;Je finis par un mat|Les échecs|échecs;le jeu d'échecs;jeu d'échecs||
+qui|2|Je suis un écrivain;J'ai été exilé à Guernesey;J'ai créé Quasimodo;J'ai créé Jean Valjean|Victor Hugo|hugo||
+qui|3|Je suis un compositeur;Je suis né à Bonn;Je suis devenu sourd;J'ai mis l'Ode à la joie dans ma neuvième symphonie|Beethoven|ludwig van beethoven||
+qui|3|Je suis un fleuve;Je prends ma source en Allemagne;Je traverse dix pays;Je passe à Vienne et à Budapest|Le Danube|danube||
+qui|3|Je suis un savant italien;J'ai observé les lunes de Jupiter;L'Église m'a condamné en 1633;« Et pourtant elle tourne »|Galilée|galileo galilei||
+qui|3|Je suis un organe;Je pèse environ un kilo et demi;Je sais me régénérer;Je produis la bile|Le foie|foie||
+qui|3|Je suis une ville détruite;Je dormais sous la cendre;On m'a redécouverte au XVIIIe siècle;Le Vésuve m'a ensevelie en 79|Pompéi|||
+qui|3|Je suis une femme;J'ai entendu des voix;J'ai libéré Orléans;On m'a brûlée à Rouen|Jeanne d'Arc|la pucelle d'orléans||
+qui|3|Je suis un mammifère;Je ponds des œufs;J'ai un bec de canard;Je vis en Australie|L'ornithorynque|ornithorynque||
+qui|3|Je suis une île;Je suis très loin de tout, dans le Pacifique;J'appartiens au Chili;Je suis gardée par de grandes statues|L'île de Pâques|île de pâques;rapa nui||
+qui|3|Je suis un joueur de tennis;J'ai aussi été chanteur;J'ai gagné à Paris en 1983;Mon tube s'appelle Saga Africa|Yannick Noah|noah||
+qui|3|Je suis un gaz;J'ai été découvert dans le Soleil;Je suis plus léger que l'air;Je rends la voix aiguë|L'hélium|hélium||
+qui|4|Je suis un mathématicien britannique;J'ai travaillé à Bletchley Park;J'ai aidé à percer Enigma;Un test d'intelligence des machines porte mon nom|Alan Turing|turing||
+qui|4|Je suis un pays;Je suis entièrement entouré par un seul autre;Mon altitude dépasse partout 1 400 mètres;Ma capitale est Maseru|Le Lesotho|lesotho||
+qui|4|Je suis une romancière;J'ai signé sous un nom d'homme;J'ai aimé Chopin;J'ai écrit La Mare au diable|George Sand|sand;aurore dupin||
+qui|4|Je suis un architecte;Je suis né en Catalogne;Un tramway m'a renversé en 1926;Ma basilique est toujours en chantier|Antoni Gaudí|gaudi;antonio gaudi||
+qui|4|Je suis un élément chimique;Je porte le nom d'un pays;C'est la Pologne;Marie Curie m'a découvert|Le polonium|polonium||
+qui|4|Je suis un explorateur norvégien;J'ai franchi le passage du Nord-Ouest;J'ai battu Scott;J'ai atteint le pôle Sud en 1911|Roald Amundsen|amundsen||
+qui|4|Je suis un désert;Je suis en Amérique du Sud;Je suis l'un des plus secs du monde;Mes nuits attirent les astronomes au Chili|L'Atacama|atacama;le désert d'atacama;désert d'atacama||
+qui|4|Je suis un philosophe grec;Je n'ai rien écrit;Platon m'a raconté;On m'a fait boire la ciguë|Socrate|||
+qui|4|Je suis une cinéaste;J'ai travaillé à la Nouvelle Vague;J'ai filmé des glaneurs;J'ai suivi Cléo de 5 à 7|Agnès Varda|varda||
+qui|4|Je suis un animal;Je vis dans l'eau douce du Mexique;Je peux faire repousser mes pattes;Je garde toute ma vie un visage de bébé|L'axolotl|axolotl||

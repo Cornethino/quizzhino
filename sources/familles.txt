@@ -1,0 +1,100 @@
+# catégorie|niveau|ce qu'ont en commun les bonnes réponses|bonnes;…|mauvaises;…|explication. Donne « cochez les bonnes réponses » et « trouvez l'intrus ». Toujours ajouter à la fin.
+hist|1|Rois de France|Louis XIV;François Ier;Henri IV;Philippe Auguste;Charles VII|Napoléon Bonaparte;Jules César;Victoria;Richelieu|
+hist|2|Présidents de la Ve République|Georges Pompidou;Valéry Giscard d'Estaing;Jacques Chirac;François Mitterrand;François Hollande|Jean Jaurès;Léon Blum;Adolphe Thiers;Vincent Auriol|
+hist|3|Batailles gagnées par Napoléon|Austerlitz;Iéna;Wagram;Friedland;Marengo|Waterloo;Trafalgar;Leipzig;Valmy|Valmy date de 1792, avant Napoléon.
+hist|4|Pays membres du pacte de Varsovie en 1955|Pologne;Hongrie;Roumanie;Bulgarie;Tchécoslovaquie|Yougoslavie;Autriche;Finlande;Grèce|La Yougoslavie de Tito est restée hors des deux blocs.
+geo|1|Capitales d'Europe|Lisbonne;Vienne;Varsovie;Oslo;Athènes|Barcelone;Milan;Istanbul;Genève|
+geo|2|Mers et océans|La Baltique;L'Adriatique;L'Arctique;La mer Égée;La mer de Corail|Le Titicaca;Le Victoria;Le Danube;Le Baïkal|Le Titicaca, le Victoria et le Baïkal sont des lacs.
+geo|3|Pays sans accès à la mer|Mongolie;Bolivie;Suisse;Népal;Tchad|Uruguay;Bulgarie;Cambodge;Kenya|
+geo|4|Pays traversés par l'équateur|Équateur;Gabon;Kenya;Indonésie;Ouganda|Pérou;Nigeria;Malaisie;Cameroun|
+monde|1|Villes d'Italie|Naples;Turin;Florence;Bologne;Venise|Séville;Porto;Nice;Split|
+monde|2|Villes des États-Unis|Seattle;Denver;Houston;Boston;Atlanta|Toronto;Vancouver;Montréal;Sydney|
+monde|3|Villes d'Allemagne|Leipzig;Dresde;Brême;Stuttgart;Dortmund|Salzbourg;Bâle;Anvers;Innsbruck|
+monde|4|Anciennes capitales|Kyoto;Rio de Janeiro;Bonn;Saint-Pétersbourg;Lagos|Sydney;Miami;Marseille;Shanghai|
+fr|1|Départements bretons|Finistère;Morbihan;Côtes-d'Armor;Ille-et-Vilaine|Vendée;Calvados;Manche;Charente-Maritime|La Bretagne compte quatre départements.
+fr|2|Fleuves français|La Loire;La Garonne;Le Rhône;La Seine;La Charente|La Marne;L'Allier;Le Lot;L'Oise|Les quatre autres sont des rivières : elles se jettent dans un cours d'eau.
+fr|3|Villes traversées par la Loire|Nantes;Tours;Orléans;Saumur;Blois|Angers;Bourges;Le Mans;Limoges|Angers est sur la Maine, tout près de la Loire.
+fr|4|Préfectures|Privas;Mende;Foix;Digne-les-Bains;Vesoul|Reims;Le Havre;Brest;Bayonne|
+mon|1|Monuments de Paris|L'Arc de Triomphe;Le Sacré-Cœur;La tour Eiffel;Le Panthéon;Les Invalides|Le Colisée;La Sagrada Familia;Big Ben;Le pont du Gard|
+mon|2|Châteaux de la Loire|Chambord;Chenonceau;Amboise;Azay-le-Rideau;Villandry|Versailles;Vaux-le-Vicomte;Fontainebleau;Chantilly|
+mon|3|Merveilles du monde antique|Le colosse de Rhodes;Le phare d'Alexandrie;Les jardins de Babylone;Le temple d'Artémis;La pyramide de Khéops|Le Parthénon;Le Colisée;Pétra;Stonehenge|
+sci|1|Planètes du système solaire|Mars;Vénus;Neptune;Saturne;Mercure|La Lune;Titan;Le Soleil;Pluton|Pluton est une planète naine depuis 2006.
+sci|2|Métaux|Le fer;Le cuivre;L'aluminium;Le zinc;Le mercure|Le carbone;L'hélium;Le soufre;L'iode|Le mercure est un métal liquide à température ambiante.
+sci|3|Gaz nobles|Hélium;Néon;Argon;Krypton;Xénon|Hydrogène;Azote;Chlore;Oxygène|
+sci|4|Unités du Système international|Le pascal;Le newton;Le joule;Le tesla;Le becquerel|Le bar;La calorie;Le gauss;Le nœud|
+corps|1|Os du corps humain|Le fémur;Le tibia;L'humérus;Le radius;Le péroné|Le biceps;Le foie;Le tympan;Le quadriceps|
+corps|2|Muscles|Le deltoïde;Le triceps;Le trapèze;Le diaphragme;Le cœur|Le cubitus;Le pancréas;La rotule;La clavicule|
+corps|3|Os de la main et du poignet|Scaphoïde;Trapèze;Pisiforme;Hamatum;Métacarpiens|Astragale;Calcanéum;Rotule;Métatarsiens|
+ani|1|Mammifères|Le dauphin;La chauve-souris;La baleine;Le hérisson;L'ornithorynque|Le requin;Le manchot;La tortue;Le crocodile|
+ani|2|Oiseaux qui ne volent pas|L'autruche;Le manchot;Le kiwi;L'émeu;Le nandou|Le pélican;Le flamant rose;Le cygne;Le macareux|
+ani|3|Marsupiaux|Le koala;Le wombat;Le diable de Tasmanie;L'opossum;Le quokka|Le castor;L'ornithorynque;La loutre;Le dingo|
+nat|1|Arbres à feuilles qui tombent en hiver|Le chêne;Le hêtre;L'érable;Le bouleau;Le mélèze|Le sapin;Le houx;L'olivier;Le cèdre|Le mélèze est un conifère qui perd ses aiguilles.
+nat|2|Champignons comestibles|La girolle;Le cèpe de Bordeaux;La morille cuite;Le pied-de-mouton;La trompette-de-la-mort|L'amanite phalloïde;L'amanite tue-mouches;La galère marginée;Le bolet de Satan|Ne cueillez jamais un champignon sans avis d'un expert.
+gas|1|Fromages français|Le roquefort;Le camembert;Le reblochon;Le munster;Le cantal|Le gouda;La mozzarella;Le cheddar;La feta|
+gas|2|Pâtes italiennes|Les farfalles;Les pennes;Les linguines;Les orecchiettes;Les fusillis|Le risotto;La polenta;La focaccia;La burrata|
+gas|3|Sauces à base de jaunes d'œufs|Hollandaise;Béarnaise;Mayonnaise;Choron;Mousseline|Béchamel;Bolognaise;Soubise;Vinaigrette|
+art|1|Peintres|Claude Monet;Pablo Picasso;Salvador Dalí;Frida Kahlo;Paul Cézanne|Auguste Rodin;Camille Claudel;Gustave Eiffel;Antoni Gaudí|
+art|2|Peintres impressionnistes|Claude Monet;Auguste Renoir;Alfred Sisley;Berthe Morisot;Camille Pissarro|Eugène Delacroix;Pablo Picasso;René Magritte;Jacques-Louis David|
+art|3|Tableaux exposés au Louvre|La Joconde;Le Radeau de la Méduse;La Liberté guidant le peuple;Le Sacre de Napoléon;La Dentellière|Guernica;La Nuit étoilée;La Jeune Fille à la perle;Olympia|
+lit|1|Romans de Victor Hugo|Les Misérables;Notre-Dame de Paris;Quatrevingt-treize;Les Travailleurs de la mer;L'Homme qui rit|Germinal;Le Rouge et le Noir;Madame Bovary;Le Père Goriot|
+lit|2|Romans d'Émile Zola|Germinal;L'Assommoir;Nana;Au Bonheur des Dames;La Bête humaine|Bel-Ami;Les Misérables;La Peau de chagrin;Salammbô|
+lit|3|Français prix Nobel de littérature|Albert Camus;Annie Ernaux;Patrick Modiano;François Mauriac;André Gide|Marguerite Duras;Marcel Proust;Émile Zola;Michel Houellebecq|
+lang|1|Mots féminins|Horloge;Orthographe;Oasis;Échappatoire;Espèce|Pétale;Tentacule;Haltère;Astérisque|
+lang|2|Mots écrits sans faute|Accueil;Parmi;Hormis;Langage;Dilemme|Language;Acceuil;Parmis;Dilemne|
+lang|3|Mots venus de l'arabe|Alcool;Algèbre;Sirop;Zéro;Hasard|Fenêtre;Samovar;Kayak;Robot|
+cin|1|Films d'animation Pixar|Toy Story;Ratatouille;Le Monde de Nemo;Vice-versa;Là-haut|Shrek;La Reine des neiges;Moi, moche et méchant;L'Âge de glace|
+cin|2|Films de Steven Spielberg|Les Dents de la mer;Jurassic Park;E.T.;La Liste de Schindler;Minority Report|Titanic;Alien;Le Parrain;Pulp Fiction|
+cin|3|Films de Quentin Tarantino|Jackie Brown;Kill Bill;Reservoir Dogs;Django Unchained;Les Huit Salopards|Snatch;Fight Club;Casino;Heat|
+ser|1|Personnages de Friends|Ross;Monica;Chandler;Phoebe;Joey|Barney;Sheldon;Dwight;Lily|
+ser|2|Familles de Game of Thrones|Stark;Lannister;Targaryen;Baratheon;Tyrell|Soprano;Corleone;Shelby;Bridgerton|
+mus|1|Membres des Beatles|John Lennon;Paul McCartney;George Harrison;Ringo Starr|Mick Jagger;Freddie Mercury;David Bowie;Keith Richards|
+mus|2|Instruments à cordes|Le violon;La harpe;Le luth;La contrebasse;Le banjo|Le hautbois;Le basson;Le xylophone;Le cor|
+mus|3|Opéras de Verdi|Aïda;Rigoletto;La Traviata;Nabucco;Falstaff|Carmen;Tosca;La Bohème;Turandot|
+spo|1|Sports qui se jouent avec un ballon|Le handball;Le volley-ball;Le rugby;Le basket-ball;Le water-polo|Le hockey sur glace;Le badminton;L'escrime;Le golf|Le hockey se joue avec un palet, le badminton avec un volant.
+spo|2|Arts martiaux|Le judo;L'aïkido;Le karaté;Le taekwondo;Le kendo|Le curling;Le squash;Le polo;Le skeleton|
+spo|3|Vainqueurs du Tour de France|Bernard Hinault;Laurent Fignon;Tadej Pogačar;Miguel Indurain;Louison Bobet|Raymond Poulidor;Richard Virenque;Thibaut Pinot;Julian Alaphilippe|
+foot|1|Champions du monde 1998 avec la France|Zinédine Zidane;Didier Deschamps;Thierry Henry;Lilian Thuram;Fabien Barthez|Michel Platini;Karim Benzema;Éric Cantona;Antoine Griezmann|
+foot|2|Pays qui ont gagné la Coupe du monde masculine|Uruguay;Angleterre;Espagne;Italie;Argentine|Pays-Bas;Portugal;Belgique;Croatie|
+foot|3|Clubs vainqueurs de la Ligue des champions ou de la Coupe des champions|Nottingham Forest;Étoile rouge de Belgrade;Porto;Celtic Glasgow;Marseille|Valence;Atlético de Madrid;Lyon;Naples|
+ten|1|Tournois du Grand Chelem|Wimbledon;Roland-Garros;L'US Open;L'Open d'Australie|Le Masters de Paris;La Coupe Davis;Le tournoi de Rome;Indian Wells|
+ten|2|Français vainqueurs d'un Grand Chelem en simple|Yannick Noah;Amélie Mauresmo;Marion Bartoli;Mary Pierce;Suzanne Lenglen|Jo-Wilfried Tsonga;Gaël Monfils;Henri Leconte;Richard Gasquet|
+jo|1|Villes qui ont accueilli les Jeux d'été|Paris;Londres;Tokyo;Athènes;Rio de Janeiro|Albertville;Turin;Vancouver;Lillehammer|
+jo|2|Sports des Jeux d'hiver|Le biathlon;Le curling;Le bobsleigh;Le hockey sur glace;La luge|Le badminton;L'aviron;Le judo;Le triathlon|
+bd|1|Héros de bande dessinée belge ou française|Tintin;Astérix;Spirou;Lucky Luke;Gaston Lagaffe|Batman;Son Goku;Popeye;Naruto|
+bd|2|Habitants du village d'Astérix|Assurancetourix;Panoramix;Abraracourcix;Cétautomatix;Bonemine|Milou;Capitaine Haddock;Rantanplan;Gargamel|
+bd|3|Super-héros de l'éditeur DC Comics|Batman;Wonder Woman;Superman;Flash;Aquaman|Spider-Man;Iron Man;Wolverine;Hulk|
+jeu|1|Pièces du jeu d'échecs|Le fou;La tour;Le cavalier;La dame;Le pion|Le valet;Le joker;La flèche;Le général|
+jeu|2|Personnages de Nintendo|Mario;Link;Donkey Kong;Kirby;Samus|Sonic;Lara Croft;Crash Bandicoot;Pac-Man|
+inf|1|Navigateurs web|Firefox;Chrome;Safari;Edge;Opera|Excel;Android;Photoshop;Gmail|
+inf|2|Langages de programmation|Python;Java;Ruby;C++;Rust|Linux;Wi-Fi;Bluetooth;Firefox|
+auto|1|Constructeurs automobiles français|Renault;Peugeot;Citroën;Alpine;DS|Fiat;Seat;Opel;Škoda|
+auto|2|Constructeurs automobiles japonais|Toyota;Mazda;Subaru;Honda;Suzuki|Hyundai;Kia;Volvo;Dacia|Hyundai et Kia sont coréens.
+myt|1|Dieux grecs|Zeus;Athéna;Poséidon;Hermès;Apollon|Jupiter;Thor;Anubis;Neptune|Jupiter et Neptune sont des dieux romains.
+myt|2|Dieux égyptiens|Anubis;Osiris;Isis;Horus;Rê|Hadès;Odin;Baal;Loki|
+myt|3|Travaux d'Hercule|Le lion de Némée;L'hydre de Lerne;Les écuries d'Augias;Les pommes des Hespérides;Capturer Cerbère|Tuer Méduse;Tuer le Minotaure;La Toison d'or;Le cheval de Troie|
+mode|1|Marques de luxe françaises|Chanel;Dior;Hermès;Louis Vuitton;Givenchy|Prada;Gucci;Versace;Burberry|
+mode|2|Types de chaussures|Le mocassin;L'escarpin;Le derby;L'espadrille;La mule|Le cardigan;Le trench;Le béret;Le jabot|
+cul|1|Couleurs de l'arc-en-ciel|Indigo;Violet;Orange;Jaune;Vert|Marron;Rose;Gris;Beige|
+cul|2|Péchés capitaux|L'orgueil;L'avarice;La paresse;L'envie;La colère|Le mensonge;La lâcheté;Le vol;La trahison|
+cul|3|Langues officielles de l'ONU|L'arabe;Le chinois;Le russe;L'espagnol;Le français|L'allemand;Le japonais;Le portugais;L'hindi|La sixième est l'anglais.
+civ|1|Empereurs romains|Néron;Auguste;Caligula;Trajan;Hadrien|Jules César;Hannibal;Périclès;Spartacus|Jules César a été dictateur, jamais empereur.
+civ|2|Civilisations précolombiennes|Les Mayas;Les Incas;Les Aztèques;Les Olmèques;Les Toltèques|Les Étrusques;Les Phéniciens;Les Sumériens;Les Khmers|
+mys|1|Créatures légendaires|La licorne;Le phénix;Le basilic;La chimère;Le kraken|L'okapi;Le narval;L'axolotl;Le tamanoir|
+mys|2|Lieux d'apparitions ou de disparitions mystérieuses|Le triangle des Bermudes;Le Loch Ness;Roswell;Le col Dyatlov;L'île Roanoke|Le lac Léman;Le mont Ventoux;Le canal de Suez;Le col du Galibier|
+jap|1|Spécialités japonaises|Les sushis;Les ramens;Les yakitoris;Les mochis;Les tempuras|Le kimchi;Le pho;Les nems;Le pad thaï|
+jap|2|Villes du Japon|Osaka;Sapporo;Hiroshima;Nagoya;Fukuoka|Séoul;Busan;Taipei;Shenzhen|
+div|1|Choses inventées avant 1900|Le téléphone;L'ampoule électrique;Le vélo;La photographie;Le cinéma|La télévision;Le stylo à bille;Le four à micro-ondes;La fermeture velcro|
+div|2|Phobies réelles|Arachnophobie;Claustrophobie;Agoraphobie;Acrophobie;Trypophobie|Chaussettophobie;Lundiphobie;Bricolophobie;Vacançophobie|
+div|3|Collectionneurs|Le philatéliste;Le numismate;Le tyrosémiophile;Le placomusophile;Le cartophile|Le spéléologue;Le mycologue;Le taxidermiste;L'œnologue|Le tyrosémiophile collectionne les étiquettes de fromage.
+eni|1|Nombres pairs|18;46;70;104;112|27;33;81;95|
+eni|2|Nombres premiers|7;13;23;31;47|21;27;39;51|51 = 3 × 17.
+eni|3|Carrés parfaits|144;169;225;289;324|150;200;250;300|
+boi|1|Boissons sans alcool|La limonade;Le thé glacé;Le diabolo;L'orgeat;Le lassi|Le cidre;Le saké;Le porto;Le mojito|
+boi|2|Cépages|Merlot;Chardonnay;Syrah;Pinot noir;Gamay|Sancerre;Chablis;Pomerol;Sauternes|Les autres sont des appellations.
+esp|1|Astronautes ou cosmonautes|Thomas Pesquet;Neil Armstrong;Youri Gagarine;Claudie Haigneré;Buzz Aldrin|Galilée;Hubert Reeves;Albert Einstein;Isaac Newton|
+esp|2|Lunes de Jupiter|Io;Europe;Ganymède;Callisto|Titan;Phobos;Triton;Encelade|
+esp|3|Sondes ou robots envoyés sur Mars|Curiosity;Opportunity;Perseverance;Spirit;InSight|Rosetta;Cassini;Huygens;Voyager 1|
+pir|1|Navigateurs et explorateurs|Christophe Colomb;Vasco de Gama;Magellan;Jacques Cartier;James Cook|Galilée;Gutenberg;Mozart;Vauban|
+pir|2|Pirates ou corsaires ayant existé|Barbe Noire;Anne Bonny;Surcouf;Henry Morgan;Mary Read|Jack Sparrow;Capitaine Crochet;Long John Silver;Rackham le Rouge|Rackham le Rouge est inspiré d'un vrai pirate, Jack Rackham.
+enq|1|Détectives de fiction|Sherlock Holmes;Hercule Poirot;Miss Marple;Columbo;Maigret|James Bond;Arsène Lupin;Fantômas;Moriarty|
+enq|2|Services de renseignement|La CIA;Le MI6;La DGSE;Le Mossad;Le KGB|L'OTAN;L'UNESCO;L'OMS;La FIFA|

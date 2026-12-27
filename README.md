@@ -1,6 +1,6 @@
 # Quiz du jour
 
-Jeu de quiz de culture générale en français : sept quiz par jour, quarante catégories, un tour du monde en montgolfière et une ligue entre amis. Le site s'installe sur téléphone et fonctionne hors connexion.
+Jeu de quiz de culture générale en français : sept quiz par jour, quarante et une catégories, un tour du monde en montgolfière et une ligue entre amis. Le site s'installe sur téléphone et fonctionne hors connexion.
 
 ## Organisation
 
@@ -31,6 +31,7 @@ Les gains sont écrits à deux endroits : `GAINS` dans `public/moteur.js` et `km
 Modifier les fichiers de `sources/` (toujours ajouter à la fin, car l'ordre donne l'identifiant de chaque question), puis lancer `python3 sources/build.py sources/countries.json`.
 
 - `nouvelles.txt`, `ordres.txt` et `paires.txt` : questions à choix, listes à remettre dans l'ordre et paires à relier, une par ligne.
+- `familles.txt` : listes de bonnes et de mauvaises réponses, pour cocher ou trouver l'intrus. `devinettes.txt` : énigmes, charades, emojis et « Qui suis-je ? ».
 - `triviales.txt` et `exclues.txt` : questions retirées, car trop faciles ou douteuses. `deplacees.txt` : questions rangées dans une autre catégorie.
 - Les formats vrai ou faux, réponse à écrire et année à estimer sont tirés automatiquement des questions à choix par `question` dans `public/moteur.js`. La part de chaque niveau dans un quiz se règle avec `MELANGE`.
 
