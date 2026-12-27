@@ -16,8 +16,8 @@ create table if not exists public.progres (
 create table if not exists public.profils (
   id uuid primary key references auth.users (id) on delete cascade,
   pseudo text not null check (char_length(pseudo) between 1 and 20),
-  ballon smallint not null default 0 check (ballon between 0 and 5),
-  badges smallint not null default 0 check (badges between 0 and 27)
+  ballon smallint not null default 0,
+  badges smallint not null default 0
 );
 create table if not exists public.ligues (
   code text primary key check (code ~ '^[A-HJ-NP-Z2-9]{6}$'),
@@ -39,13 +39,87 @@ create table if not exists public.parties (
 );
 create index if not exists parties_jour on public.parties (joueur, jour);
 
+-- Ajouts à la ligue. Les colonnes et les tables existantes sont conservées.
+alter table public.profils drop constraint if exists profils_ballon_check, drop constraint if exists profils_badges_check;
+alter table public.profils add constraint profils_ballon_check check (ballon between 0 and 60), add constraint profils_badges_check check (badges between 0 and 200);
+alter table public.profils add column if not exists deco jsonb not null default '{}' check (octet_length(deco::text) < 300); -- équipement du ballon, grade, série
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'membres' and column_name = 'depuis') then
+    alter table public.membres add column depuis timestamptz not null default clock_timestamp();
+    update public.membres m set depuis = l.cree from public.ligues l where l.code = m.code;
+  end if;
+end $$;
+create table if not exists public.exclus (
+  code text not null references public.ligues (code) on delete cascade,
+  joueur uuid not null references public.profils (id) on delete cascade,
+  primary key (code, joueur)
+);
+create index if not exists exclus_joueur on public.exclus (joueur);
+-- Défi : les mêmes questions pour un ami (cible) ou pour toute la ligue (cible vide).
+create table if not exists public.defis (
+  id uuid primary key default gen_random_uuid(),
+  code text not null references public.ligues (code) on delete cascade,
+  auteur uuid not null references public.profils (id) on delete cascade,
+  cible uuid references public.profils (id) on delete cascade,
+  theme text not null check (theme ~ '^[a-z]{2,10}$'),
+  niveau smallint not null check (niveau between 1 and 4),
+  graine text not null check (graine ~ '^[a-z0-9]{1,30}$'),
+  questions jsonb not null check (jsonb_typeof(questions) = 'array' and octet_length(questions::text) < 1000),
+  cree timestamptz not null default clock_timestamp()
+);
+create index if not exists defis_code on public.defis (code, cree);
+create index if not exists defis_auteur on public.defis (auteur);
+create index if not exists defis_cible on public.defis (cible);
+create table if not exists public.resultats (
+  defi uuid not null references public.defis (id) on delete cascade,
+  joueur uuid not null references public.profils (id) on delete cascade,
+  bonnes smallint not null, duree int not null, -- durée en millisecondes
+  cree timestamptz not null default clock_timestamp(),
+  primary key (defi, joueur)
+);
+create index if not exists resultats_joueur on public.resultats (joueur);
+-- Épreuve du jour : dix questions identiques pour tout le monde, un seul essai.
+create table if not exists public.epreuves (
+  joueur uuid not null references public.profils (id) on delete cascade,
+  jour int not null, bonnes smallint not null, duree int not null,
+  primary key (joueur, jour)
+);
+-- Petits mots tout faits : seul leur numéro circule, aucun texte libre.
+create table if not exists public.mots (
+  id bigint generated always as identity primary key,
+  code text not null references public.ligues (code) on delete cascade,
+  joueur uuid not null references public.profils (id) on delete cascade,
+  cible uuid references public.profils (id) on delete cascade,
+  mot smallint not null check (mot between 0 and 99),
+  cree timestamptz not null default clock_timestamp()
+);
+create index if not exists mots_code on public.mots (code, cree);
+create index if not exists mots_joueur on public.mots (joueur);
+create index if not exists mots_cible on public.mots (cible);
+-- Classements des semaines closes, gardés après l'effacement des parties.
+create table if not exists public.palmares (
+  code text not null references public.ligues (code) on delete cascade,
+  semaine int not null,
+  joueur uuid not null references public.profils (id) on delete cascade,
+  km int not null, rang smallint not null,
+  primary key (code, semaine, joueur)
+);
+create index if not exists palmares_joueur on public.palmares (joueur);
+
 -- ---- Droits : tout est fermé, sauf la progression de chacun ----
 alter table public.progres enable row level security;
 alter table public.profils enable row level security;
 alter table public.ligues enable row level security;
 alter table public.membres enable row level security;
 alter table public.parties enable row level security;
-revoke all on public.progres, public.profils, public.ligues, public.membres, public.parties from public, anon, authenticated;
+alter table public.exclus enable row level security;
+alter table public.defis enable row level security;
+alter table public.resultats enable row level security;
+alter table public.epreuves enable row level security;
+alter table public.mots enable row level security;
+alter table public.palmares enable row level security;
+revoke all on public.progres, public.profils, public.ligues, public.membres, public.parties, public.exclus, public.defis, public.resultats,
+  public.epreuves, public.mots, public.palmares from public, anon, authenticated;
 grant select, insert, update on public.progres to authenticated;
 drop policy if exists "chacun la sienne" on public.progres;
 create policy "chacun la sienne" on public.progres for all to authenticated
@@ -124,6 +198,7 @@ begin
   perform 1 from public.ligues l where l.code = c for update;
   if not found then raise exception 'ligue_inconnue'; end if;
   if exists (select 1 from public.membres m where m.code = c and m.joueur = moi) then return; end if;
+  if exists (select 1 from public.exclus x where x.code = c and x.joueur = moi) then raise exception 'exclu'; end if;
   if (select count(*) from public.membres m where m.code = c) >= 50 then raise exception 'ligue_pleine'; end if;
   if (select count(*) from public.membres m where m.joueur = moi) >= 10 then raise exception 'trop_de_ligues'; end if;
   insert into public.membres (code, joueur) values (c, moi);
@@ -158,11 +233,136 @@ begin
     jours as (select p.joueur, p.jour, least(3000, sum(p.km)) km from public.parties p
       where p.jour between (semaine - 1) * 7 + 4 and semaine * 7 + 10 and (p.joueur = moi or p.joueur in (select v.joueur from vus v)) group by 1, 2),
     scores as (select j.joueur, sum(j.km) filter (where j.jour >= semaine * 7 + 4) s0, sum(j.km) filter (where j.jour < semaine * 7 + 4) s1 from jours j group by 1)
-    select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'p', p.pseudo, 'b', p.ballon, 'n', p.badges,
+    select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'p', p.pseudo, 'b', p.ballon, 'n', p.badges, 'a', p.deco,
       'l', coalesce(v.l, '[]'), 'c', coalesce(v.c, '{}'),
       's', jsonb_build_object(semaine::text, coalesce(s.s0, 0), (semaine - 1)::text, coalesce(s.s1, 0)))), '[]')
     from public.profils p left join vus v on v.joueur = p.id left join scores s on s.joueur = p.id
     where p.id = moi or v.joueur is not null);
+end $$;
+
+create or replace function public.exiger_membre(c text) returns uuid language plpgsql stable security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin
+  if not exists (select 1 from public.membres m where m.code = c and m.joueur = moi) then raise exception 'ligue_inconnue'; end if;
+  return moi;
+end $$;
+
+-- Le chef est le plus ancien membre encore présent.
+create or replace function public.chef_ligue(c text) returns uuid language sql stable set search_path = '' as $$
+  select m.joueur from public.membres m where m.code = c order by m.depuis, m.joueur limit 1 $$;
+
+-- Ce que les amis voient du joueur : équipement du ballon (couleurs comprises), grade et série de jours. Uniquement de petits nombres.
+create or replace function public.equiper(deco jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin
+  update public.profils p set deco = coalesce((select jsonb_object_agg(k, greatest(0, least(99999, (equiper.deco ->> k)::numeric::int)))
+    from unnest(array['t', 'n', 'd', 'c', 'g', 's']) k where jsonb_typeof(equiper.deco -> k) = 'number' and abs((equiper.deco ->> k)::numeric) < 1e9), '{}') where p.id = moi;
+end $$;
+
+create or replace function public.renommer_ligue(code text, nom text) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; n text := left(btrim(regexp_replace(nom, '\s+', ' ', 'g')), 30);
+begin
+  if public.chef_ligue(c) <> moi then raise exception 'reserve_au_chef'; end if;
+  if coalesce(n, '') = '' then raise exception 'nom_vide'; end if;
+  update public.ligues l set nom = n where l.code = c;
+end $$;
+
+create or replace function public.exclure_membre(code text, joueur uuid) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; j uuid := joueur;
+begin
+  if public.chef_ligue(c) <> moi or j = moi then raise exception 'reserve_au_chef'; end if;
+  delete from public.membres m where m.code = c and m.joueur = j;
+  if found then insert into public.exclus (code, joueur) values (c, j) on conflict do nothing; end if;
+end $$;
+
+create or replace function public.lancer_defi(code text, cible uuid, theme text, niveau int, graine text, questions jsonb) returns uuid language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; k uuid := cible; r uuid;
+begin
+  if jsonb_typeof(questions) is distinct from 'array' or jsonb_array_length(questions) <> 10
+    or exists (select 1 from jsonb_array_elements(questions) q where jsonb_typeof(q) <> 'string' or q #>> '{}' !~ '^[A-Za-z0-9_-]{1,40}$') then raise exception 'defi_invalide'; end if;
+  if k = moi or k is not null and not exists (select 1 from public.membres m where m.code = c and m.joueur = k) then raise exception 'defi_invalide'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(moi::text, 1));
+  if (select count(*) from public.defis d where d.auteur = moi and d.cree > now() - interval '1 day') >= 20 then raise exception 'trop_de_defis'; end if;
+  insert into public.defis (code, auteur, cible, theme, niveau, graine, questions) values (c, moi, k, theme, niveau, graine, questions) returning id into r;
+  delete from public.defis d where d.code = c and d.cree < now() - interval '60 days';
+  return r;
+end $$;
+
+create or replace function public.compter_bonnes(reponses jsonb) returns int language plpgsql immutable set search_path = '' as $$
+begin
+  if jsonb_typeof(reponses) is distinct from 'array' or jsonb_array_length(reponses) <> 10 then raise exception 'reponses_invalides'; end if;
+  return (select count(*) from jsonb_array_elements(reponses) r where r = '1'::jsonb);
+end $$;
+
+-- Un défi se joue une seule fois, dans les sept jours.
+create or replace function public.repondre_defi(defi uuid, reponses jsonb, duree int) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur(); d public.defis;
+begin
+  select * into d from public.defis x where x.id = defi;
+  if not found or d.cree < now() - interval '7 days' or (d.cible is not null and moi not in (d.auteur, d.cible))
+    or not exists (select 1 from public.membres m where m.code = d.code and m.joueur = moi) then raise exception 'defi_ferme'; end if;
+  insert into public.resultats (defi, joueur, bonnes, duree) values (d.id, moi, public.compter_bonnes(reponses), greatest(1000, least(3600000, coalesce(duree, 3600000)))) on conflict do nothing;
+end $$;
+
+create or replace function public.jouer_epreuve(jour int, reponses jsonb, duree int) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur(); auj int := (now() at time zone 'utc')::date - date '1970-01-01';
+begin
+  if jour is null or jour not between auj - 1 and auj + 1 then raise exception 'defi_ferme'; end if;
+  insert into public.epreuves (joueur, jour, bonnes, duree) values (moi, jouer_epreuve.jour, public.compter_bonnes(reponses), greatest(1000, least(3600000, coalesce(duree, 3600000)))) on conflict do nothing;
+  delete from public.epreuves e where e.joueur = moi and e.jour < auj - 60;
+end $$;
+
+create or replace function public.envoyer_mot(code text, cible uuid, mot int) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; k uuid := cible;
+begin
+  if k is not null and not exists (select 1 from public.membres m where m.code = c and m.joueur = k) then raise exception 'ligue_inconnue'; end if;
+  perform pg_advisory_xact_lock(hashtextextended(moi::text, 2));
+  if (select count(*) from public.mots m where m.joueur = moi and m.cree > now() - interval '1 day') >= 30 then raise exception 'trop_de_mots'; end if;
+  insert into public.mots (code, joueur, cible, mot) values (c, moi, k, envoyer_mot.mot);
+  delete from public.mots m where m.code = c and m.cree < now() - interval '14 days';
+end $$;
+
+-- Nombre de défis que des amis m'ont lancés et que je n'ai pas encore joués.
+create or replace function public.defis_en_attente() returns int language sql stable security definer set search_path = '' as $$
+  select count(*)::int from public.defis d join public.membres m on m.code = d.code and m.joueur = auth.uid()
+  where d.cree > now() - interval '7 days' and d.auteur <> auth.uid() and (d.cible = auth.uid() or d.cible is null and m.depuis <= d.cree)
+    and not exists (select 1 from public.resultats r where r.defi = d.id and r.joueur = auth.uid()) $$;
+
+-- Tout ce qu'affiche la page d'une ligue. jour : aujourd'hui, dans le fuseau du joueur.
+-- Les résultats d'un défi ou de l'épreuve du jour ne sont donnés qu'à ceux qui y ont déjà joué.
+create or replace function public.page_ligue(code text, jour int) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_membre(code); c text := code; auj int := (now() at time zone 'utc')::date - date '1970-01-01'; j int := greatest(auj - 1, least(auj + 1, coalesce(jour, auj)));
+  sem int := floor((j - 4) / 7.0); close int := floor((auj - 3 - 4) / 7.0) - 1; -- dernière semaine définitivement close : les parties tardives sont acceptées trois jours
+begin
+  insert into public.palmares (code, semaine, joueur, km, rang)
+    select c, t.semaine, t.joueur, t.km, rank() over (partition by t.semaine order by t.km desc) from (
+      select x.semaine, x.joueur, sum(x.km)::int km from (
+        select floor((p.jour - 4) / 7.0)::int semaine, p.joueur, p.jour, least(3000, sum(p.km)) km
+        from public.parties p join public.membres m on m.joueur = p.joueur and m.code = c
+        where p.jour >= (close - 6) * 7 + 4 and p.jour < close * 7 + 11 and p.jour >= (m.depuis at time zone 'utc')::date - date '1970-01-01' - 6
+        group by 1, 2, 3) x group by 1, 2 having sum(x.km) > 0) t
+    where not exists (select 1 from public.palmares q where q.code = c and q.semaine = t.semaine)
+    on conflict do nothing;
+  return jsonb_build_object(
+    'chef', public.chef_ligue(c),
+    'membres', (select coalesce(jsonb_agg(jsonb_build_object('id', m.joueur, 'depuis', floor(extract(epoch from m.depuis) * 1000),
+      'jours', (select jsonb_agg(k.km order by g.i) from generate_series(0, 6) g(i) left join lateral
+        (select least(3000, coalesce(sum(p.km), 0)) km from public.parties p where p.joueur = m.joueur and p.jour = sem * 7 + 4 + g.i) k on true),
+      'v', (select count(*) from public.palmares q where q.code = c and q.joueur = m.joueur and q.rang = 1),
+      'po', (select count(*) from public.palmares q where q.code = c and q.joueur = m.joueur and q.rang <= 3),
+      'hier', (select jsonb_build_array(e.bonnes, e.duree) from public.epreuves e where e.joueur = m.joueur and e.jour = j - 1),
+      'jour', (select case when m.joueur = moi or exists (select 1 from public.epreuves z where z.joueur = moi and z.jour = j) then jsonb_build_array(e.bonnes, e.duree) else '[]' end
+        from public.epreuves e where e.joueur = m.joueur and e.jour = j))), '[]') from public.membres m where m.code = c),
+    'defis', (select coalesce(jsonb_agg(x.o order by x.cree desc), '[]') from (select d.cree, jsonb_build_object('id', d.id, 'a', d.auteur, 'c', d.cible, 't', d.theme, 'n', d.niveau, 'g', d.graine,
+        'q', case when d.cree > now() - interval '7 days' then d.questions end, 'cree', floor(extract(epoch from d.cree) * 1000), 'ouvert', d.cree > now() - interval '7 days',
+        'r', (select coalesce(jsonb_agg(jsonb_build_object('j', r.joueur, 'quand', floor(extract(epoch from r.cree) * 1000)) || case
+            when r.joueur = moi or d.cree <= now() - interval '7 days' or exists (select 1 from public.resultats z where z.defi = d.id and z.joueur = moi)
+            then jsonb_build_object('b', r.bonnes, 'd', r.duree) else '{}' end), '[]') from public.resultats r where r.defi = d.id)) o
+      from public.defis d where d.code = c and d.cree > now() - interval '30 days' and (d.cible is null or moi in (d.auteur, d.cible)) order by d.cree desc limit 60) x),
+    'mots', (select coalesce(jsonb_agg(x.o order by x.id desc), '[]') from (select m.id, jsonb_build_object('j', m.joueur, 'c', m.cible, 'm', m.mot, 'quand', floor(extract(epoch from m.cree) * 1000)) o
+      from public.mots m where m.code = c and m.cree > now() - interval '14 days' order by m.id desc limit 30) x),
+    'palmares', (select coalesce(jsonb_agg(jsonb_build_object('s', q.semaine, 'j', q.joueur, 'km', q.km, 'r', q.rang) order by q.semaine desc, q.rang), '[]')
+      from public.palmares q where q.code = c and q.rang <= 3 and q.semaine > sem - 30));
 end $$;
 
 -- Efface le compte et, par cascade, toutes les données du joueur.
@@ -171,10 +371,15 @@ declare moi uuid := public.exiger_joueur();
 begin delete from auth.users u where u.id = moi; end $$;
 
 revoke execute on function public.dater_progres(), public.fermer_ligue_vide(), public.km_partie(int, boolean, jsonb), public.exiger_joueur(),
+  public.exiger_membre(text), public.chef_ligue(text), public.compter_bonnes(jsonb),
   public.envoyer_parties(jsonb), public.enregistrer_profil(text, int, int), public.rejoindre_ligue(text), public.creer_ligue(text),
-  public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte() from public, anon, authenticated;
+  public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte(), public.equiper(jsonb), public.renommer_ligue(text, text),
+  public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
+  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int) from public, anon, authenticated;
 grant execute on function public.envoyer_parties(jsonb), public.enregistrer_profil(text, int, int), public.rejoindre_ligue(text),
-  public.creer_ligue(text), public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte() to authenticated;
+  public.creer_ligue(text), public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte(), public.equiper(jsonb), public.renommer_ligue(text, text),
+  public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
+  public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int) to authenticated;
 
 commit;
 notify pgrst, 'reload schema';

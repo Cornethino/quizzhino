@@ -233,7 +233,7 @@ const Moteur = (() => {
   function fusion(a, b) {
     const r = { v: 1, q: { ...a.q }, d: { ...a.d }, x: { ...a.x, ...b.x } }, rang = z => z.t !== undefined ? 1e3 : z.a.length + (z.r ? .5 : 0);
     const max = (x = {}, y = {}) => { const o = { ...x }; for (const k in y) o[k] = Math.max(o[k] || 0, y[k]); return o; };
-    r.k = max(a.k, b.k); r.p = max(a.p, b.p); r.r = { ...a.r, ...b.r }; if (a.g || b.g) r.g = max(a.g, b.g); r.l = !b.l || a.l?.maj >= b.l.maj ? a.l : b.l; if (!r.l) delete r.l; r.b = max(a.b, b.b); r.w = { ...b.w, ...a.w }; r.c = { ...a.c };
+    r.k = max(a.k, b.k); r.p = max(a.p, b.p); r.r = { ...a.r, ...b.r }; if (a.g || b.g) r.g = max(a.g, b.g); r.l = !b.l || a.l?.maj >= b.l.maj ? a.l : b.l; if (!r.l) delete r.l; r.o = !b.o || a.o?.maj >= b.o.maj ? a.o : b.o; if (!r.o) delete r.o; if (a.a || b.a) r.a = max(a.a, b.a); r.b = max(a.b, b.b); r.w = { ...b.w, ...a.w }; r.c = { ...a.c };
     for (const j in b.c) r.c[j] = max(a.c?.[j], b.c[j]);
     for (const [id, y] of Object.entries(b.q || {})) { const x = r.q[id]; if (!x || y[0] + y[1] > x[0] + x[1]) r.q[id] = y; }
     for (const [j, y] of Object.entries(b.d || {})) { const x = { ...r.d[j] }; for (const k in y) if (!x[k] || rang(y[k]) > rang(x[k])) x[k] = y[k]; r.d[j] = x; }
@@ -265,6 +265,7 @@ const Moteur = (() => {
   // Grades, selon les kilomètres parcourus
   const GRADES = [[0, 'Passager'], [500, 'Mousse'], [1500, 'Apprenti pilote'], [3500, 'Aiguilleur'], [7000, 'Navigateur'], [12000, 'Pilote'], [20000, 'Cartographe'], [32000, 'Commandant'], [50000, 'Globe-trotteur'], [75000, 'Grand explorateur'], [110000, 'Maître des vents'], [160000, 'Légende du ciel']];
   function grade(e) { const k = km(e); let n = 0; while (GRADES[n + 1] && k >= GRADES[n + 1][0]) n++; const s = GRADES[n + 1]; return { n: n + 1, nom: GRADES[n][1], suivant: s?.[1], reste: s ? s[0] - k : 0, part: s ? (k - GRADES[n][0]) / (s[0] - GRADES[n][0]) : 1 }; }
+  const nomGrade = n => (GRADES[n - 1] || GRADES[0])[1];
   // Sessions à thèmes mélangés : [clé, nom, texte, thèmes]
   const SESSIONS = [['melange', 'Grand mélange', 'Un peu de toutes les catégories', null], ['monde', 'Tour du monde', 'Drapeaux, capitales, cartes et monuments', ['flag', 'cap', 'map', 'geo', 'monde', 'mon']],
     ['ecran', 'Soirée écran', 'Cinéma, séries, BD, jeux et musique', ['cin', 'ser', 'bd', 'jeu', 'mus']], ['culture', 'Têtes bien faites', 'Histoire, lettres, arts et mythes', ['hist', 'lit', 'art', 'lang', 'cul', 'myt']],
@@ -329,7 +330,7 @@ const Moteur = (() => {
     return { gains: g, timbre, badges };
   }
   const bonnes = e => Object.values(e.q).reduce((s, x) => s + x[0], 0);
-  // Trophées : [nom, description, valeur actuelle, but]
+  // Exploits : [nom, description, valeur actuelle, but]
   const trophees = e => [
     ['Premier timbre', 'Gagner un timbre', Object.keys(e.w).length, 1], ['Philatéliste', 'Réunir 15 timbres', Object.keys(e.w).length, 15], ['Album complet', `Réunir les ${nbThemes() * 4} timbres`, Object.keys(e.w).length, nbThemes() * 4],
     ['Touche-à-tout', 'Obtenir 10 badges de catégorie', nbBadges(e), 10], ['Tableau complet', `Obtenir les ${nbThemes()} badges`, nbBadges(e), nbThemes()],
@@ -339,6 +340,6 @@ const Moteur = (() => {
     ['Érudit', '500 bonnes réponses', bonnes(e), 500], ['Encyclopédie', '3 000 bonnes réponses', bonnes(e), 3000], ['Vexillologue', '100 drapeaux acquis', duTheme('flag').filter(x => e.q[x.id]?.[0] && !e.q[x.id][3]).length, 100]];
 
 
-  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, choisirJour, melanger, planifier, formats, devinetteDu, defi, missionsFaites, ouvrirCoffre, grade, SESSIONS, remplacer, question, juste, verifier, ecart, nbThemes, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
+  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, choisirJour, melanger, planifier, formats, devinetteDu, defi, missionsFaites, ouvrirCoffre, grade, nomGrade, SESSIONS, remplacer, question, juste, verifier, ecart, nbThemes, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;

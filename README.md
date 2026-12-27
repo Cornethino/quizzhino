@@ -9,6 +9,8 @@ Jeu de quiz de culture générale en français : sept quiz par jour, quarante et
 | `public/` | Le site, servi tel quel (aucune étape de construction) |
 | `public/config.js` | Adresse et clé publique Supabase, adresse de contact |
 | `public/moteur.js`, `ligue.js`, `voyage.js` | Règles du jeu, sans accès à la page |
+| `public/lieux.js` | Étapes du tour du monde : position, histoire, dessin et souvenir |
+| `public/ballon.js` | Articles de la boutique et dessin de la montgolfière |
 | `public/serveur.js` | Échanges avec Supabase |
 | `supabase/schema.sql` | Base de données, droits et calcul des scores |
 | `sources/` | Questions au format texte et script qui produit les fichiers `.json` |
@@ -23,6 +25,8 @@ Jeu de quiz de culture générale en français : sept quiz par jour, quarante et
 ## Scores de la ligue
 
 Le jeu envoie les réponses justes et fausses de chaque partie. La base recalcule elle-même les kilomètres, ignore les parties déjà reçues ou trop anciennes, et retient au plus 3 000 km par jour. Les questions et leurs réponses étant dans le site, une personne qui sait programmer peut encore déclarer de fausses parties, dans la limite de ce plafond.
+
+L'épreuve du jour et les défis sont corrigés de la même façon : la base garde une seule réponse par joueur, et ne montre les scores des autres qu'après avoir joué. Si `schema.sql` n'a pas été relancé après une mise à jour, la ligue se limite à la course de la semaine.
 
 Les gains sont écrits à deux endroits : `GAINS` dans `public/moteur.js` et `km_partie` dans `supabase/schema.sql`. Il faut les modifier ensemble.
 

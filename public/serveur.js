@@ -9,7 +9,10 @@ const Serveur = (() => {
     over_request_rate_limit: 'Trop d\'essais. Patientez quelques minutes.', over_email_send_rate_limit: 'Trop d\'inscriptions en même temps. Réessayez dans une heure.',
     email_not_confirmed: 'Confirmez d\'abord votre adresse avec le lien reçu par e-mail.', signup_disabled: 'Les inscriptions sont fermées pour le moment.',
     ligue_inconnue: 'Aucune ligue ne porte ce code. Vérifiez-le avec votre ami.', ligue_pleine: 'Cette ligue est complète : elle compte déjà 50 joueurs.',
-    trop_de_ligues: 'Vous participez déjà à 10 ligues. Quittez-en une pour continuer.', pseudo_vide: 'Choisissez d\'abord un pseudo.'
+    trop_de_ligues: 'Vous participez déjà à 10 ligues. Quittez-en une pour continuer.', pseudo_vide: 'Choisissez d\'abord un pseudo.', exclu: 'Vous avez été retiré de cette ligue par son chef.',
+    defi_ferme: 'Ce défi est terminé.', defi_invalide: 'Ce défi ne peut pas être lancé. Rechargez la page et réessayez.', trop_de_defis: 'Vous avez déjà lancé 20 défis aujourd\'hui. Revenez demain.',
+    trop_de_mots: 'Vous avez envoyé beaucoup de mots aujourd\'hui. Revenez demain.', reserve_au_chef: 'Seul le chef de la ligue peut faire cela.', nom_vide: 'Donnez un nom à la ligue.',
+    PGRST202: 'Cette nouveauté arrive bientôt. Réessayez dans quelques minutes.'
   };
   const lire = ({ data, error }) => { if (error) throw error; return data; };
   const rpc = async (nom, args) => lire(await sb.rpc(nom, args));
@@ -29,6 +32,9 @@ const Serveur = (() => {
     envoyerParties: parties => rpc('envoyer_parties', { parties }),
     profil: (pseudo, ballon, badges) => rpc('enregistrer_profil', { pseudo, ballon, badges }),
     creerLigue: nom => rpc('creer_ligue', { nom }), rejoindreLigue: code => rpc('rejoindre_ligue', { code }), quitterLigue: code => rpc('quitter_ligue', { code }),
-    mesLigues: semaine => rpc('mes_ligues', { semaine })
+    mesLigues: semaine => rpc('mes_ligues', { semaine }),
+    equiper: deco => rpc('equiper', { deco }), pageLigue: (code, jour) => rpc('page_ligue', { code, jour }), attente: () => rpc('defis_en_attente'),
+    lancerDefi: d => rpc('lancer_defi', d), repondreDefi: (defi, reponses, duree) => rpc('repondre_defi', { defi, reponses, duree }), jouerEpreuve: (jour, reponses, duree) => rpc('jouer_epreuve', { jour, reponses, duree }),
+    envoyerMot: (code, cible, mot) => rpc('envoyer_mot', { code, cible, mot }), renommerLigue: (code, nom) => rpc('renommer_ligue', { code, nom }), exclure: (code, joueur) => rpc('exclure_membre', { code, joueur })
   };
 })();
