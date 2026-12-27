@@ -1,6 +1,6 @@
 # Quiz du jour
 
-Jeu de quiz de culture générale en français : cinq quiz par jour, quarante catégories, un tour du monde en montgolfière et une ligue entre amis. Le site s'installe sur téléphone et fonctionne hors connexion.
+Jeu de quiz de culture générale en français : sept quiz par jour, quarante catégories, un tour du monde en montgolfière et une ligue entre amis. Le site s'installe sur téléphone et fonctionne hors connexion.
 
 ## Organisation
 

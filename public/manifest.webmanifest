@@ -1,7 +1,7 @@
 {
   "name": "Quiz du jour",
   "short_name": "Quiz du jour",
-  "description": "Cinq quiz de culture générale par jour et un tour du monde en montgolfière.",
+  "description": "Sept quiz de culture générale par jour et un tour du monde en montgolfière.",
   "lang": "fr",
   "id": "/",
   "start_url": "/",

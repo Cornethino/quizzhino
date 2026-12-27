@@ -152,7 +152,7 @@ function accueil() {
   <div class="home"><section><h1>${fini ? 'Page complète, à demain' : 'Les quiz du jour'}</h1><ul class="list">${L.map(q => {
     const z = jr[q.cle], ok = M.fini(z), nom = q.lettre ? 'Tout en ' + q.lettre : M.THEMES[q.t];
     return `<li class="${ok ? 'done' : ''}"><button data-q="${q.cle}"><span class="tim g${groupeDe(q.t)}"><span class="ti">${q.lettre ? `<b>${q.lettre}</b>` : icone(q.t)}</span></span><span><strong>${nom}</strong><small>${q.lettre ? `20 mots en ${q.lettre}` : '10 questions'}${z ? ', ' + niv(z).toLowerCase() : ''}</small></span><span class="st">${ok ? `${M.points(z)}/${z.t ?? z.q.length}` : z?.a.length ? 'Reprendre' : 'Jouer'}</span></button></li>`; }).join('')}</ul></section>
-  <section>${sauverSerie(j)}<h2>Missions du jour</h2>${missions(j)}<p class="bonus">${fini ? 'Les cinq quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les cinq quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
+  <section>${sauverSerie(j)}<h2>Missions du jour</h2>${missions(j)}<p class="bonus">${fini ? 'Les sept quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les sept quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
   <a class="amis" href="#ligue">${ballon}<span><strong>${e.l?.l.length ? 'Votre course de la semaine' : 'Défiez vos amis'}</strong>${e.l?.l.length ? 'Voyez où en sont vos amis' : 'Créez une ligue et comparez vos kilomètres'}</span></a>
   ${du ? `<div class="row"><button class="alt" data-rev>Réviser ${du} question${du > 1 ? 's' : ''} ratée${du > 1 ? 's' : ''}</button></div>` : ''}</section></div>`;
 }
@@ -317,7 +317,7 @@ const gagnes = () => M.trophees(e).filter(t => t[2] >= t[3]).map(t => t[0]);
 function jouerDuJour(cle, n, vent) {
   const j = M.jour(), q = M.duJour(j).find(x => x.cle === cle), jr = e.d[j] ||= {}, z0 = jr[cle];
   if (!z0 && !n) return depart(q);
-  const z = jr[cle] ||= { q: M.choisir(e, q.t, q.n, 'j' + j, n, q.lettre), a: [], n };
+  const z = jr[cle] ||= { q: M.choisirJour(e, q, 'j' + j, n), a: [], n };
   partie = { suite: 0, troph: gagnes(), nom: q.lettre ? 'Tout en ' + q.lettre : M.THEMES[q.t], cle, t: q.t, lettre: q.lettre, j, g: 'j' + j, n: z.n || 2, z };
   if (vent) gonfler();
   z.a.length >= z.q.length ? bilan(!z.r) : poser();

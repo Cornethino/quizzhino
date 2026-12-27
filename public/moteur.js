@@ -4,7 +4,9 @@ const Moteur = (() => {
   const NIVEAUX = ['', 'Facile', 'Intermédiaire', 'Difficile', 'Expert'];
   const JALON = 20813; // 26 décembre 2026, début des rotations ci-dessous
   const GRANDS = ['hist', 'lit', 'sci', 'hist', 'art', 'geo', 'hist', 'corps', 'mon', 'cul'];
-  const AUTRES = ['gas', 'cin', 'ani', 'foot', 'map', 'mus', 'esp', 'monde', 'myt', 'ten', 'enq', 'lang', 'jap', 'spo', 'div', 'nat', 'bd', 'pir', 'fr', 'boi', 'inf', 'mys', 'ser', 'jo', 'eni', 'jeu', 'auto', 'civ', 'cul', 'mode'];
+  const AUTRES = ['gas', 'cin', 'ani', 'map', 'mus', 'esp', 'monde', 'myt', 'enq', 'lang', 'jap', 'nat', 'bd', 'pir', 'fr', 'boi', 'inf', 'mys', 'ser', 'eni', 'jeu', 'auto', 'civ', 'cul', 'mode'];
+  const SPORTS = ['foot', 'spo', 'ten', 'spo', 'jo', 'spo'];
+  const INSOLITES = ['eni', 'esp', 'mys', 'pir', 'jap', 'enq']; // complètent chaque jour le quiz Divers, trop court pour être joué seul tous les jours
   const LETTRES = 'MCAPSDRBVGTHLFNEOJI';
   const DELAIS = [0, 1, 3, 7, 21]; // jours avant de revoir une question ratée
   const JUMEAUX = [['TD', 'RO'], ['ID', 'MC'], ['NL', 'LU']]; // drapeaux trop proches pour être proposés ensemble
@@ -49,9 +51,10 @@ const Moteur = (() => {
     if (t === 'let') { const au = a.filter(x => x.auto).slice(0, [0, 2, 4, 6, 9][niv]), ma = a.filter(x => !x.auto); return melange([...ma.slice(0, n - au.length), ...au], graine + 'z').map(x => x.id); }
     // un « remettre dans l'ordre » et un « relier » par quiz, sans revoir les mêmes d'un jour à l'autre
     const j = jour(), r = ['ordre', 'paires'].flatMap(f => a.filter(x => x.f === f && Math.abs(x.v - niv - .3) < 1.5 && vuLe(e, x.id) < j - 3).slice(0, 1));
-    const m = a.filter(x => !x.f), reste = n - r.length, siens = Math.round(reste * MELANGE[niv]);
-    r.push(...m.filter(x => x.v === niv).slice(0, siens)); r.push(...m.filter(x => x.v === niv + 1).slice(0, n - r.length));
-    if (r.length < n) r.push(...m.filter(x => !r.includes(x)).sort((x, y) => Math.abs(x.v - niv - .1) - Math.abs(y.v - niv - .1)).slice(0, n - r.length));
+    const neuve = x => vuLe(e, x.id) < j - 14, m = a.filter(x => !x.f), reste = n - r.length, siens = Math.round(reste * MELANGE[niv]);
+    r.push(...m.filter(x => x.v === niv && neuve(x)).slice(0, siens)); r.push(...m.filter(x => x.v === niv + 1 && neuve(x)).slice(0, n - r.length));
+    const ecartNiv = x => Math.abs(x.v - niv - .1) + (neuve(x) ? 0 : 1.5);
+    if (r.length < n) r.push(...m.filter(x => !r.includes(x)).sort((x, y) => ecartNiv(x) - ecartNiv(y)).slice(0, n - r.length));
     return melange(r, graine + 'z').sort((x, y) => x.v - y.v).map(x => x.id); // de la plus facile à la plus dure
   }
   // Une autre question pour remplacer celle-ci : même catégorie, niveau le plus proche
@@ -59,6 +62,7 @@ const Moteur = (() => {
   const duJour = j => [
     { cle: 'flag', t: 'flag', n: 10 }, { cle: 'cap', t: 'cap', n: 10 },
     { cle: 'theme', t: tour(GRANDS, j), n: 10 }, { cle: 'theme2', t: tour(AUTRES, j), n: 10 },
+    { cle: 'sport', t: tour(SPORTS, j), n: 10 }, { cle: 'divers', t: 'div', n: 10, avec: tour(INSOLITES, j) },
     { cle: 'let', t: 'let', n: 20, lettre: lettreDu(j) }];
 
   // ---- Formats de question ----
@@ -72,6 +76,11 @@ const Moteur = (() => {
   const FENETRE = [[1900, 130], [1500, 200], [0, 400]], TOLERANCE = [0, 15, 10, 5, 2]; // en années, trois fois plus avant 1500
   const PORTEE = [0, 1200, 900, 600, 450]; // en km, à quoi s'ajoute la taille du pays
 
+  // Questions d'un quiz du jour
+  function choisirJour(e, q, graine, niv) {
+    if (!q.avec) return choisir(e, q.t, q.n, graine, niv, q.lettre);
+    const k = q.n >> 1; return [...choisir(e, q.t, q.n - k, graine, niv), ...choisir(e, q.avec, k, graine, niv)].sort((a, b) => parId[a].v - parId[b].v);
+  }
   // Transforme un identifiant en question prête à afficher.
   function question(id, graine, niv = 2) {
     const x = parId[id]; if (!x) return null;
@@ -223,7 +232,7 @@ const Moteur = (() => {
     let timbre = null;
     if (s === tot && tot >= 10) { add('Sans-faute', GAINS.sansFaute); e.b.sf = (e.b.sf || 0) + 1; }
     if (t && s / tot >= .8 && !e.w[t + n]) { e.w[t + n] = 1; timbre = { t, n }; compter(e, j, 'timbre', 1); add('Nouveau timbre', GAINS.timbre); }
-    if (cle && duJour(j).every(q => fini(e.d[j]?.[q.cle])) && !e.c[j].page) { compter(e, j, 'page', 1); add('Les cinq quiz du jour', GAINS.page); }
+    if (cle && duJour(j).every(q => fini(e.d[j]?.[q.cle])) && !e.c[j].page) { compter(e, j, 'page', 1); add('Les sept quiz du jour', GAINS.page); }
     const badges = decrocher(e); for (const { t, p } of badges) add(`Badge ${BADGES[t]}, ${PALIERS[p][2].toLowerCase()}`, PALIERS[p][1]);
     for (const m of missionsDu(j)) if ((e.c[j][m] || 0) >= MISSIONS[m][0] && !e.c[j]['ok_' + m]) { compter(e, j, 'ok_' + m, 1); add('Mission : ' + MISSIONS[m][1].toLowerCase(), GAINS.mission); }
     e.b.serie = Math.max(e.b.serie || 0, serie(e, j));
@@ -239,6 +248,6 @@ const Moteur = (() => {
     ['Érudit', '500 bonnes réponses', bonnes(e), 500], ['Encyclopédie', '3 000 bonnes réponses', bonnes(e), 3000], ['Vexillologue', '100 drapeaux acquis', duTheme('flag').filter(x => e.q[x.id]?.[0] && !e.q[x.id][3]).length, 100]];
 
 
-  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, remplacer, question, juste, verifier, ecart, nbThemes, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
+  return { BONUS, prixVent, solde, depenser, voter, sauvable, PALIERS, BADGES, badge, acquisPar, nbBadges, decrocher, GAINS, MISSIONS, missionsDu, initialiser, km, gagner, compter, gainReponse, recompenser, trophees, bonnes, THEMES, NIVEAUX, LETTRES, charger, jour, date, hash, melange, lettreDu, duTheme, duJour, choisir, choisirJour, remplacer, question, juste, verifier, ecart, nbThemes, noter, aRevoir, enCours, fini, points, faits, serie, fusion, alleger, norm };
 })();
 if (typeof module !== 'undefined') module.exports = Moteur;
