@@ -12,8 +12,10 @@ Jeu de quiz de culture générale en français : sept quiz par jour, quarante et
 | `public/lieux.js` | Étapes du tour du monde : position, histoire, dessin et souvenir |
 | `public/ballon.js` | Articles de la boutique et dessin de la montgolfière |
 | `public/direct.js` | Matchs en direct : salle d'attente, questions, résultat |
+| `public/notifs.js` | Activation et réglages des notifications |
 | `public/serveur.js` | Échanges avec Supabase |
 | `supabase/schema.sql` | Base de données, droits et calcul des scores |
+| `supabase/functions/notifier/` | Envoi des notifications (Web Push), sans dépendance |
 | `sources/` | Questions au format texte et script qui produit les fichiers `.json` |
 | `wrangler.jsonc` | Hébergement Cloudflare |
 
@@ -21,7 +23,8 @@ Jeu de quiz de culture générale en français : sept quiz par jour, quarante et
 
 1. **Supabase, base de données.** Dans SQL Editor, coller tout `supabase/schema.sql`, puis Run. Le script peut être relancé sans rien effacer.
 2. **Supabase, inscriptions.** Dans Authentication, Sign In / Providers, Email : désactiver « Confirm email ». Sans cela, il faut d'abord brancher un service d'envoi d'e-mails (SMTP), car celui fourni par défaut n'écrit qu'aux membres du projet.
-3. **Cloudflare.** Workers & Pages, Create application, GitHub, choisir ce dépôt. Nom : `quizzhino`. Commande de construction : vide. Commande de déploiement : `npx wrangler deploy`.
+3. **Supabase, notifications.** Dans Edge Functions, créer la fonction `notifier` avec le contenu de `supabase/functions/notifier/index.ts`, en désactivant « Verify JWT » : elle n'accepte aucune donnée et ne fait que vider la file d'attente. L'ouvrir une fois dans le navigateur crée la paire de clés d'envoi. Avec un autre projet Supabase, changer aussi l'adresse dans `reveiller_notifier` (`schema.sql`) et `SITE` dans la fonction.
+4. **Cloudflare.** Workers & Pages, Create application, GitHub, choisir ce dépôt. Nom : `quizzhino`. Commande de construction : vide. Commande de déploiement : `npx wrangler deploy`.
 
 ## Scores de la ligue
 

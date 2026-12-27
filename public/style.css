@@ -223,3 +223,4 @@ dialog{border:0;border-radius:18px;padding:18px;width:min(94vw,520px);max-height
 body:has(.dir) header{display:none}.dir{padding-top:6px}
 @media(max-height:640px){.dir .ciel{padding:6px 6px 4px;margin:8px 0}.dir .ciel .vol{height:62px}.dir .ciel .bal{transform:translate(-50%,calc(var(--h,0) * -26px))}.dir .ciel .ballon{width:26px}.dir .sheet{padding:12px 14px 14px;border-top-width:8px}.dir .opts button{padding:8px 12px}}
 @media(max-width:400px){.encart.salle .vif{display:none}}
+.etapes{margin:0 0 8px;padding-left:22px}.etapes li{margin:6px 0}#notifs{margin-top:30px}#notifs h2{margin-top:0}.encart.cloche{align-items:flex-start;border-left:8px solid var(--sun)}.cloche .row{margin-top:12px}

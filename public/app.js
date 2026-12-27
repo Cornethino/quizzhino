@@ -95,7 +95,7 @@ async function echanger(ecrire) {
     if (loin?.etat?.q) { M.initialiser(loin.etat, M.jour()); migrer(loin.etat); e = M.fusion(e, loin.etat); preparer(); peindre(); } version = loin?.maj;
   }
   if (ecrire) { const n = await S.ecrireProgres(qui, e); if (change()) return false; version = n; }
-  local(); await envoyerParties(); return !change();
+  local(); await envoyerParties(); noterSerie().catch(() => {}); return !change();
 }
 async function envoyerParties() {
   if (!file.length || !connecte) return;
@@ -105,7 +105,7 @@ async function envoyerParties() {
 const sauver = vite => { M.alleger(e, M.jour()); local(); clearTimeout(minuteur); minuteur = setTimeout(() => { minuteur = 0; synchro(); }, vite ? 0 : 20000); };
 async function relier() {
   if (!S.actif || !moi) return;
-  await synchro(Object.keys(e.q).length > 0); voirAttente();
+  await synchro(Object.keys(e.q).length > 0); voirAttente(); montrerNotifs();
   if (pret && !partie && !document.activeElement?.matches('input')) vue();
 }
 // Après une inscription ou une connexion : ce qui a été joué en invité rejoint le compte
@@ -114,7 +114,7 @@ async function entrer(j) {
   if (etaitInvite) { ecrireLocal(cle(), null); ecrireLocal(cle() + ':parties', null); }
   moi = j; connecte = true; version = null; fiches = page = null; ecrireLocal('quiz-joueur', j); ouvrirCopie();
   if (etaitInvite) { e = M.fusion(e, invite); file.push(...parties); }
-  preparer(); local(); peindre(); await synchro();
+  preparer(); local(); peindre(); await synchro(); montrerNotifs();
 }
 function sortir(effacer) {
   if (effacer) { ecrireLocal(cle(), null); ecrireLocal(cle() + ':parties', null); }
@@ -356,7 +356,7 @@ function course(c, C, P, s, F) {
   const membre = id => P?.membres.find(m => m.id === id), auj = j - L.lundi(s), devant = C.slice(0, i).reverse().find(x => x.km > ma.km), derriere = C.slice(i + 1)[0];
   const rangee = (x, cl, rg, n, d, id) => `<li class="${cl}">${id ? `<button data-ami="${id}" aria-label="Voir la fiche de ${n}">` : '<div class="lig">'}<span class="rg">${rg}</span><span class="cor"><span class="l1"><strong>${n}</strong><b>${nb(x.km)} km</b></span><span class="piste"><span class="bal" style="${couleurs(x.b)};left:calc((100% - 34px) * ${Math.min(1, x.km / max)})">${Ballon.svg(x.a)}</span></span><small>${d}</small></span>${id ? '</button>' : '</div>'}</li>`;
   const ecart = C.length < 2 ? '' : devant ? `Encore ${nb(devant.km - ma.km + 1)} km pour doubler ${esc(devant.p)}, soit environ ${Math.ceil((devant.km - ma.km + 1) / 30)} bonnes réponses en intermédiaire.` : ma.km && derriere && derriere.km < ma.km ? `Vous êtes en tête, avec ${nb(ma.km - derriere.km)} km d'avance sur ${esc(derriere.p)}.` : 'La course est ouverte : la prochaine partie peut tout changer.';
-  return `${blocSalles()}${epreuve(P)}${blocDirect()}<h2>La course de la semaine</h2><p>Du ${f(L.lundi(s))} au ${f(L.lundi(s) + 6)}. ${r ? `Encore ${r + 1} jours de course.` : 'Dernier jour de course.'} ${ecart}</p>
+  return `${blocSalles()}${epreuve(P)}${blocDirect()}${proposerNotifs()}<h2>La course de la semaine</h2><p>Du ${f(L.lundi(s))} au ${f(L.lundi(s) + 6)}. ${r ? `Encore ${r + 1} jours de course.` : 'Dernier jour de course.'} ${ecart}</p>
   <ol class="course">${C.map(x => { const m = membre(x.id), k = m?.jours[auj]; return rangee(x, x.id === moi.id ? 'moi' : '', ordinal(x.rang), esc(x.p) + (x.id === moi.id ? ' (vous)' : ''), [x.a.g ? M.nomGrade(x.a.g) : `${x.n} badge${x.n > 1 ? 's' : ''}`, k ? `+${nb(k)} km aujourd'hui` : '', m?.v ? `${m.v} victoire${m.v > 1 ? 's' : ''}` : ''].filter(Boolean).join(', '), P && x.id); }).join('')}${avant ? rangee({ b: ma.b, a: ma.a, km: avant }, 'fant', '', 'Votre semaine dernière', 'À battre') : ''}</ol>
   ${C.length > 1 ? `<div class="encart"><div><strong>Objectif commun : ${nb(but)} km</strong><small>${tot >= but ? `Atteint, avec ${nb(tot)} km ! Chacun a gagné ${L.PRIMES.objectif} km.` : `${nb(tot)} km réunis cette semaine. Si la ligue y arrive, chacun gagne ${L.PRIMES.objectif} km.`}</small>${barre(Math.min(tot, but), but)}</div></div>` : inviter(c, true)}
   ${P && C.length > 1 ? fil(P) : ''}
@@ -386,7 +386,7 @@ function duels(c, C, P) {
   const mien = d => d.r.find(r => r.j === moi.id), D = P.defis, aJouer = D.filter(d => d.ouvert && !mien(d)), enCours = D.filter(d => d.ouvert && mien(d) && !L.fini(d)), finis = D.filter(d => !aJouer.includes(d) && !enCours.includes(d)), M1 = matchs();
   const reste = d => { const h = Math.max(1, Math.round((d.cree + 6048e5 - Date.now()) / 36e5)); return h < 48 ? `encore ${h} h` : `encore ${Math.round(h / 24)} jours`; };
   const titre = d => `${nomTheme(d.t)}, ${M.NIVEAUX[d.n].toLowerCase()}`, autre = d => d.a === moi.id ? d.c : d.a, carte = (d, t, bas, cl = '') => `<li class="${cl}">${ballonDe(d.c ? autre(d) : d.a)}<div><strong>${t}</strong><small>${titre(d)}</small>${bas}</div></li>`;
-  return `${blocSalles()}${blocDirect()}<h2>Défis à distance</h2><p>Dix questions chronométrées, les mêmes pour chacun, un seul essai, quand vous voulez. Une victoire à deux rapporte ${L.PRIMES.defi} km de voyage.</p>
+  return `${blocSalles()}${blocDirect()}${proposerNotifs()}<h2>Défis à distance</h2><p>Dix questions chronométrées, les mêmes pour chacun, un seul essai, quand vous voulez. Une victoire à deux rapporte ${L.PRIMES.defi} km de voyage.</p>
   ${aJouer.length ? `<h2>À vous de jouer</h2><ul class="dfs">${aJouer.map(d => carte(d, d.a === moi.id ? `Votre défi ${d.c ? `à ${pseudo(d.c)}` : 'à la ligue'}` : `${pseudo(d.a)} ${d.c ? 'vous défie' : 'défie toute la ligue'}`, `<small>${d.r.length ? `${d.r.map(r => pseudo(r.j)).join(', ')} : déjà joué, ` : ''}${reste(d)}</small><button class="go" data-defi="${d.id}">${M1[d.id]?.a.length ? 'Reprendre' : 'Jouer'}</button>`, 'pret')).join('')}</ul>` : ''}
   <h2>Lancer un défi</h2>${choixDefi(C)}
   ${enCours.length ? `<h2>En attente</h2><ul class="dfs">${enCours.map(d => carte(d, d.c ? `${pseudo(autre(d))} n'a pas encore joué` : 'Défi à toute la ligue', `${tableau(d.r)}<small>${reste(d)}</small>`)).join('')}</ul>` : ''}
@@ -457,7 +457,7 @@ function compte() {
   if (!S.actif) { $.innerHTML = `<div class="quiz"><h1>Votre compte</h1><p>Les comptes ouvrent bientôt. En attendant, votre progression est enregistrée dans ce navigateur.</p>${bas}</div>`; return; }
   if (moi && connecte) {
     $.innerHTML = `<div class="quiz"><h1>Votre compte</h1><p>Connecté avec <strong>${esc(moi.email)}</strong>. Votre progression vous suit sur tous vos appareils.</p><p class="msg" role="status"></p>
-    <div class="row"><button class="alt" data-sortir>Me déconnecter</button><button class="alt" data-suppr>Supprimer mon compte</button></div>${bas}</div>`; return;
+    <div class="row"><button class="alt" data-sortir>Me déconnecter</button><button class="alt" data-suppr>Supprimer mon compte</button></div>${blocNotifs()}${bas}</div>`; return;
   }
   const neuf = inscription && !moi;
   $.innerHTML = `<div class="quiz"><h1>${neuf ? 'Créer un compte' : 'Se connecter'}</h1><p>${moi ? 'Votre session a expiré, ou vous êtes hors connexion. Vous pouvez continuer à jouer.' : neuf ? 'Gratuit. Il garde votre progression, la partage entre vos appareils et ouvre la ligue entre amis. Ce que vous avez déjà joué ici est conservé.' : 'Retrouvez votre progression et vos ligues.'}</p>
@@ -473,12 +473,12 @@ async function formCompte(f) {
 async function quitterCompte(b) {
   b.disabled = true; clearTimeout(minuteur); const ok = await synchro() && !file.length;
   if (!ok && !b.dataset.sur) { b.dataset.sur = 1; b.disabled = false; document.querySelector('.msg').textContent = 'Vos dernières parties n\'ont pas pu être enregistrées dans votre compte. Elles resteront sur cet appareil.'; b.textContent = 'Me déconnecter quand même'; return; }
-  await S.deconnecter(); sortir(ok); inscription = false; location.hash = '#aujourdhui'; vue();
+  await oublierAppareil(); await S.deconnecter(); sortir(ok); inscription = false; location.hash = '#aujourdhui'; vue();
 }
 async function supprimerCompte(b) {
   if (!b.dataset.sur) { b.dataset.sur = 1; b.textContent = 'Confirmer : tout effacer'; document.querySelector('.msg').textContent = 'Votre compte, votre progression et votre place dans les ligues seront effacés définitivement.'; return; }
   b.disabled = true; clearTimeout(minuteur);
-  try { if (encours) await encours; await S.supprimer(); } catch (x) { console.warn('Compte', x); b.disabled = false; document.querySelector('.msg').textContent = S.expliquer(x); return; }
+  try { if (encours) await encours; await S.supprimer(); await oublierAppareil(); } catch (x) { console.warn('Compte', x); b.disabled = false; document.querySelector('.msg').textContent = S.expliquer(x); return; }
   sortir(true); inscription = true; location.hash = '#aujourdhui'; vue();
 }
 const peindre = () => { const [a, b] = L.BALLONS[maCouleur()] || L.BALLONS[0]; const r = document.documentElement.style; r.setProperty('--b1', a); r.setProperty('--b2', b); };
@@ -808,7 +808,7 @@ $.addEventListener('click', ev => {
   else if (d.ameliorer) { const k = d.ameliorer, n = (e.a?.[k] || 0) + 1; if (Ballon.NIVEAUX[n] && acheter(k, Ballon.NIVEAUX[n], n)) { sauver(true); entete(); garderPlace(boutique); son('fete'); fete(20); } }
   else if ('lrel' in d) { message = ''; ouvrirLigue(); }
   else if ('sortir' in d) quitterCompte(b); else if ('suppr' in d) supprimerCompte(b);
-  else if ('oubli' in d) { S.deconnecter().catch(() => {}); sortir(); inscription = false; compte(); }
+  else if ('oubli' in d) { oublierAppareil().catch(() => {}).then(() => S.deconnecter()).catch(() => {}); sortir(); inscription = false; compte(); }
   else if ('bascule' in d) { inscription = !inscription; compte(); }
   else if ('inst' in d) { installer?.prompt(); installer = null; compte(); }
   else if ('copie' in d) {

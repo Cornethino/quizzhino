@@ -285,6 +285,8 @@ begin
   if (select count(*) from public.defis d where d.auteur = moi and d.cree > now() - interval '1 day') >= 20 then raise exception 'trop_de_defis'; end if;
   insert into public.defis (code, auteur, cible, theme, niveau, graine, questions) values (c, moi, k, theme, niveau, graine, questions) returning id into r;
   delete from public.defis d where d.code = c and d.cree < now() - interval '60 days';
+  perform public.notifier(case when k is null then array(select m.joueur from public.membres m where m.code = c) else array[k] end, 'defi', moi,
+    (select p.pseudo from public.profils p where p.id = moi) || case when k is null then ' défie toute la ligue' else ' vous lance un défi' end, 'Dix questions, les mêmes pour vous. À vous de jouer !', '/#duels', 'defi-' || r);
   return r;
 end $$;
 
@@ -296,12 +298,18 @@ end $$;
 
 -- Un défi se joue une seule fois, dans les sept jours.
 create or replace function public.repondre_defi(defi uuid, reponses jsonb, duree int) returns void language plpgsql security definer set search_path = '' as $$
-declare moi uuid := public.exiger_joueur(); d public.defis;
+declare moi uuid := public.exiger_joueur(); d public.defis; autre uuid; joue boolean;
 begin
   select * into d from public.defis x where x.id = defi;
   if not found or d.cree < now() - interval '7 days' or (d.cible is not null and moi not in (d.auteur, d.cible))
     or not exists (select 1 from public.membres m where m.code = d.code and m.joueur = moi) then raise exception 'defi_ferme'; end if;
   insert into public.resultats (defi, joueur, bonnes, duree) values (d.id, moi, public.compter_bonnes(reponses), greatest(1000, least(3600000, coalesce(duree, 3600000)))) on conflict do nothing;
+  if not found then return; end if;
+  autre := case when moi = d.auteur then d.cible else d.auteur end; -- un défi à toute la ligue ne prévient que son auteur
+  if autre is null then return; end if;
+  joue := exists (select 1 from public.resultats r where r.defi = d.id and r.joueur = autre);
+  perform public.notifier(array[autre], 'defi', moi, (select p.pseudo from public.profils p where p.id = moi) || case when joue then ' a joué votre défi' else ' a relevé votre défi' end,
+    case when joue then 'Le résultat vous attend.' else 'À votre tour : jouez pour voir le résultat.' end, '/#duels', 'defi-' || d.id);
 end $$;
 
 create or replace function public.jouer_epreuve(jour int, reponses jsonb, duree int) returns void language plpgsql security definer set search_path = '' as $$
@@ -320,6 +328,9 @@ begin
   if (select count(*) from public.mots m where m.joueur = moi and m.cree > now() - interval '1 day') >= 30 then raise exception 'trop_de_mots'; end if;
   insert into public.mots (code, joueur, cible, mot) values (c, moi, k, envoyer_mot.mot);
   delete from public.mots m where m.code = c and m.cree < now() - interval '14 days';
+  perform public.notifier(case when k is null then array(select m.joueur from public.membres m where m.code = c) else array[k] end, 'mot', moi, (select p.pseudo from public.profils p where p.id = moi),
+    coalesce('« ' || (array['Bravo !', 'Bien joué !', 'Je te rattrape !', 'Revanche ?', 'Attention derrière toi !', 'Bon vent !', 'On ne lâche rien !', 'Chapeau bas !', 'Réveille-toi, la course continue !', 'Trop fort !', 'C''était serré !', 'À demain !'])[envoyer_mot.mot + 1] || ' »', 'Un petit mot vous attend.'),
+    '/#ligue', 'mot-' || moi, interval '1 minute'); -- mêmes textes que MOTS dans public/ligue.js
 end $$;
 
 -- Nombre de défis que des amis m'ont lancés et que je n'ai pas encore joués.
@@ -485,7 +496,9 @@ begin
   delete from public.directs d where d.hote = moi and d.etape = -1;
   delete from public.directs d where d.code = c and (d.cree < now() - interval '60 days' or d.etape < 10 and d.cree < now() - interval '2 hours');
   insert into public.directs (code, hote, theme, niveau, graine, questions) values (c, moi, theme, niveau, graine, questions) returning id into r;
-  if avant is not null then update public.directs d set suite = r where d.id = avant; end if;
+  if avant is not null then update public.directs d set suite = r where d.id = avant;
+  else perform public.notifier(array(select m.joueur from public.membres m where m.code = c), 'direct', moi, (select p.pseudo from public.profils p where p.id = moi) || ' vous attend en direct',
+    'La salle est ouverte. Rejoignez le match !', '/#direct=' || c || '.' || r, 'direct-' || moi, interval '10 minutes'); end if;
   return public.rejoindre_direct(r);
 end $$;
 
@@ -551,6 +564,134 @@ create or replace function public.mes_directs() returns jsonb language sql stabl
           left join lateral (select sum(r.points) pts, sum(r.ms) ms from public.direct_reponses r where r.direct = s.id and r.joueur = j.joueur) v on true where j.direct = s.id)) o
       from s where s.etape = 10 order by s.cree desc limit 30) f)) $$;
 
+-- ---- Notifications ----
+-- Une ligne par appareil qui accepte les notifications. L'adresse est fournie par le navigateur (Google, Apple, Mozilla ou Microsoft).
+create table if not exists public.abonnements (
+  adresse text primary key check (octet_length(adresse) < 1000),
+  joueur uuid not null references auth.users (id) on delete cascade,
+  p256dh text not null check (p256dh ~ '^[A-Za-z0-9_-]{80,100}$'), auth text not null check (auth ~ '^[A-Za-z0-9_-]{16,40}$'),
+  cree timestamptz not null default clock_timestamp()
+);
+create index if not exists abonnements_joueur on public.abonnements (joueur);
+-- Ce que le joueur veut recevoir, son fuseau, et où en est sa série : fait = dernier jour joué, serie = nombre de jours.
+create table if not exists public.reglages (
+  joueur uuid primary key references auth.users (id) on delete cascade,
+  direct boolean not null default true, defi boolean not null default true, mot boolean not null default true, serie boolean not null default true,
+  fuseau text not null default 'Europe/Paris', fait int, jours int not null default 0, rappel int
+);
+-- File d'attente : remplie par le jeu, vidée par la fonction « notifier » (supabase/functions/notifier). Gardée un jour.
+create table if not exists public.notifs (
+  id bigint generated always as identity primary key,
+  joueur uuid not null references auth.users (id) on delete cascade,
+  genre text not null, de uuid references auth.users (id) on delete cascade,
+  titre text not null, texte text not null, url text not null, tag text not null,
+  cree timestamptz not null default clock_timestamp(), pris timestamptz
+);
+create index if not exists notifs_joueur on public.notifs (joueur, cree);
+create index if not exists notifs_de on public.notifs (de);
+create index if not exists notifs_attente on public.notifs (id) where pris is null;
+-- Paire de clés qui signe les envois. Créée par la fonction « notifier » ; la clé privée ne sort jamais du serveur.
+create table if not exists public.vapid (seule boolean primary key default true check (seule), publique text not null, privee text not null);
+alter table public.abonnements enable row level security;
+alter table public.reglages enable row level security;
+alter table public.notifs enable row level security;
+alter table public.vapid enable row level security;
+revoke all on public.abonnements, public.reglages, public.notifs, public.vapid from public, anon, authenticated;
+
+do $$ begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_net') then create extension if not exists pg_net with schema extensions; end if;
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron') then create extension if not exists pg_cron with schema pg_catalog; end if;
+end $$;
+
+-- Réveille la fonction d'envoi. Une panne des notifications ne doit jamais empêcher de jouer.
+create or replace function public.reveiller_notifier() returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform net.http_post(url := 'https://jnytddzbajmilkmuxmik.supabase.co/functions/v1/notifier', body := '{}'::jsonb, timeout_milliseconds := 20000);
+exception when others then raise warning 'notifier : %', sqlerrm; end $$;
+create or replace function public.envoyer_notifs() returns trigger language plpgsql security definer set search_path = '' as $$
+begin if exists (select 1 from ajout) then perform public.reveiller_notifier(); end if; return null; end $$;
+drop trigger if exists envoyer on public.notifs;
+create trigger envoyer after insert on public.notifs referencing new table as ajout for each statement execute function public.envoyer_notifs();
+
+-- Prévient des joueurs, s'ils ont un appareil abonné et ont gardé ce genre de notification.
+-- delai : un même joueur (de) ne prévient pas deux fois la même personne pendant ce temps. Au plus 40 notifications par jour et par personne.
+create or replace function public.notifier(a uuid[], genre text, de uuid, titre text, texte text, url text, tag text, delai interval default '0') returns void language plpgsql security definer set search_path = '' as $$
+declare g text := genre; d uuid := de;
+begin
+  insert into public.notifs (joueur, genre, de, titre, texte, url, tag)
+    select r.joueur, g, d, titre, texte, url, tag from public.reglages r
+    where r.joueur = any (a) and r.joueur is distinct from d
+      and case g when 'direct' then r.direct when 'defi' then r.defi when 'mot' then r.mot when 'serie' then r.serie else true end
+      and exists (select 1 from public.abonnements b where b.joueur = r.joueur)
+      and not exists (select 1 from public.notifs n where n.joueur = r.joueur and n.genre = g and n.de = d and n.cree > now() - delai)
+      and (select count(*) from public.notifs n where n.joueur = r.joueur and n.cree > now() - interval '1 day') < 40;
+exception when others then raise warning 'notifier : %', sqlerrm; end $$;
+
+create or replace function public.mes_notifs() returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('cle', (select v.publique from public.vapid v), 'appareils', (select count(*) from public.abonnements b where b.joueur = auth.uid()),
+    'direct', coalesce(r.direct, true), 'defi', coalesce(r.defi, true), 'mot', coalesce(r.mot, true), 'serie', coalesce(r.serie, true))
+  from (select 1) x left join public.reglages r on r.joueur = auth.uid() $$;
+
+-- Un appareil n'est abonné qu'au dernier compte qui s'en est servi. Dix appareils au plus par joueur.
+create or replace function public.abonner(adresse text, p256dh text, auth text, fuseau text) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur(); f text := fuseau;
+begin
+  if adresse is null or adresse !~ '^https://(fcm\.googleapis\.com|[a-z0-9-]+\.google\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*notify\.windows\.com)/[!-~]+$' then raise exception 'adresse_refusee'; end if;
+  begin perform now() at time zone f; if f is null or length(f) > 60 then f := 'Europe/Paris'; end if; exception when others then f := 'Europe/Paris'; end;
+  insert into public.reglages as r (joueur, fuseau) values (moi, f) on conflict (joueur) do update set fuseau = excluded.fuseau;
+  insert into public.abonnements as b (adresse, joueur, p256dh, auth) values (abonner.adresse, moi, abonner.p256dh, abonner.auth)
+    on conflict on constraint abonnements_pkey do update set joueur = excluded.joueur, p256dh = excluded.p256dh, auth = excluded.auth, cree = clock_timestamp();
+  delete from public.abonnements b where b.joueur = moi and b.adresse in (select x.adresse from public.abonnements x where x.joueur = moi order by x.cree desc offset 10);
+end $$;
+create or replace function public.desabonner(adresse text) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin delete from public.abonnements b where b.adresse = desabonner.adresse and b.joueur = moi; end $$;
+
+create or replace function public.regler_notifs(direct boolean, defi boolean, mot boolean, serie boolean) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin
+  insert into public.reglages as r (joueur, direct, defi, mot, serie) values (moi, coalesce(regler_notifs.direct, true), coalesce(regler_notifs.defi, true), coalesce(regler_notifs.mot, true), coalesce(regler_notifs.serie, true))
+    on conflict (joueur) do update set direct = excluded.direct, defi = excluded.defi, mot = excluded.mot, serie = excluded.serie;
+end $$;
+create or replace function public.noter_serie(fait int, jours int) returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin update public.reglages r set fait = noter_serie.fait, jours = greatest(0, least(99999, coalesce(noter_serie.jours, 0))) where r.joueur = moi; end $$;
+create or replace function public.essayer_notif() returns void language plpgsql security definer set search_path = '' as $$
+declare moi uuid := public.exiger_joueur();
+begin
+  if (select count(*) from public.notifs n where n.joueur = moi and n.genre = 'essai' and n.cree > now() - interval '1 hour') >= 10 then raise exception 'trop_d_essais'; end if;
+  perform public.notifier(array[moi], 'essai', null, 'Les notifications marchent', 'Vous serez prévenu quand un ami vous attend.', '/#compte', 'essai');
+end $$;
+
+-- Chaque heure : à 19 h chez le joueur, rappelle une série d'au moins deux jours qui s'arrête ce soir. Fait aussi le ménage.
+create or replace function public.rappeler_series() returns void language plpgsql security definer set search_path = '' as $$
+declare r record;
+begin
+  delete from public.notifs n where n.cree < now() - interval '1 day';
+  for r in with x as (select g.*, (now() at time zone g.fuseau) ici from public.reglages g where g.serie and g.jours > 1), y as (select x.*, x.ici::date - date '1970-01-01' auj from x where extract(hour from x.ici) = 19)
+    select y.joueur, y.jours, y.auj from y where y.fait = y.auj - 1 and y.rappel is distinct from y.auj loop
+    update public.reglages g set rappel = r.auj where g.joueur = r.joueur;
+    perform public.notifier(array[r.joueur], 'serie', null, 'Votre série de ' || r.jours || ' jours s''arrête ce soir', 'Terminez un quiz du jour avant minuit pour la garder.', '/#aujourdhui', 'serie');
+  end loop;
+  if exists (select 1 from public.notifs n where n.pris is null) then perform public.reveiller_notifier(); end if;
+end $$;
+do $$ begin
+  if exists (select 1 from pg_namespace where nspname = 'cron') then perform cron.schedule('rappeler-series', '3 * * * *', 'select public.rappeler_series()'); end if;
+end $$;
+
+-- Réservées à la fonction « notifier » : prendre la file, retirer les appareils disparus, garder la paire de clés.
+create or replace function public.prendre_notifs() returns jsonb language sql security definer set search_path = '' as $$
+  with p as (update public.notifs n set pris = now() where n.id in (select x.id from public.notifs x where x.pris is null order by x.id limit 50 for update skip locked) returning n.*)
+  select coalesce(jsonb_agg(jsonb_build_object('genre', p.genre, 'titre', p.titre, 'texte', p.texte, 'url', p.url, 'tag', p.tag, 'adresse', b.adresse, 'p256dh', b.p256dh, 'auth', b.auth)), '[]')
+  from p left join public.abonnements b on b.joueur = p.joueur and p.cree > now() - case p.genre when 'direct' then interval '10 minutes' else interval '3 hours' end $$;
+create or replace function public.retirer_abonnements(adresses text[]) returns void language sql security definer set search_path = '' as $$
+  delete from public.abonnements b where b.adresse = any (adresses) $$;
+create or replace function public.garder_vapid(publique text default null, privee text default null) returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  if publique is not null and privee is not null then insert into public.vapid (publique, privee) values (publique, privee) on conflict do nothing; end if;
+  return (select jsonb_build_object('publique', v.publique, 'privee', v.privee) from public.vapid v);
+end $$;
+
 -- Efface le compte et, par cascade, toutes les données du joueur.
 create or replace function public.supprimer_compte() returns void language plpgsql security definer set search_path = '' as $$
 declare moi uuid := public.exiger_joueur();
@@ -563,13 +704,17 @@ revoke execute on function public.dater_progres(), public.fermer_ligue_vide(), p
   public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
   public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int),
   public.avancer_direct(uuid), public.exiger_direct(uuid), public.creer_direct(text, text, int, text, jsonb, uuid), public.rejoindre_direct(uuid), public.lancer_direct(uuid), public.suivre_direct(uuid),
-  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs() from public, anon, authenticated;
+  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs(),
+  public.reveiller_notifier(), public.envoyer_notifs(), public.notifier(uuid[], text, uuid, text, text, text, text, interval), public.rappeler_series(), public.prendre_notifs(), public.retirer_abonnements(text[]), public.garder_vapid(text, text),
+  public.mes_notifs(), public.abonner(text, text, text, text), public.desabonner(text), public.regler_notifs(boolean, boolean, boolean, boolean), public.noter_serie(int, int), public.essayer_notif() from public, anon, authenticated;
 grant execute on function public.envoyer_parties(jsonb), public.enregistrer_profil(text, int, int), public.rejoindre_ligue(text),
   public.creer_ligue(text), public.quitter_ligue(text), public.mes_ligues(int), public.supprimer_compte(), public.equiper(jsonb), public.renommer_ligue(text, text),
   public.exclure_membre(text, uuid), public.lancer_defi(text, uuid, text, int, text, jsonb), public.repondre_defi(uuid, jsonb, int),
   public.jouer_epreuve(int, jsonb, int), public.envoyer_mot(text, uuid, int), public.defis_en_attente(), public.page_ligue(text, int),
   public.creer_direct(text, text, int, text, jsonb, uuid), public.rejoindre_direct(uuid), public.lancer_direct(uuid), public.suivre_direct(uuid),
-  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs() to authenticated;
+  public.repondre_direct(uuid, int, boolean), public.quitter_direct(uuid), public.reagir_direct(uuid, int), public.mes_directs(),
+  public.mes_notifs(), public.abonner(text, text, text, text), public.desabonner(text), public.regler_notifs(boolean, boolean, boolean, boolean), public.noter_serie(int, int), public.essayer_notif() to authenticated;
+grant execute on function public.prendre_notifs(), public.retirer_abonnements(text[]), public.garder_vapid(text, text) to service_role;
 
 commit;
 notify pgrst, 'reload schema';
