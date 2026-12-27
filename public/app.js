@@ -153,7 +153,7 @@ const carteDefi = j => { const d = M.defi(e, j); return `<div class="encart"><di
 const prefs = { n: 1, q: 10, ...lireLocal('quiz-prefs') };
 const segments = (nom, titre, L, v) => `<fieldset class="seg"><legend>${titre}</legend><div>${L.map(([k, n]) => `<label><input type="radio" name="${nom}" value="${k}" ${k === v ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`;
 const choixNiveau = () => segments('pn', 'Niveau', [1, 2, 3, 4].map(i => [i, M.NIVEAUX[i]]), prefs.n);
-const teteModes = h => `<h1>Quiz</h1>${onglets([['categories', 'Thèmes'], ...MODES.map(m => [m[0], m[1]])], h)}`;
+const teteModes = h => `<h1>Modes de jeu</h1>${onglets(MODES.map(m => [m[0], m[1]]), h)}`;
 const tuile = (attr, g, ic, nom, texte, bas = '') => `<button ${attr}><span class="tim g${g}"><span class="ti">${ic}</span></span><span><strong>${nom}</strong><small>${texte}</small>${bas ? `<small class="rec">${bas}</small>` : ''}</span></button>`;
 function sessions() {
   $.innerHTML = `${teteModes('sessions')}<p>Une partie, plusieurs thèmes. Choisissez la longueur et le niveau, puis touchez une session.</p>${segments('pq', 'Nombre de questions', [[10, '10'], [15, '15'], [20, '20']], prefs.q)}${choixNiveau()}
@@ -183,7 +183,7 @@ function accueil() {
   <div class="modes">${MODES.slice(0, 3).map(([h, n, t, ic]) => `<a href="#${h}" class="g${ic[1]}">${ICONES[ic[0]] || ic[0]}<strong>${n}</strong><small>${t}</small></a>`).join('')}</div>
   <div class="home"><section><h1>${fini ? 'Page complète, à demain' : 'Les quiz du jour'}</h1><ul class="list">${L.map(q => {
     const z = jr[q.cle], ok = M.fini(z), nom = q.lettre ? 'Tout en ' + q.lettre : M.THEMES[q.t];
-    return `<li class="${ok ? 'done' : ''}"><button data-q="${q.cle}"><span class="tim g${groupeDe(q.t)}"><span class="ti">${q.lettre ? `<b>${q.lettre}</b>` : icone(q.t)}</span></span><span><strong>${nom}</strong><small>${q.lettre ? `20 mots en ${q.lettre}` : '10 questions'}${z ? ', ' + niv(z).toLowerCase() : ''}</small></span><span class="st">${ok ? `${M.points(z)}/${z.t ?? z.q.length}` : z?.a.length ? 'Reprendre' : 'Jouer'}</span></button></li>`; }).join('')}</ul></section>
+    return `<li class="${ok ? 'done' : ''}"><button data-q="${q.cle}"><span class="tim g${groupeDe(q.t)}"><span class="ti">${q.lettre ? `<b>${q.lettre}</b>` : icone(q.t)}</span></span><span><strong>${nom}</strong><small>${q.lettre ? `20 mots en ${q.lettre}` : '10 questions'}${z ? ', ' + niv(z).toLowerCase() : ''}</small></span><span class="st">${ok ? `${M.points(z)}/${z.t ?? z.q.length}` : z?.a.length ? 'Reprendre' : 'Jouer'}</span></button></li>`; }).join('')}</ul><p class="note"><strong>Demain :</strong> ${M.duJour(j + 1).map(q => q.lettre ? 'tout en ' + q.lettre : M.THEMES[q.t]).map(cap1).join(' · ')}</p></section>
   <section>${sauverSerie(j)}${carteDevinette(j)}<h2>Missions du jour</h2>${missions(j)}${coffre(j)}${carteDefi(j)}<p class="bonus">${fini ? 'Les sept quiz sont terminés : 300 km de bonus gagnés.' : `Terminez les sept quiz du jour pour gagner ${M.GAINS.page} km de plus.`}</p>
   <a class="amis" href="#${attente ? 'duels' : 'ligue'}">${ballon}<span><strong>${attente ? `${attente} défi${attente > 1 ? 's vous attendent' : ' vous attend'}` : e.l?.l.length ? 'Votre ligue' : 'Défiez vos amis'}</strong>${e.l?.l.length ? 'Course de la semaine, défis et épreuve du jour' : 'Créez une ligue et comparez vos kilomètres'}</span></a>
   ${du ? `<div class="row"><button class="alt" data-rev>Réviser ${du} question${du > 1 ? 's' : ''} ratée${du > 1 ? 's' : ''}</button></div>` : ''}</section></div>`;
@@ -484,7 +484,7 @@ async function supprimerCompte(b) {
 const peindre = () => { const [a, b] = L.BALLONS[maCouleur()] || L.BALLONS[0]; const r = document.documentElement.style; r.setProperty('--b1', a); r.setProperty('--b2', b); };
 function categories() {
   const A = M.acquisPar(e);
-  $.innerHTML = `${teteModes('categories')}<p>Jouez autant que vous voulez, au niveau de votre choix.</p>${Object.entries(GROUPES).map(([g, [ic, ...l]]) => `<h2>${g}</h2><div class="cats">${l.map(k => { const p = M.duTheme(k); return `<button data-cat="${k}">${`<span class="tim g${groupeDe(k)}"><span class="ti">${k === 'let' ? '<b>A</b>' : icone(k)}</span></span>`}<span><strong>${nomDe(k)}</strong><small class="etoiles" role="img" aria-label="${[1, 2, 3, 4].filter(n => e.w[k + n]).length} timbre sur 4">${[1, 2, 3, 4].map(n => `<i class="${e.w[k + n] ? 'on' : ''}">★</i>`).join('')}</small><small>${pl(A[k] || 0)} sur ${p.length}</small></span>${medaille(k, e.g[k] || 0)}</button>`; }).join('')}</div>`).join('')}
+  $.innerHTML = `<h1>Toutes les catégories</h1><p>Jouez autant que vous voulez, au niveau de votre choix.</p>${Object.entries(GROUPES).map(([g, [ic, ...l]]) => `<h2>${g}</h2><div class="cats">${l.map(k => { const p = M.duTheme(k); return `<button data-cat="${k}">${`<span class="tim g${groupeDe(k)}"><span class="ti">${k === 'let' ? '<b>A</b>' : icone(k)}</span></span>`}<span><strong>${nomDe(k)}</strong><small class="etoiles" role="img" aria-label="${[1, 2, 3, 4].filter(n => e.w[k + n]).length} timbre sur 4">${[1, 2, 3, 4].map(n => `<i class="${e.w[k + n] ? 'on' : ''}">★</i>`).join('')}</small><small>${pl(A[k] || 0)} sur ${p.length}</small></span>${medaille(k, e.g[k] || 0)}</button>`; }).join('')}</div>`).join('')}
   <p class="note">La plupart des questions viennent d'<a href="https://www.openquizzdb.org">OpenQuizzDB</a> (Philippe Bresoux et contributeurs), sélectionnées et modifiées. Elles sont partagées sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">licence CC BY-SA 4.0</a>, comme l'ensemble des questions de ce site.</p>`;
 }
 // Choix du niveau, avant chaque quiz
@@ -502,7 +502,7 @@ function vue() {
   partie = null; essai = null; if (!surLigue()) { message = ''; ajout = false; } const h = location.hash.slice(1);
   ({ categories, reviser, sessions, chrono, devinettes, voyage, salle, boutique, bonus, progres, timbres, trophees, stats, compte, ligue: ouvrirLigue, duels: ouvrirLigue, palmares: ouvrirLigue, equipe: ouvrirLigue }[h] || accueil)(); entete();
   document.getElementById('nav').hidden = false;
-  const o = { duels: 'ligue', palmares: 'ligue', equipe: 'ligue', bonus: 'voyage', salle: 'voyage', boutique: 'voyage', timbres: 'progres', trophees: 'progres', stats: 'progres', sessions: 'categories', chrono: 'categories', devinettes: 'categories', reviser: 'categories' }[h] || (['categories', 'ligue', 'voyage', 'progres', 'compte'].includes(h) ? h : 'aujourdhui');
+  const o = { duels: 'ligue', palmares: 'ligue', equipe: 'ligue', bonus: 'voyage', salle: 'voyage', boutique: 'voyage', timbres: 'progres', trophees: 'progres', stats: 'progres', chrono: 'sessions', devinettes: 'sessions', reviser: 'sessions' }[h] || (['categories', 'sessions', 'ligue', 'voyage', 'progres', 'compte'].includes(h) ? h : 'aujourdhui');
   for (const a of document.querySelectorAll('nav a, #compte-lien')) a.hash.slice(1) === o ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
 }
 

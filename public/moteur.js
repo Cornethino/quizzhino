@@ -7,6 +7,10 @@ const Moteur = (() => {
   const AUTRES = ['gas', 'cin', 'ani', 'map', 'mus', 'esp', 'monde', 'myt', 'enq', 'lang', 'jap', 'nat', 'bd', 'pir', 'fr', 'boi', 'inf', 'mys', 'ser', 'eni', 'jeu', 'auto', 'civ', 'cul', 'mode'];
   const SPORTS = ['foot', 'spo', 'ten', 'spo', 'jo', 'spo'];
   const INSOLITES = ['eni', 'esp', 'mys', 'pir', 'jap', 'enq']; // complètent chaque jour le quiz Divers, trop court pour être joué seul tous les jours
+  // Depuis le 28 décembre 2026, les sept quiz changent de thème chaque jour : un par famille. Les longueurs différentes évitent de retrouver deux fois la même journée.
+  const ROULEMENT = 20815;
+  const FAMILLES = [['flag', ['map', 'mon', 'flag', 'fr', 'cap', 'geo', 'monde']], ['cap', ['ani', 'esp', 'sci', 'nat', 'eni', 'corps', 'inf']], ['theme', ['myt', 'hist', 'lang', 'civ', 'lit', 'cul']],
+    ['theme2', ['art', 'cin', 'jeu', 'mus', 'mode', 'bd', 'ser']], ['sport', ['jo', 'foot', 'spo', 'ten', 'auto']], ['divers', ['pir', 'div', 'gas', 'mys', 'jap', 'div', 'boi', 'enq']]]; // [clé de sauvegarde, thèmes]
   const LETTRES = 'MCAPSDRBVGTHLFNEOJI';
   const DELAIS = [0, 1, 3, 7, 21]; // jours avant de revoir une question ratée
   const JUMEAUX = [['TD', 'RO'], ['ID', 'MC'], ['NL', 'LU']]; // drapeaux trop proches pour être proposés ensemble
@@ -60,7 +64,7 @@ const Moteur = (() => {
   }
   // Une autre question pour remplacer celle-ci : même catégorie, niveau le plus proche
   function remplacer(e, id, graine, vus, lettre) { const x = parId[id]; return candidates(e, x.t, graine, lettre).filter(y => !special(y) && y.g === x.g && !vus.has(y.id)).sort((y, z) => Math.abs(y.v - x.v) - Math.abs(z.v - x.v))[0]?.id; }
-  const duJour = j => [
+  const duJour = j => j >= ROULEMENT ? [...FAMILLES.map(([cle, T]) => ({ cle, t: T[(j - ROULEMENT) % T.length], n: 10 })), { cle: 'let', t: 'let', n: 20, lettre: lettreDu(j) }] : [
     { cle: 'flag', t: 'flag', n: 10 }, { cle: 'cap', t: 'cap', n: 10 },
     { cle: 'theme', t: tour(GRANDS, j), n: 10 }, { cle: 'theme2', t: tour(AUTRES, j), n: 10 },
     { cle: 'sport', t: tour(SPORTS, j), n: 10 }, { cle: 'divers', t: 'div', n: 10, avec: tour(INSOLITES, j) },

@@ -32,6 +32,8 @@ Les gains sont écrits à deux endroits : `GAINS` dans `public/moteur.js` et `km
 
 ## Modifier les questions
 
+Les thèmes des quiz du jour tournent selon `FAMILLES`, dans `public/moteur.js` : chaque jour, un thème par famille.
+
 Modifier les fichiers de `sources/` (toujours ajouter à la fin, car l'ordre donne l'identifiant de chaque question), puis lancer `python3 sources/build.py sources/countries.json`.
 
 - `nouvelles.txt`, `ordres.txt` et `paires.txt` : questions à choix, listes à remettre dans l'ordre et paires à relier, une par ligne.
